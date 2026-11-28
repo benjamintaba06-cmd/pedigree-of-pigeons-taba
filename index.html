@@ -2112,6 +2112,7 @@ footer a[href*="contact"],
       <button class="dashboard-shortcut" type="button" onclick="showById('pigeons')"><span>🕊️</span><span><strong>Meine Tauben</strong><small>Bestand ansehen und Tauben verwalten</small></span><b>↗</b></button>
       <button class="dashboard-shortcut" type="button" onclick="showById('pedigree')"><span>🌳</span><span><strong>Stammbaum</strong><small>Abstammung entdecken und teilen</small></span><b>↗</b></button>
       <button class="dashboard-shortcut" type="button" onclick="showById('breeding')"><span>🧬</span><span><strong>Zucht & Gesundheit</strong><small>Paare, Jungtiere und Akten verwalten</small></span><b>↗</b></button>
+      <button class="dashboard-shortcut" type="button" onclick="showById('pigeonData')"><span>▦</span><span><strong>Daten einsehen</strong><small>Taubenakte per QR-Code: Gewicht, Impfstatus und Partner</small></span><b>↗</b></button>
     </div>
   </div>
 
@@ -2119,6 +2120,18 @@ footer a[href*="contact"],
     <article class="dashboard-feature" role="button" tabindex="0" aria-label="Zuchtzentrum öffnen" onclick="showById('breeding')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();showById('breeding')}"><div class="dashboard-feature-icon">🌿</div><div><span class="dashboard-kicker">ZUCHT & PLANUNG</span><h3>Deine nächste Zuchtsaison beginnt mit Überblick.</h3><p>Verwalte Zuchtpaare, dokumentiere Jungtiere und behalte wichtige Ereignisse im Blick.</p></div></article>
     <article class="dashboard-feature dashboard-feature-gold" role="button" tabindex="0" aria-label="Züchterkreis öffnen" onclick="showById('breeders')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();showById('breeders')}"><div class="dashboard-feature-icon">🏡</div><div><span class="dashboard-kicker">GEMEINSCHAFT</span><h3>Wissen und Leidenschaft verbinden.</h3><p>Entdecke andere Züchter, teile Erfahrungen und finde besondere Tauben.</p></div></article>
     <article class="dashboard-feature" role="button" tabindex="0" aria-label="TABA-Kalender öffnen" onclick="showById('eventsCalendar')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();showById('eventsCalendar')}"><div class="dashboard-feature-icon">📅</div><div><span class="dashboard-kicker">TERMINE & EVENTS</span><h3>Was bei TABA ansteht.</h3><p>Behalte kommende Treffen, Veranstaltungen und wichtige Termine der Community im Blick.</p></div></article>
+  </div>
+</section>
+
+<section id="pigeonData" class="hidden">
+  <h2>▦ Daten einsehen</h2>
+  <p class="sub">Wähle eine Taube aus oder öffne den persönlichen QR-Code der Taube. Hier findest du ihre digitale Akte mit Gewicht, Impfungen, Zuchtpartner und weiteren dokumentierten Gesundheitsdaten.</p>
+  <div class="card">
+    <label for="pigeonDataSelect">Taube auswählen</label>
+    <select id="pigeonDataSelect" onchange="loadPigeonDataView(this.value)">
+      <option value="">Bitte Taube auswählen</option>
+    </select>
+    <div id="pigeonDataContent" class="taba-muted">Wähle eine Taube aus deinem Bestand oder scanne ihren QR-Code.</div>
   </div>
 </section>
 
@@ -2575,6 +2588,49 @@ function closePigeonQr() {
   activePigeonQrId = null;
 }
 
+async function loadPigeonDataView(pigeonId) {
+  const host = document.getElementById('pigeonDataContent');
+  const select = document.getElementById('pigeonDataSelect');
+  if (!host || !pigeonId) {
+    if (host) host.innerHTML = 'Wähle eine Taube aus deinem Bestand oder scanne ihren QR-Code.';
+    return;
+  }
+  const bird = pigeons.find(p => String(p.id) === String(pigeonId));
+  if (!bird) { host.textContent = 'Diese Taube wurde in deinem Bestand nicht gefunden.'; return; }
+  if (select) select.value = String(bird.id);
+  host.innerHTML = '<p class="taba-muted">Taubenakte wird geladen …</p>';
+  const userResult = await supabaseClient.auth.getUser();
+  const user = userResult.data?.user;
+  if (!user) { host.textContent = 'Bitte melde dich an, um die persönlichen Taubendaten einzusehen.'; return; }
+  const [healthResult, pairResult] = await Promise.all([
+    supabaseClient.from('taba_pigeon_health').select('record_date,weight_grams,record_type,notes').eq('owner_id',user.id).eq('pigeon_id',bird.id).order('record_date',{ascending:false}).limit(100),
+    supabaseClient.from('taba_breeding_pairs').select('male_id,female_id,pair_date,note').eq('owner_id',user.id).or('male_id.eq.'+bird.id+',female_id.eq.'+bird.id).order('pair_date',{ascending:false}).limit(20)
+  ]);
+  if (healthResult.error || pairResult.error) {
+    host.innerHTML = '<p class="taba-muted">Die Taubenakte konnte nicht vollständig geladen werden: '+esc(healthResult.error?.message || pairResult.error?.message || 'Unbekannter Fehler')+'</p>';
+    return;
+  }
+  const health = healthResult.data || [];
+  const weights = health.filter(r => r.weight_grams !== null && Number(r.weight_grams)>0);
+  const latestWeight = weights[0];
+  const vaccines = health.filter(r => /impf/i.test(String(r.record_type||'')));
+  const pairs = pairResult.data || [];
+  const partnerIds = pairs.length ? pairs.map(p => String(p.male_id)===String(bird.id)?p.female_id:p.male_id) : [];
+  const partnerNames = partnerIds.map(id => pigeons.find(p=>String(p.id)===String(id))).filter(Boolean).map(p=>esc((p.ring||'')+(p.name?' · '+p.name:'')));
+  const fmtDate = value => value ? new Date(value+'T00:00:00').toLocaleDateString('de-DE') : '–';
+  host.innerHTML = `
+    <div class="taba-module-grid">
+      <article class="taba-module-card"><span class="taba-muted">RINGNUMMER</span><h3>${esc(bird.ring||'–')}</h3><div>${esc(bird.name||'Ohne Namen')}</div></article>
+      <article class="taba-module-card"><span class="taba-muted">AKTUELLES GEWICHT</span><h3>${latestWeight?Number(latestWeight.weight_grams).toLocaleString('de-DE')+' g':'Noch nicht erfasst'}</h3><div class="taba-muted">${latestWeight?fmtDate(latestWeight.record_date):'Bitte Gewicht in Zucht & Gesundheit dokumentieren'}</div></article>
+      <article class="taba-module-card"><span class="taba-muted">IMPFSTATUS</span><h3>${vaccines.length?vaccines.length+' Einträge':'Keine Impfung erfasst'}</h3><div class="taba-muted">${vaccines.length?fmtDate(vaccines[0].record_date)+' · '+esc(vaccines[0].record_type||'Impfung'):'Impfungen in der Gesundheitsakte dokumentieren'}</div></article>
+      <article class="taba-module-card"><span class="taba-muted">ZUCHTPARTNER</span><h3>${partnerNames.length?partnerNames.join('<br>'):'Kein Partner erfasst'}</h3><div class="taba-muted">${pairs.length?'Letzte Paarbildung: '+fmtDate(pairs[0].pair_date):'Zuchtpaar in Zucht & Gesundheit anlegen'}</div></article>
+    </div>
+    <div class="taba-module-card"><h3>Gesundheits- und Impfverlauf</h3>
+      ${health.length?health.map(r=>'<div class="taba-list-item"><strong>'+fmtDate(r.record_date)+'</strong> · '+esc(r.record_type||'Eintrag')+(r.weight_grams?' · '+Number(r.weight_grams).toLocaleString('de-DE')+' g':'')+'<div class="taba-muted">'+esc(r.notes||'')+'</div></div>').join(''):'<p class="taba-muted">Noch keine Gesundheitsdaten dokumentiert.</p>'}
+    </div>
+    <p class="taba-muted">Diese Daten sind nur nach Anmeldung im Besitzerkonto sichtbar.</p>`;
+}
+
 function handlePigeonDeepLink() {
   const match = window.location.hash.match(/(?:^#|&)pigeon=([^&]+)/);
   if (!match) return;
@@ -2582,11 +2638,13 @@ function handlePigeonDeepLink() {
   try { id = decodeURIComponent(match[1]); } catch (_) { id = match[1]; }
   const bird = pigeons.find(p => String(p.id) === String(id));
   if (!bird) return;
-  const select = document.getElementById('selected');
-  if (select) select.value = String(bird.id);
-  showById('pedigree');
-  tree();
-  document.getElementById('treeview')?.scrollIntoView({behavior:'smooth',block:'start'});
+  showById('pigeonData');
+  const select = document.getElementById('pigeonDataSelect');
+  if (select) {
+    select.innerHTML = '<option value="">Bitte Taube auswählen</option>' + pigeons.map(p=>'<option value="'+esc(p.id)+'">'+esc(p.ring)+(p.name?' – '+esc(p.name):'')+'</option>').join('');
+    select.value = String(bird.id);
+  }
+  loadPigeonDataView(bird.id);
 }
 
 // QR-Kamera: benötigt eine sichere HTTPS-Verbindung und Kamerafreigabe.
@@ -3130,6 +3188,13 @@ function show(id, btn) {
 
   if (id === 'pedigree') {
     loadPedigreeBreeders();
+  }
+  if (id === 'pigeonData') {
+    const select = document.getElementById('pigeonDataSelect');
+    if (select) {
+      select.innerHTML = '<option value="">Bitte Taube auswählen</option>' + pigeons.map(p=>'<option value="'+esc(p.id)+'">'+esc(p.ring)+(p.name?' – '+esc(p.name):'')+'</option>').join('');
+    }
+    if (select?.value) loadPigeonDataView(select.value);
   }
 
   if (id === 'breeders') {
