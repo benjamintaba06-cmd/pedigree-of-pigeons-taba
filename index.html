@@ -5706,7 +5706,7 @@ async function verifyTabaAccess(user) {
 
   const { data: breeder, error: breederError } = await supabaseClient
     .from('breeders')
-    .select('status')
+    .select('status,invitation_access')
     .eq('id', user.id)
     .single();
 
@@ -5718,6 +5718,9 @@ async function verifyTabaAccess(user) {
     message.style.color = '#b33b32';
     return false;
   }
+
+  // Admin-issued, redeemed invitations grant access independently of a paid subscription.
+  if (breeder.invitation_access === true) return true;
 
   const { data: subscription, error: subscriptionError } = await supabaseClient
     .from('taba_subscriptions')
