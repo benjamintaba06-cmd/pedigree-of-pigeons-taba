@@ -2072,6 +2072,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--taba-sage);box-shadow
 @media(prefers-reduced-motion:reduce){
  .taba-main-nav *, .dashboard-bird{transition:none!important}
 }
+</style>
 </head>
 <body>
 
@@ -3337,7 +3338,6 @@ function show(id, btn) {
   if (id === 'inbox') {
     const tab = document.querySelector('[data-inbox-panel="conversations"]');
     showInboxPanel('conversations', tab);
-    loadNotifications();
   }
 
   if (id === 'pedigree') {
@@ -6300,8 +6300,7 @@ function updateTabaDashboard(){
   const recent=all.slice(0,3);
   birds.innerHTML=recent.length?recent.map(p=>{
     const photo=p.photo_url?'<img src="'+esc(p.photo_url)+'" alt="Taube '+esc(p.ring)+'">':'🕊️';
-    return '<article class="dashboard-bird" role="button" tabindex="0" onclick="showById(\\'pigeons\\')" onkeydown="if(event.key===\\'Enter\\'||event.key===\\' \\'){event.preventDefault();showById(\\'pigeons\\')}">'+
-      '<div class="dashboard-bird-photo">'+photo+'</div>'+
+    return '<article class="dashboard-bird"><div class="dashboard-bird-photo">'+photo+'</div>'+
       '<div class="dashboard-bird-copy"><strong>'+esc(p.name||p.ring||'Taube')+'</strong><small>'+esc(p.ring||'Ohne Ringnummer')+' · '+esc(p.breed||'Rasse offen')+'</small></div></article>';
   }).join(''):'<div class="dashboard-empty">Noch keine Tauben eingetragen. Füge deine erste Taube hinzu, um deine Zuchtkartei aufzubauen.</div>';
   const date=document.getElementById('dashboardDate');
