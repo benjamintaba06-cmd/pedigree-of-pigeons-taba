@@ -6203,7 +6203,7 @@ async function loadNotifications() {
   }
   if(preview){
     const latest=notifications[0];
-    const previewText=(latest.message||'').replace(/\\s+/g,' ').trim();
+    const previewText=(latest.message||'').replace(/\s+/g,' ').trim();
     preview.innerHTML='<article class="dashboard-notification-preview-card"><strong>'+esc(latest.title)+'</strong><p>'+esc(previewText||'Neue Benachrichtigung')+'</p><small>'+new Date(latest.created_at).toLocaleString('de-DE')+'</small></article>';
   }
 
