@@ -4273,7 +4273,7 @@ levels.forEach((entries,level)=>{
    });
    html+='</div></div>';
  });
- html+='</div></div><p class="sub">Die Verbindungslinien zeigen für jede Taube Vater und Mutter und führen die Abstammung über alle vier Generationen fort.</p>';
+ html+='</div></div><p class="sub">Die Verbindungslinien zeigen Vater und Mutter über alle gewählten Generationen.</p>';
  el.innerHTML=html;
   applyPedigreeZoom();
  const redraw=()=>drawPedigreeConnectors();
@@ -4319,9 +4319,8 @@ function changePedigreeZoom(delta){
 function resetPedigreeZoom(){pedigreeZoom=1;applyPedigreeZoom();}
 function togglePedigreeGeneration(level,button){
   const collapsed=button?.getAttribute('aria-expanded')==='true';
-  document.querySelectorAll('#treeview .pedigree-level[data-generation-level]').forEach(row=>{
-    if(Number(row.dataset.generationLevel)>=level)row.classList.toggle('pedigree-generation-collapsed',collapsed);
-  });
+  const row=document.querySelector('#treeview .pedigree-level[data-generation-level="'+level+'"]');
+  if(row)row.classList.toggle('pedigree-generation-collapsed',collapsed);
   if(button){
     button.setAttribute('aria-expanded',String(!collapsed));
     button.textContent=(collapsed?'+ ':'− ')+level+'. Gen.';
@@ -4509,6 +4508,7 @@ function downloadPedigreePDF(){
    #treeview { width:100% !important; max-width:none !important; }
    .pedigree-scroll { width:100% !important; overflow:visible !important; padding:0 !important; }
    .pedigree-level-controls,.pedigree-view-toolbar { display:none !important; }
+    .pedigree-level.pedigree-generation-collapsed { display:block !important; }
    .pedigree-diagram { zoom:1 !important;
      width:${treeElement.querySelector('.pedigree-diagram')?.scrollWidth||1944}px !important;
      min-width:${treeElement.querySelector('.pedigree-diagram')?.scrollWidth||1944}px !important;
