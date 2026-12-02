@@ -2157,6 +2157,16 @@ body.pigeon-profile-open{overflow:hidden}
  .pedigree-zoom-controls button{min-height:42px}
 }
 </style>
+<style id="taba-breeding-navigation">
+.breeding-subnav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;margin:16px 0;padding:9px;background:#E9EEE7;border:1px solid var(--taba-line);border-radius:14px}
+.breeding-subnav button{min-width:0;min-height:44px;padding:9px 10px;border-radius:10px;font-size:12px}
+.breeding-subnav button:not(.active){background:#fff;color:var(--taba-forest);border:1px solid #E1E7DF}
+.breeding-subnav button.active{background:var(--taba-forest);color:#fff}
+.breeding-panels{grid-template-columns:minmax(0,1fr)}
+.breeding-panels>.taba-module-card{max-width:900px;width:100%;margin:0 auto 14px;padding:clamp(16px,2.4vw,25px);border:1px solid var(--taba-line);border-radius:16px;background:#fff}
+.breeding-panels>.taba-module-card h3{margin-top:0;color:var(--taba-forest)}
+@media(max-width:700px){.breeding-subnav{grid-template-columns:repeat(2,minmax(0,1fr))}.breeding-subnav button{font-size:11px}}
+
 </head>
 <body>
 
@@ -2522,16 +2532,23 @@ body.pigeon-profile-open{overflow:hidden}
 
 
 <section id="breeding" class="hidden">
- <h2>🧬 Zucht, Gesundheit & Leistung</h2>
- <p class="sub">Zuchtbuch, Jungtier-Zuordnung, Gesundheitsakte, Flugleistungen und Zuchtkalender.</p>
- <div class="card taba-performance-overview">
+ <h2>Zucht & Gesundheit</h2>
+ <p class="sub">Verwalte Zuchtpaare, Jungtiere, Gesundheitsdaten, Flugleistungen und Termine übersichtlich in eigenen Bereichen.</p>
+ <div class="breeding-subnav" role="tablist" aria-label="Zucht und Gesundheit">
+  <button type="button" class="action active" data-breeding-nav="pairs" onclick="showBreedingPanel('pairs',this)">🧬 Zuchtpaare</button>
+  <button type="button" class="action" data-breeding-nav="young" onclick="showBreedingPanel('young',this)">🌱 Jungtiere</button>
+  <button type="button" class="action" data-breeding-nav="health" onclick="showBreedingPanel('health',this)">🩺 Gesundheitsakte</button>
+  <button type="button" class="action" data-breeding-nav="flight" onclick="showBreedingPanel('flight',this)">🏁 Flugleistungen</button>
+  <button type="button" class="action" data-breeding-nav="calendar" onclick="showBreedingPanel('calendar',this)">📅 Zuchtkalender</button>
+ </div>
+ <div class="card taba-performance-overview hidden" data-breeding-panel="flight">
   <div class="taba-performance-heading"><div><h3>📊 Leistungsübersicht im Vergleich</h3><p class="sub">Gewicht, Impfungen und Flugleistung deiner Tauben in einem gemeinsamen Diagramm.</p></div><button type="button" class="action" onclick="loadBreedingHub()">↻ Aktualisieren</button></div>
   <div class="taba-chart-legend"><span><i class="taba-legend-weight"></i> Gewicht</span><span><i class="taba-legend-vaccine"></i> Impfungen</span><span><i class="taba-legend-flight"></i> Flugleistung</span></div>
   <p class="taba-chart-note">Die Balken zeigen den relativen Vergleich je Kennzahl (0–100 %). Die tatsächlichen Messwerte stehen direkt daneben. So bleiben Gramm, Impftermine und Fluggeschwindigkeit fair vergleichbar.</p>
   <div id="tabaPerformanceChart" class="taba-performance-chart"><p class="sub">Diagramm wird geladen …</p></div>
  </div>
- <div class="taba-module-grid">
-  <div class="taba-module-card">
+ <div class="taba-module-grid breeding-panels">
+  <div class="taba-module-card hidden" data-breeding-panel="young">
    <h3>1. Zuchtbuch & Zuchtpaare</h3>
    <label> Täuber </label><select id="pairMale"></select>
    <label> Täubin </label><select id="pairFemale"></select>
@@ -2539,10 +2556,10 @@ body.pigeon-profile-open{overflow:hidden}
     <div><label>Paarbildung</label><input id="pairStart" type="date"></div>
     <div><label>Notiz</label><input id="pairNote" placeholder="z. B. Zuchtbox 4"></div>
    </div>
-   <button class="action" onclick="saveBreedingPair()">Zuchtpaar speichern</button>
+   <button class="action" onclick="saveBreedingPair()">Neues Zuchtpaar anlegen</button>
    <div id="pairList" class="taba-list-item taba-muted">Noch nicht geladen.</div>
   </div>
-  <div class="taba-module-card">
+  <div class="taba-module-card hidden" data-breeding-panel="health">
    <h3>2. Jungtier erfassen</h3>
    <label>Ringnummer *</label><input id="youngRing" placeholder="Ringnummer">
    <label>Name</label><input id="youngName" placeholder="Name (optional)">
@@ -2552,10 +2569,10 @@ body.pigeon-profile-open{overflow:hidden}
    </div>
    <label>Vater</label><select id="youngFather"></select>
    <label>Mutter</label><select id="youngMother"></select>
-   <button class="action" onclick="saveYoungPigeon()">Jungtier speichern & Stammbaum verknüpfen</button>
+   <button class="action" onclick="saveYoungPigeon()">Jungtier hinzufügen</button>
    <p class="taba-muted">Die ausgewählten Eltern werden direkt mit der Jungtaube im Stammbaum verknüpft.</p>
   </div>
-  <div class="taba-module-card">
+  <div class="taba-module-card hidden" data-breeding-panel="flight">
    <h3>3. Gesundheitsakte</h3>
    <label>Taube</label><select id="healthPigeon"></select>
    <div class="taba-form-row">
@@ -2564,10 +2581,10 @@ body.pigeon-profile-open{overflow:hidden}
    </div>
    <label>Impfung / Behandlung / Befund</label><input id="healthType" placeholder="z. B. Impfung, Kontrolle">
    <label>Notizen</label><textarea id="healthNotes" rows="2"></textarea>
-   <button class="action" onclick="saveHealthRecord()">Gesundheitseintrag speichern</button>
+   <button class="action" onclick="saveHealthRecord()">Eintrag erstellen</button>
    <div id="healthList" class="taba-muted"></div>
   </div>
-  <div class="taba-module-card">
+  <div class="taba-module-card hidden" data-breeding-panel="calendar">
    <h3>4. Flug- & Leistungsprotokoll</h3>
    <label>Taube</label><select id="flightPigeon"></select>
    <div class="taba-form-row">
@@ -2579,10 +2596,10 @@ body.pigeon-profile-open{overflow:hidden}
     <div><label>Platzierung</label><input id="flightRank" placeholder="z. B. 12"></div>
    </div>
    <label>Wettflug / Bemerkung</label><input id="flightNotes" placeholder="Veranstaltung, Wetter, Ergebnis">
-   <button class="action" onclick="saveFlightRecord()">Leistung speichern</button>
+   <button class="action" onclick="saveFlightRecord()">Leistung dokumentieren</button>
    <div id="flightList" class="taba-muted"></div>
   </div>
-  <div class="taba-module-card">
+  <div class="taba-module-card" data-breeding-panel="pairs">
    <h3>5. Zuchtkalender</h3>
    <p class="taba-muted">Termine werden aus Paarbildung und Zucht-Ereignissen angezeigt. Eigene Erinnerungen kannst du ergänzen.</p>
    <label>Termin</label><input id="eventTitle" placeholder="z. B. Schlupfkontrolle">
@@ -2590,7 +2607,7 @@ body.pigeon-profile-open{overflow:hidden}
     <div><label>Datum</label><input id="eventDate" type="date"></div>
     <div><label>Bezug (optional)</label><select id="eventPair"></select></div>
    </div>
-   <button class="action" onclick="saveBreedingEvent()">Kalendereintrag speichern</button>
+   <button class="action" onclick="saveBreedingEvent()">Termin speichern</button>
    <div id="calendarList" class="taba-muted"></div>
   </div>
  </div>
@@ -3463,6 +3480,10 @@ function show(id, btn) {
     loadPigeonListings();
     loadTabaDashboardDetails();
   }
+  if (id === 'breeding') {
+    showBreedingPanel('pairs');
+    loadBreedingHub();
+  }
   if (id === 'eventsCalendar') {
     loadTabaPublicEvents();
   }
@@ -3493,7 +3514,6 @@ function show(id, btn) {
 function showById(id){
  const button = document.querySelector("nav button[onclick=\"show('" + id + "',this)\"]");
  show(id, button || null);
- if (id === 'breeding') loadBreedingHub();
 }
 
 function showMarketplace(button){
@@ -3537,6 +3557,13 @@ function showInboxPanel(name, button){
   if(name==='conversations') loadConversations();
   if(name==='notifications') loadNotifications();
   if(name==='contactRequests') loadAdminContactRequests();
+}
+
+function showBreedingPanel(name,button){
+  document.querySelectorAll('[data-breeding-panel]').forEach(panel=>panel.classList.toggle('hidden',panel.dataset.breedingPanel!==name));
+  document.querySelectorAll('[data-breeding-nav]').forEach(tab=>tab.classList.remove('active'));
+  if(button)button.classList.add('active');
+  else document.querySelector('[data-breeding-nav="'+name+'"]')?.classList.add('active');
 }
 
 function showBreederPanel(name, button){
