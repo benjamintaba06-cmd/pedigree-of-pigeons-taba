@@ -1,30 +1,28 @@
 # Frontend maintenance baseline — 2026-12-02
 
-This is a read-only structural inventory of the current production-branch `index.html`. No application code was changed as part of this audit.
+This is the current structural inventory after UX/UI phase 1. See ux-redesign-plan.md for the phased scope and verification gates.
 
 ## Measured structure
 
-- 292,344 characters and 6,130 lines
-- 11 embedded CSS blocks (about 87 KB combined)
-- 3 script tags: 2 external dependencies and 1 inline application script
-- Inline application script: about 162 KB
-- 128 traditional function declarations and 16 top-level arrow-function declarations detected by a simple source scan
-- 96 inline HTML event attributes detected
-- The external dependencies are QRCode.js 1.0.0 and Supabase JS v2 from jsDelivr
+- 310,563 characters and 6,373 lines in index.html.
+- 12 embedded style elements.
+- 1 inline application script block(s) detected by HTML-aware scan; main inline script approximately 165 KB.
+- 132 traditional function declarations and 103 inline event attributes detected by simple source scans.
+- Static single-file PWA using vanilla HTML/CSS/JavaScript. QRCode.js and Supabase JS v2 are loaded from jsDelivr. No React/Vue/Vite build pipeline is present.
+- Manifest and Service Worker remain separate production assets; Cloudflare Pages should continue serving the repository root without a build command.
 
-## Important observations
+## Data and dependency observations
 
-- The application is currently a single-file static PWA. Cloudflare Pages correctly serves the repository root without a build step.
-- The inline application code is coupled to global functions and inline event handlers. Moving code into ES modules or separate files without first preserving those globals and initialization order could break existing UI flows.
-- The string `id="treeview"` appears once in the static document and once inside generated PDF markup. This is not, by itself, evidence of two simultaneously mounted duplicate DOM IDs.
-- The existing Service Worker and PWA manifest are separate files and must remain part of the production shell.
+- Supabase project zntuhivibdibocuarewa uses PostgreSQL 17 and has 32 public tables; RLS is enabled on all 32.
+- Pigeon parent relationships are stored in pigeons.father_id and pigeons.mother_id.
+- There are overlapping/legacy models for pairings (pairings and taba_breeding_pairs), health (taba_health_records and taba_pigeon_health) and flight results (taba_flight_records and taba_flight_results). Do not merge or migrate these as part of UI work.
+- The dashboard reads from existing pigeons, taba_breeding_pairs, taba_calendar_events and taba_breeding_events data. No schema or policy change was required for phase 1.
 
-## Safe refactoring sequence
+## Safe refactoring rules
 
-1. Capture the current public page, authentication, registration, invitation, pigeon CRUD, pedigree, breeder directory, messaging, community, market, calendar, notifications, admin, and push-notification flows as a regression checklist.
-2. Add repeatable smoke tests for the static page and key flows before changing script boundaries.
-3. Separate CSS and JavaScript into files in small groups while preserving global function names, DOM IDs, event handlers, and execution order.
-4. Verify the app against the same Supabase project in a non-production test account before each production deployment.
-5. Keep the existing Cloudflare Pages root output and no-build configuration until an actual build system is introduced.
-
-Do not attempt a one-shot rewrite of the 6,000-line page. The objective is maintainability with behavior preservation, not a framework migration.
+1. Preserve existing global function names, DOM IDs, inline handlers and initialization order until regression coverage exists.
+2. Do not split the application script into modules in one step.
+3. Keep data access owner-scoped and preserve existing Supabase RPCs, Auth, storage and RLS boundaries.
+4. Do not add placeholder/sample records to production.
+5. Keep the no-build Cloudflare Pages configuration until a real bundler is introduced.
+6. Verify each UI phase with syntax checks and authorized test-account flows before claiming full regression coverage.
