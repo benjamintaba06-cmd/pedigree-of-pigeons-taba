@@ -2133,6 +2133,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--taba-sage);box-shadow
 .pigeon-profile-record span{color:var(--taba-muted);line-height:1.5}
 .pigeon-profile-large-photo{display:block;width:100%;max-height:380px;object-fit:contain;background:#F3F4EF;border-radius:13px;margin-bottom:12px}
 body.pigeon-profile-open{overflow:hidden}
+@media(max-width:900px){#pigeons>.pigeon-filter-toolbar,#pigeons>.pigeon-results-heading,#pigeons>#list{grid-column:1}}
 @media(max-width:760px){.pigeon-profile-grid{grid-template-columns:1fr}.pigeon-filter-selects{grid-template-columns:1fr 1fr}.pigeon-profile-card{grid-template-columns:76px minmax(0,1fr)}.pigeon-profile-card .bird{width:76px;height:88px}}
 @media(max-width:480px){.pigeon-wizard-step-indicators span{font-size:8px}.pigeon-wizard-actions button{min-width:0;flex:1}.pigeon-wizard-summary,.pigeon-profile-facts,.pigeon-profile-parents{grid-template-columns:1fr 1fr}.pigeon-profile-modal{padding:16px;border-radius:16px}.pigeon-profile-tabs button{padding:9px 10px}}
 </style>
@@ -3583,6 +3584,10 @@ async function addPigeon(){
   const newPigeonId = existing?.id || crypto.randomUUID();
   if (pigeon.father_id === newPigeonId || pigeon.mother_id === newPigeonId) { alert('Eine Taube kann nicht ihr eigener Elternteil sein.'); return; }
   if (pigeon.father_id && pigeon.father_id === pigeon.mother_id) { alert('Vater und Mutter müssen unterschiedliche Tauben sein.'); return; }
+  const selectedFather=pigeons.find(p=>String(p.id)===String(pigeon.father_id));
+  const selectedMother=pigeons.find(p=>String(p.id)===String(pigeon.mother_id));
+  if(selectedFather?.sex==='female'){alert('Bitte wähle für den Vater einen Täuber aus.');return;}
+  if(selectedMother?.sex==='male'){alert('Bitte wähle für die Mutter eine Täubin aus.');return;}
   if (!existing) pigeon.id = newPigeonId;
 
   const saveResult = existing
