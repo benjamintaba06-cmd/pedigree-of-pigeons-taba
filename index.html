@@ -2650,6 +2650,9 @@ footer nav.footer-legal-nav .footer-contact-link:focus-visible{
         <button type="button" class="dashboard-community-action" onclick="showCommunityMessages()" aria-label="Unterhaltungen öffnen">
           <span class="dashboard-community-message-icon">✉️</span><strong>Unterhaltungen</strong><small>Nachrichten öffnen ↗</small>
         </button>
+        <button type="button" class="dashboard-community-action" onclick="showMarketplace()" aria-label="Tauben verkaufen öffnen">
+          <span class="dashboard-community-message-icon">🕊️</span><strong>Tauben verkaufen</strong><small>Verkaufsanzeigen ansehen ↗</small>
+        </button>
         <button type="button" class="dashboard-community-action" onclick="show('breeders',null);showBreederPanel('directory',null)" aria-label="Züchterverzeichnis öffnen">
           <span class="dashboard-community-message-icon">👥</span><strong>Züchterverzeichnis</strong><small>Züchter entdecken ↗</small>
         </button>
@@ -2939,16 +2942,22 @@ footer nav.footer-legal-nav .footer-contact-link:focus-visible{
 </section>
 
 <section id="breeders" class="hidden">
-  <h2>Züchterkreis</h2>
-  <p class="sub">Entdecke Mitglieder der TABA-Züchtergemeinschaft.</p>
-
-  <div class="breeder-subnav">
-    <button type="button" class="action" data-breeder-panel="directory" onclick="showBreederPanel('directory',this)">👥 Züchterverzeichnis</button>
+  <div id="breederDirectoryHeader">
+    <h2>Züchterkreis</h2>
+    <p class="sub">Entdecke Mitglieder der TABA-Züchtergemeinschaft.</p>
+    <div class="breeder-subnav">
+      <button type="button" class="action" data-breeder-panel="directory" onclick="showBreederPanel('directory',this)">👥 Züchterverzeichnis</button>
+    </div>
   </div>
 
   <div id="breederPanel-community" class="breeder-panel">
     <p class="sub">Beiträge und Neuigkeiten findest du jetzt unter Benachrichtigungen.</p>
     <button type="button" class="action" onclick="showById('notificationsPage')">🔔 Zu Beiträgen & Benachrichtigungen</button>
+  </div> 
+  <div id="breederPanel-sales" class="breeder-panel hidden">
+    <h2>🐦 Tauben verkaufen</h2>
+    <p class="sub">Entdecke aktuelle Verkaufsanzeigen aus der TABA-Züchtergemeinschaft.</p>
+    <div id="pigeonListings"><p class="sub">Verkaufsanzeigen werden geladen ...</p></div>
   </div>
   <div id="breederPanel-directory" class="breeder-panel hidden">
   <h3>👥 Züchterverzeichnis</h3>
@@ -3905,10 +3914,11 @@ function showById(id){
 function showMarketplace(button){
   const navButton = button || document.querySelector("nav button[onclick=\"show('breeders',this)\"]");
   show('breeders', navButton);
+  document.getElementById('breederDirectoryHeader')?.classList.add('hidden');
   document.querySelectorAll('.breeder-panel').forEach(panel => panel.classList.add('hidden'));
   document.getElementById('breederPanel-sales')?.classList.remove('hidden');
   document.querySelectorAll('.breeder-subnav button').forEach(tab => tab.classList.remove('active'));
-  document.querySelector('[data-breeder-panel="sales"]')?.classList.add('active');
+  loadPigeonListings();
 }
 
 function showCommunityMessages(){
@@ -3949,6 +3959,7 @@ function showBreedingPanel(name,button){
 }
 
 function showBreederPanel(name, button){
+  document.getElementById('breederDirectoryHeader')?.classList.remove('hidden');
   document.querySelectorAll('.breeder-panel').forEach(panel=>panel.classList.add('hidden'));
   const panel=document.getElementById('breederPanel-'+name);
   if(panel) panel.classList.remove('hidden');
