@@ -1798,6 +1798,11 @@ hr{border-color:var(--taba-line)!important}
 .dashboard-hero-art{position:relative;min-height:180px;display:grid;place-items:center}.dashboard-dove{font-size:clamp(86px,11vw,140px);filter:drop-shadow(0 18px 18px rgba(0,0,0,.25));transform:rotate(-12deg);z-index:2}
 .dashboard-orbit{position:absolute;border:1px solid rgba(213,190,139,.42);border-radius:50%;width:220px;height:220px}.orbit-two{width:280px;height:280px;border-style:dashed;opacity:.45}.dashboard-art-caption{position:absolute;bottom:4px;font-size:8px;letter-spacing:.24em;color:#d6c59e}
 .dashboard-heading-row{display:flex;align-items:end;justify-content:space-between;gap:16px;margin:30px 0 13px}.dashboard-heading-row h3,.dashboard-panel h3{margin:4px 0 0;color:var(--taba-forest,#173f34);font:600 26px 'Cormorant Garamond',Georgia,serif}
+
+/* Dashboard-Überschriften führen direkt zur Taubenübersicht */
+.dashboard-title-link,.dashboard-heading-link{cursor:pointer}
+.dashboard-title-link:focus-visible,.dashboard-heading-link:focus-visible{outline:3px solid #c5aa70;outline-offset:5px;border-radius:6px}
+.dashboard-heading-link:hover h3{text-decoration:underline;text-decoration-color:#c5aa70;text-underline-offset:4px}
 .dashboard-date{font-size:11px;color:var(--taba-muted,#78857d)}.dashboard-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
 .dashboard-stat{position:relative;display:grid;grid-template-columns:42px 1fr;align-items:center;column-gap:11px;padding:18px;background:var(--taba-paper,#fffefa);border:1px solid var(--taba-line,#e7e8df);border-radius:16px;box-shadow:0 8px 24px rgba(24,55,43,.045)}
 .stat-icon{grid-row:span 2;width:40px;height:40px;display:grid;place-items:center;border-radius:12px;background:var(--taba-mint,#eaf1eb);color:var(--taba-forest,#173f34);font-size:18px}
@@ -2550,7 +2555,7 @@ footer nav.footer-legal-nav .footer-contact-link:focus-visible{
   <div class="dashboard-hero dashboard-hero-compact">
     <div class="dashboard-hero-copy">
       <span class="dashboard-eyebrow">PEDIGREE OF PIGEONS · DEIN ZÜCHTERBEREICH</span>
-      <h2>Deine Zucht. Dein Überblick.</h2>
+      <h2 class="dashboard-title-link" role="link" tabindex="0" aria-label="Zu Meine Tauben wechseln" onclick="showById(\'pigeons\')" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();showById(\'pigeons\')}">Deine Zucht. Dein Überblick.</h2>
       <p>Alle wichtigen Informationen zu deinem Bestand und deinen Zuchtaktivitäten – klar und an einem Ort.</p>
       <div class="dashboard-hero-actions">
         <button class="action" type="button" onclick="showById('pigeons');document.getElementById('ring')?.focus()">＋ Taube hinzufügen</button>
@@ -2559,7 +2564,7 @@ footer nav.footer-legal-nav .footer-contact-link:focus-visible{
     </div>
     <div class="dashboard-hero-art" aria-hidden="true"><div class="dashboard-orbit orbit-one"></div><div class="dashboard-orbit orbit-two"></div><div class="dashboard-dove">🕊</div></div>
   </div>
-  <div class="dashboard-heading-row"><div><span class="dashboard-kicker">DEIN ÜBERBLICK</span><h3>Auf einen Blick</h3></div><span class="dashboard-date" id="dashboardDate"></span></div>
+  <div class="dashboard-heading-row dashboard-heading-link" role="link" tabindex="0" aria-label="Zu Meine Tauben wechseln" onclick="showById(\'pigeons\')" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();showById(\'pigeons\')}"><div><span class="dashboard-kicker">DEIN ÜBERBLICK</span><h3>Auf einen Blick</h3></div><span class="dashboard-date" id="dashboardDate"></span></div>
   <div class="dashboard-stats" id="dashboardStats">
     <article class="dashboard-stat"><span class="stat-icon">🕊</span><span class="stat-label">Tauben im Bestand</span><strong>–</strong><small>Deine Tauben</small></article>
     <article class="dashboard-stat"><span class="stat-icon">🧬</span><span class="stat-label">Aktive Zuchtpaare</span><strong>–</strong><small>Aktuell zusammengeführt</small></article>
