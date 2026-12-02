@@ -7452,34 +7452,50 @@ footer nav.footer-legal-nav button.footer-contact-link:focus-visible {
 </style>
 
 <style id="taba-gold-emboss-interaction">
-/* Sichtbare, aber ruhige Goldprägung auf dem gesamten Seitenhintergrund. */
+/* Perlmuttartige, reliefartige Prägung nach dem Look der weißen Monster-Dose:
+   organische Licht- und Schattenflächen statt Karos, Streifen oder Lichtblitzen. */
 body{
-  background-color:#f1f2eb !important;
+  background-color:#f4f3ec !important;
   background-image:
-    radial-gradient(ellipse at 10% 12%,rgba(201,165,91,.19),transparent 42%),
-    radial-gradient(ellipse at 90% 86%,rgba(201,165,91,.14),transparent 44%),
-    repeating-linear-gradient(135deg,rgba(161,128,62,.055) 0,rgba(161,128,62,.055) 1px,transparent 1px,transparent 6px),
-    repeating-linear-gradient(45deg,rgba(255,255,255,.32) 0,rgba(255,255,255,.32) 1px,transparent 1px,transparent 7px) !important;
+    radial-gradient(ellipse 42% 28% at 12% 18%,rgba(255,255,255,.92) 0%,rgba(255,255,255,.35) 42%,transparent 72%),
+    radial-gradient(ellipse 34% 24% at 82% 24%,rgba(204,174,112,.13) 0%,rgba(255,255,255,.22) 46%,transparent 74%),
+    radial-gradient(ellipse 48% 32% at 72% 82%,rgba(255,255,255,.8) 0%,rgba(201,169,105,.12) 48%,transparent 76%),
+    radial-gradient(ellipse 30% 22% at 18% 78%,rgba(196,164,101,.11) 0%,rgba(255,255,255,.3) 50%,transparent 78%),
+    linear-gradient(135deg,#f7f6f0 0%,#eeeee6 48%,#f8f6ef 100%) !important;
   background-attachment:fixed !important;
 }
-/* Kacheln: deutlich sichtbarer Verlauf von frischem Grün zu warmem Gold. */
+/* Dezente organische Reliefkonturen auf der Fläche – weich geprägt, nicht gemustert. */
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:0;
+  pointer-events:none;
+  opacity:.34;
+  background:
+    radial-gradient(ellipse 36% 18% at 18% 32%,transparent 58%,rgba(255,255,255,.72) 59%,rgba(177,145,82,.10) 60%,transparent 63%),
+    radial-gradient(ellipse 42% 22% at 78% 58%,transparent 58%,rgba(255,255,255,.65) 59%,rgba(177,145,82,.09) 60%,transparent 63%),
+    radial-gradient(ellipse 30% 16% at 48% 88%,transparent 58%,rgba(255,255,255,.62) 59%,rgba(177,145,82,.08) 60%,transparent 64%);
+  mix-blend-mode:soft-light;
+}
+/* Grün-Gold-Verlauf der Gemeinschaftskacheln mit fühlbarem Relief. */
 .dashboard-community-action{
-  background:linear-gradient(110deg,#c5e8d0 0%,#dce5b9 48%,#efd18c 100%) !important;
-  border:1px solid #b99a55 !important;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.78),0 4px 12px rgba(80,91,55,.09);
-  transition:background .22s ease,transform .16s ease,box-shadow .16s ease,border-color .16s ease !important;
+  background:linear-gradient(112deg,#c8e8d1 0%,#dce7bd 44%,#ecd49a 100%) !important;
+  border:1px solid #c2a568 !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.92),inset 0 -2px 5px rgba(139,113,58,.08),0 4px 13px rgba(80,91,55,.10) !important;
+  transition:background .28s ease,transform .18s ease,box-shadow .22s ease,border-color .22s ease !important;
 }
 .dashboard-community-action:hover,
 .dashboard-community-action:focus-visible{
-  background:linear-gradient(110deg,#a8d9b8 0%,#d4d99a 48%,#e6bb65 100%) !important;
-  border-color:#9c7935 !important;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.65),0 8px 20px rgba(116,88,34,.2) !important;
+  background:linear-gradient(112deg,#addfbb 0%,#d7dfa8 44%,#e8c779 100%) !important;
+  border-color:#a98949 !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.85),inset 0 -2px 5px rgba(139,113,58,.12),0 9px 22px rgba(116,88,34,.18) !important;
 }
 .dashboard-community-action:active{
-  background:linear-gradient(110deg,#83c99d 0%,#cbd17f 48%,#dcae4f 100%) !important;
+  background:linear-gradient(112deg,#91d2a5 0%,#cbd58f 44%,#dfb65e 100%) !important;
   transform:translateY(1px) scale(.985) !important;
-  box-shadow:inset 0 3px 8px rgba(73,78,43,.2),0 1px 3px rgba(73,78,43,.12) !important;
-  border-color:#876525 !important;
+  box-shadow:inset 0 3px 8px rgba(73,78,43,.18),0 1px 3px rgba(73,78,43,.12) !important;
+  border-color:#98763d !important;
 }
 @media(prefers-reduced-motion:reduce){
   .dashboard-community-action{transition:none !important}
