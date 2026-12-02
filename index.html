@@ -2059,6 +2059,11 @@ input:focus,select:focus,textarea:focus{border-color:var(--taba-sage);box-shadow
 .dashboard-stat strong{font-family:inherit;font-size:25px;font-weight:750}
 .stat-icon{background:#EDF2EC;color:var(--taba-forest)}
 .dashboard-main-grid
+
+.dashboard-collection-link{cursor:pointer;transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease}
+.dashboard-collection-link:hover{transform:translateY(-2px);border-color:#c5aa70;box-shadow:0 12px 30px rgba(24,55,43,.10)}
+.dashboard-collection-link:focus-visible{outline:3px solid #c5aa70;outline-offset:3px}
+.dashboard-collection-link .dashboard-notifications-section{cursor:default}
 .dashboard-notifications-section{margin-top:22px;padding-top:18px;border-top:1px solid var(--taba-line,#e7e8df)}
 .dashboard-notifications-section .dashboard-panel-head{margin-bottom:10px}
 .dashboard-overview-grid{grid-template-columns:minmax(0,1.05fr) minmax(320px,.95fr);gap:14px;margin-top:14px}
@@ -2579,10 +2584,10 @@ footer nav.footer-legal-nav .footer-contact-link:focus-visible{
     <article class="dashboard-stat"><span class="stat-icon">🔔</span><span class="stat-label">Offene Erinnerungen</span><strong>–</strong><small>Für kommende Termine</small></article>
   </div>
   <div class="dashboard-main-grid dashboard-overview-grid">
-    <div class="dashboard-panel dashboard-collection">
-      <div class="dashboard-panel-head"><div><span class="dashboard-kicker">DEINE KOLLEKTION</span><h3>Zuletzt hinzugefügt</h3></div><button class="dashboard-text-link" onclick="showById('pigeons')" type="button">Alle Tauben ansehen ↗</button></div>
+    <div class="dashboard-panel dashboard-collection dashboard-collection-link" role="link" tabindex="0" aria-label="Meine Tauben öffnen" onclick="if(!event.target.closest('#dashboardNotificationsSection'))showById('pigeons')" onkeydown="if(event.target===this&&(event.key==='Enter'||event.key===' ')){event.preventDefault();showById('pigeons')}">
+      <div class="dashboard-panel-head"><div><span class="dashboard-kicker">DEINE KOLLEKTION</span><h3>Zuletzt hinzugefügt</h3></div></div>
       <div class="dashboard-bird-grid" id="dashboardBirds"><div class="dashboard-empty">Deine Tauben erscheinen hier, sobald dein Bestand geladen ist.</div></div>
-      <div class="dashboard-notifications-section" id="dashboardNotificationsSection">
+      <div class="dashboard-notifications-section" id="dashboardNotificationsSection" onclick="event.stopPropagation()" onkeydown="event.stopPropagation()">
         <div class="dashboard-panel-head"><div><span class="dashboard-kicker">GEMEINSCHAFT</span><h3>Benachrichtigungen</h3></div></div>
         <div id="notificationList" class="notification-list"><p class="sub">Benachrichtigungen werden geladen …</p></div>
       </div>
