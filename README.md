@@ -83,12 +83,14 @@ RLS ist auf allen 32 öffentlichen Tabellen aktiviert. Bei jeder neuen Tabelle m
 
 ### Edge Functions
 
-| Funktion | JWT-Prüfung | Zusätzliche Absicherung |
+Die aktuell produktiven Quellstände wurden aus Supabase abgerufen und unter `supabase/functions/` versioniert. Die Versionsnummern und Quell-Hashes dokumentieren den Abgleich vom 02.12.2026.
+
+| Funktion | Live-Version | JWT-Prüfung | Zusätzliche Absicherung |
 | --- | --- | --- |
-| `taba-register` | aus | Erlaubte Origins, Eingabeprüfung und Einladungscode; Registrierung ist bewusst öffentlich erreichbar |
-| `taba-invite-with-code` | an | Supabase-Authentifizierung |
-| `taba-admin` | an | Prüft zusätzlich den Benutzer und die Admin-Rolle im App-Metadata-JWT |
-| `taba-send-push` | aus | Erfordert ein separates `x-taba-cron-secret`-Secret |
+| `taba-register` | 14 | aus | Erlaubte Origins, Eingabeprüfung und Einladungscode; Registrierung ist bewusst öffentlich erreichbar |
+| `taba-invite-with-code` | 9 | an | Supabase-Authentifizierung |
+| `taba-admin` | 22 | an | Prüft zusätzlich den Benutzer und die Admin-Rolle im App-Metadata-JWT |
+| `taba-send-push` | 8 | aus | Erfordert ein separates `x-taba-cron-secret`-Secret |
 
 Die Service-Role- und sonstigen privaten Schlüssel gehören ausschließlich in serverseitige Supabase-Secrets. Niemals in `index.html`, öffentliche Umgebungsvariablen oder Git-Commits eintragen.
 
@@ -116,7 +118,7 @@ Bis die älteren Migrationen und die CLI-Konfiguration sauber abgeglichen sind, 
 2. Schutz vor kompromittierten Passwörtern in Supabase Auth aktivieren.
 3. Fehlende ältere Migrationen und CLI-Konfiguration aus der vorhandenen Projekt-Historie wiederherstellen.
 4. Das große `index.html` schrittweise in Module aufteilen – erst mit Funktionsinventar und Regressionstests, nicht als riskante Komplettumschreibung.
-5. Frontend- und Edge-Function-Quellcode vollständig in Git versionieren und Deployment-Prüfungen ergänzen.
+5. Automatische Frontend- und Edge-Function-Regressionstests ergänzen.
 
 ## Sicherheits- und Änderungsregeln
 
