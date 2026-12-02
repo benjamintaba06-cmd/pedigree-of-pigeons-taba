@@ -2339,11 +2339,8 @@ body.pigeon-profile-open{overflow:hidden}
   </div>
 </header>
 
-<div id="tabaAdminShortcut" class="hidden" style="max-width:1180px;margin:14px auto;padding:0 18px">
-  <a href="admin.html" class="action" style="display:inline-flex;align-items:center;gap:9px;text-decoration:none">
-    🛡️ Zur exklusiven Admin-Verwaltung
-  </a>
-  <span style="margin-left:10px;color:var(--taba-muted,#6d7b72);font-size:.9rem">Nur für das TABA-Administratorkonto</span>
+<div id="tabaAdminShortcut" class="hidden taba-admin-shortcut">
+  <a href="admin.html" aria-label="Admin-Verwaltung öffnen" title="Admin-Verwaltung öffnen">🛡️ Admin</a>
 </div>
 
 <!-- TABA Begrüßungsleiste -->
@@ -4715,7 +4712,12 @@ function downloadPedigreePDF(){
      .pdf-actions { display:none !important; }
      body { print-color-adjust:exact; -webkit-print-color-adjust:exact; }
    }
- </style>
+ 
+/* Minimaler Schnellzugriff für das Administratorkonto */
+.taba-admin-shortcut{max-width:1180px;margin:8px auto;padding:0 18px;text-align:right}
+.taba-admin-shortcut a{display:inline-flex;align-items:center;gap:5px;padding:5px 9px;border:1px solid rgba(23,63,52,.14);border-radius:8px;background:rgba(255,255,255,.72);color:var(--taba-muted,#6d7b72);font-size:11px;font-weight:600;line-height:1.2;text-decoration:none;box-shadow:none}
+.taba-admin-shortcut a:hover,.taba-admin-shortcut a:focus-visible{color:var(--taba-forest,#173f34);border-color:var(--taba-gold,#c6a45b);outline:none}
+</style>
  </head>
  <body>
    <main>
