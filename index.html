@@ -7452,14 +7452,37 @@ footer nav.footer-legal-nav button.footer-contact-link:focus-visible {
 </style>
 
 <style id="taba-gold-emboss-interaction">
-/* Dezente, dauerhaft sichtbare Goldprägung – ohne Lichtstreifen oder Animation. */
+/* Sichtbare, aber ruhige Goldprägung auf dem gesamten Seitenhintergrund. */
 body{
-  background-color:#f3f4ef;
+  background-color:#f1f2eb !important;
   background-image:
-    radial-gradient(ellipse at 12% 8%,rgba(214,183,122,.105),transparent 38%),
-    radial-gradient(ellipse at 88% 92%,rgba(190,157,91,.075),transparent 42%),
-    repeating-linear-gradient(135deg,rgba(185,151,82,.022) 0,rgba(185,151,82,.022) 1px,transparent 1px,transparent 5px);
-  background-attachment:fixed;
+    radial-gradient(ellipse at 10% 12%,rgba(201,165,91,.19),transparent 42%),
+    radial-gradient(ellipse at 90% 86%,rgba(201,165,91,.14),transparent 44%),
+    repeating-linear-gradient(135deg,rgba(161,128,62,.055) 0,rgba(161,128,62,.055) 1px,transparent 1px,transparent 6px),
+    repeating-linear-gradient(45deg,rgba(255,255,255,.32) 0,rgba(255,255,255,.32) 1px,transparent 1px,transparent 7px) !important;
+  background-attachment:fixed !important;
+}
+/* Kacheln: deutlich sichtbarer Verlauf von frischem Grün zu warmem Gold. */
+.dashboard-community-action{
+  background:linear-gradient(110deg,#c5e8d0 0%,#dce5b9 48%,#efd18c 100%) !important;
+  border:1px solid #b99a55 !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.78),0 4px 12px rgba(80,91,55,.09);
+  transition:background .22s ease,transform .16s ease,box-shadow .16s ease,border-color .16s ease !important;
+}
+.dashboard-community-action:hover,
+.dashboard-community-action:focus-visible{
+  background:linear-gradient(110deg,#a8d9b8 0%,#d4d99a 48%,#e6bb65 100%) !important;
+  border-color:#9c7935 !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.65),0 8px 20px rgba(116,88,34,.2) !important;
+}
+.dashboard-community-action:active{
+  background:linear-gradient(110deg,#83c99d 0%,#cbd17f 48%,#dcae4f 100%) !important;
+  transform:translateY(1px) scale(.985) !important;
+  box-shadow:inset 0 3px 8px rgba(73,78,43,.2),0 1px 3px rgba(73,78,43,.12) !important;
+  border-color:#876525 !important;
+}
+@media(prefers-reduced-motion:reduce){
+  .dashboard-community-action{transition:none !important}
 }
 </style>
 
