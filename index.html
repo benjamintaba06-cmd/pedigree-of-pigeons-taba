@@ -1804,6 +1804,9 @@ hr{border-color:var(--taba-line)!important}
 .dashboard-title-link:focus-visible,.dashboard-heading-link:focus-visible{outline:3px solid #c5aa70;outline-offset:5px;border-radius:6px}
 .dashboard-heading-link:hover h3{text-decoration:underline;text-decoration-color:#c5aa70;text-underline-offset:4px}
 .dashboard-date{font-size:11px;color:var(--taba-muted,#78857d)}.dashboard-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
+.dashboard-stat-link{cursor:pointer;transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease}
+.dashboard-stat-link:hover{transform:translateY(-2px);border-color:#c5aa70;box-shadow:0 10px 26px rgba(24,55,43,.10)}
+.dashboard-stat-link:focus-visible{outline:3px solid #c5aa70;outline-offset:3px}
 .dashboard-stat{position:relative;display:grid;grid-template-columns:42px 1fr;align-items:center;column-gap:11px;padding:18px;background:var(--taba-paper,#fffefa);border:1px solid var(--taba-line,#e7e8df);border-radius:16px;box-shadow:0 8px 24px rgba(24,55,43,.045)}
 .stat-icon{grid-row:span 2;width:40px;height:40px;display:grid;place-items:center;border-radius:12px;background:var(--taba-mint,#eaf1eb);color:var(--taba-forest,#173f34);font-size:18px}
 .stat-label{font-size:11px;color:var(--taba-muted,#78857d);font-weight:600}.dashboard-stat strong{font:600 28px 'Cormorant Garamond',Georgia,serif;color:var(--taba-forest,#173f34);line-height:1.15}.dashboard-stat small{grid-column:2;color:#9aa49c;font-size:9px;margin-top:3px}
@@ -2579,7 +2582,7 @@ footer nav.footer-legal-nav .footer-contact-link:focus-visible{
     <div class="dashboard-panel dashboard-activity-panel">
       <div class="dashboard-panel-head dashboard-duplicate-breeding-head"><div><span class="dashboard-kicker">ZUCHT & PLANUNG</span><h3>Aktuelle Zuchtaktivitäten</h3></div><button class="dashboard-text-link" type="button" onclick="showById('breeding')">Zucht öffnen ↗</button></div>
       <div id="dashboardBreedingActivity" class="dashboard-list dashboard-duplicate-breeding-list"><p class="dashboard-empty">Zuchtaktivitäten werden geladen …</p></div>
-      <div class="dashboard-panel-head dashboard-calendar-head"><div><span class="dashboard-kicker">PLANUNG</span><h3>Termine & Erinnerungen</h3><p class="sub">Alles Wichtige, das als Nächstes ansteht.</p></div><button class="dashboard-text-link" type="button" onclick="showById('eventsCalendar')">Kalender ↗</button></div>
+      <div class="dashboard-panel-head dashboard-calendar-head"><div><span class="dashboard-kicker">TERMINE</span><h3>Termine</h3><p class="sub">Alles Wichtige, das als Nächstes ansteht.</p></div><button class="dashboard-text-link" type="button" onclick="showById('eventsCalendar')">Alle Termine ↗</button></div>
       <div class="dashboard-subsection-head dashboard-upcoming-subhead"><div><span class="dashboard-kicker">TERMINE</span><h3>Anstehende Termine</h3></div></div>
       <div id="dashboardUpcomingEvents" class="dashboard-list"><p class="dashboard-empty">Termine werden geladen …</p></div>
       <div class="dashboard-subsection-head"><div><span class="dashboard-kicker">ERINNERUNGEN</span><h3>Offene Erinnerungen</h3></div></div>
@@ -7049,7 +7052,7 @@ function updateTabaDashboard(){
     '<article class="dashboard-stat"><span class="stat-icon">🕊</span><span class="stat-label">Tauben im Bestand</span><strong>'+all.length+'</strong><small>Deine Tauben</small></article>'+
     '<article class="dashboard-stat"><span class="stat-icon">🧬</span><span class="stat-label">Aktive Zuchtpaare</span><strong id="dashboardPairsCount">–</strong><small>Aktuell zusammengeführt</small></article>'+
     '<article class="dashboard-stat"><span class="stat-icon">🌱</span><span class="stat-label">Jungtiere dieses Jahr</span><strong>'+young+'</strong><small>Nach Geburtsdatum</small></article>'+
-    '<article class="dashboard-stat"><span class="stat-icon">🔔</span><span class="stat-label">Offene Erinnerungen</span><strong id="dashboardRemindersCount">–</strong><small>Für kommende Termine</small></article>';
+    '<article class="dashboard-stat dashboard-stat-link" role="link" tabindex="0" aria-label="Termine öffnen" onclick="showById(\'eventsCalendar\')" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();showById(\'eventsCalendar\')}"><span class="stat-icon">🔔</span><span class="stat-label">Offene Erinnerungen</span><strong id="dashboardRemindersCount">–</strong><small>Termine öffnen ↗</small></article>';
   const recent=all.slice(0,3);
   birds.innerHTML=recent.length?recent.map(p=>{
     const photo=p.photo_url?'<img src="'+esc(p.photo_url)+'" alt="Taube '+esc(p.ring)+'">':'🕊️';
