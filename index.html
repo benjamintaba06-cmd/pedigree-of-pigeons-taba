@@ -2453,6 +2453,12 @@ footer nav.footer-legal-nav .footer-contact-link:focus-visible{
   font:500 11px/1.3 inherit!important;text-decoration:none!important;
 }
 </style>
+
+<style id="taba-selection-cleanup">
+  /* Verhindert die auffällige blaue Browser-Markierung bei versehentlicher Textauswahl. */
+  ::selection { background: transparent !important; color: inherit !important; }
+  ::-moz-selection { background: transparent !important; color: inherit !important; }
+</style>
 </head>
 <body>
 
