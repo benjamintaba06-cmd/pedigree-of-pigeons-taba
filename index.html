@@ -1008,13 +1008,13 @@ button, button.action, .action, input[type="submit"] {
   letter-spacing: .005em;
   transition: background .16s ease, transform .16s ease, box-shadow .16s ease;
 }
-button:not(.logout-button):not(.danger-action):not(.stats-close),
+button:not(.logout-button):not(.danger-action):not(.stats-close):not(.footer-contact-link),
 button.action, .action, input[type="submit"] {
   background: var(--taba-forest) !important;
   border: 1px solid var(--taba-forest) !important;
   color: #fff !important;
 }
-button:not(.logout-button):not(.danger-action):not(.stats-close):hover,
+button:not(.logout-button):not(.danger-action):not(.stats-close):not(.footer-contact-link):hover,
 button.action:hover, .action:hover, input[type="submit"]:hover {
   background: var(--taba-forest-deep) !important;
   border-color: var(--taba-forest-deep) !important;
@@ -6958,38 +6958,36 @@ async function loadTabaDashboardDetails(){
 
 
 <style id="footer-contact-final-override">
-/* Kontakt exakt wie die beiden benachbarten Footer-Textlinks darstellen. */
-footer nav.footer-legal-nav .footer-contact-link,
-footer nav.footer-legal-nav .footer-contact-link:hover,
-footer nav.footer-legal-nav .footer-contact-link:active,
-footer nav.footer-legal-nav .footer-contact-link:focus,
-footer nav.footer-legal-nav .footer-contact-link:focus-visible {
+/* Der Kontakt-Button ist bewusst ein neutraler Textlink, kein Aktionsbutton. */
+footer nav.footer-legal-nav button.footer-contact-link,
+footer nav.footer-legal-nav button.footer-contact-link:hover,
+footer nav.footer-legal-nav button.footer-contact-link:active,
+footer nav.footer-legal-nav button.footer-contact-link:focus,
+footer nav.footer-legal-nav button.footer-contact-link:focus-visible {
+  appearance:none!important;
+  -webkit-appearance:none!important;
   display:inline-flex!important;
   align-items:center!important;
   justify-content:center!important;
-  margin:0!important;
-  padding:2px 9px!important;
   min-height:0!important;
   width:auto!important;
+  margin:0!important;
+  padding:2px 9px!important;
   border:0!important;
   border-radius:0!important;
   background:transparent!important;
   background-color:transparent!important;
   color:var(--taba-muted,#6d7b72)!important;
-  font-family:inherit!important;
-  font-size:11px!important;
-  font-weight:500!important;
-  line-height:1.3!important;
-  letter-spacing:normal!important;
-  text-transform:none!important;
+  font:500 11px/1.3 "DM Sans","Segoe UI",Arial,sans-serif!important;
   box-shadow:none!important;
   text-decoration:none!important;
+  text-transform:none!important;
   transform:none!important;
   filter:none!important;
 }
-footer nav.footer-legal-nav .footer-contact-link:hover,
-footer nav.footer-legal-nav .footer-contact-link:active,
-footer nav.footer-legal-nav .footer-contact-link:focus-visible {
+footer nav.footer-legal-nav button.footer-contact-link:hover,
+footer nav.footer-legal-nav button.footer-contact-link:active,
+footer nav.footer-legal-nav button.footer-contact-link:focus-visible {
   background:transparent!important;
   background-color:transparent!important;
   color:var(--taba-muted,#6d7b72)!important;
