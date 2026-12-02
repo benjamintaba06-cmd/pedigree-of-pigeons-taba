@@ -1511,6 +1511,14 @@ button.breeder-profile-back:focus-visible {
 .taba-market-nav button{padding:12px 16px;border-radius:999px;background:#f0f4f0;color:#29443b;transition:background .18s ease,transform .18s ease}
 .taba-market-nav button:hover{background:#e2eee6;transform:translateY(-1px)}
 .taba-market-nav button.active{background:var(--taba-forest);color:#fff}
+.dashboard-community-row{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(240px,.8fr);gap:16px;align-items:stretch;margin:22px 0 26px}
+.dashboard-community-row .dashboard-marketplace{margin:0;min-width:0}
+.dashboard-community-messages{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;text-align:left;gap:12px;min-width:0;cursor:pointer;transition:transform .16s ease,border-color .16s ease,box-shadow .16s ease}
+.dashboard-community-messages:hover{transform:translateY(-2px);border-color:#c5aa70;box-shadow:0 12px 30px rgba(24,55,43,.10)}
+.dashboard-community-message-icon{display:grid;place-items:center;width:48px;height:48px;border-radius:14px;background:#eaf1eb;font-size:23px}
+.dashboard-community-messages h3{margin:0;color:var(--taba-forest,#173f34);font:600 24px 'Cormorant Garamond',Georgia,serif}
+.dashboard-community-message-link{color:#8b7447;font-size:12px;font-weight:650}
+@media(max-width:850px){.dashboard-community-row{grid-template-columns:minmax(0,1fr)}}
 .dashboard-marketplace{margin:22px 0 26px;padding:22px;background:#fff;border:1px solid var(--taba-line);border-radius:20px;box-shadow:var(--taba-shadow)}
 .dashboard-marketplace .dashboard-panel-head{align-items:flex-start;gap:14px}
 .dashboard-marketplace .dashboard-panel-head h3{margin:5px 0}
@@ -2633,10 +2641,15 @@ footer nav.footer-legal-nav .footer-contact-link:focus-visible{
     </div>
 
   </div>
-  <section class="dashboard-marketplace" aria-labelledby="dashboardMarketplaceTitle">
-    <div class="dashboard-panel-head"><div><span class="dashboard-kicker">GEMEINSCHAFT</span><h3 id="dashboardMarketplaceTitle">Aktuelle Taubenangebote</h3><p class="sub">Entdecke Angebote aus der TABA-Züchtergemeinschaft.</p></div><button class="dashboard-text-link" type="button" onclick="showMarketplace()">Alle Angebote ansehen ↗</button></div>
-    <div id="dashboardMarketListings" class="dashboard-market-grid"><p class="dashboard-empty">Aktuelle Angebote werden geladen …</p></div>
-  </section>
+  <div class="dashboard-community-row">
+    <section class="dashboard-marketplace" aria-labelledby="dashboardMarketplaceTitle">
+      <div class="dashboard-panel-head"><div><span class="dashboard-kicker">GEMEINSCHAFT</span><h3 id="dashboardMarketplaceTitle">Aktuelle Taubenangebote</h3><p class="sub">Entdecke Angebote aus der TABA-Züchtergemeinschaft.</p></div><button class="dashboard-text-link" type="button" onclick="showMarketplace()">Alle Angebote ansehen ↗</button></div>
+      <div id="dashboardMarketListings" class="dashboard-market-grid"><p class="dashboard-empty">Aktuelle Angebote werden geladen …</p></div>
+    </section>
+    <button type="button" class="dashboard-panel dashboard-community-messages" onclick="showCommunityMessages()" aria-label="Nachrichten öffnen">
+      <span class="dashboard-kicker">GEMEINSCHAFT</span><span class="dashboard-community-message-icon">✉️</span><h3>Nachrichten</h3><span class="dashboard-community-message-link">Unterhaltungen öffnen ↗</span>
+    </button>
+  </div>
 </section>
 
 <section id="pigeonData" class="hidden">
@@ -7129,7 +7142,7 @@ function updateTabaDashboard(){
     '<article class="dashboard-stat dashboard-stat-link" role="link" tabindex="0" aria-label="Zucht und Gesundheit öffnen" onclick="showById(\'breeding\')" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();showById(\'breeding\')}"><span class="stat-icon">🧬</span><span class="stat-label">Gesundheit</span><strong id="dashboardPairsCount">–</strong><small>Zucht öffnen ↗</small></article>'+
     '<article class="dashboard-stat dashboard-stat-link" role="link" tabindex="0" aria-label="Jungtiere in Meine Tauben ansehen" onclick="showById(\'pigeons\')" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();showById(\'pigeons\')}"><span class="stat-icon">🌱</span><span class="stat-label">Jungtiere dieses Jahr</span><strong>'+young+'</strong><small>Meine Tauben öffnen ↗</small></article>'+
     '<article class="dashboard-stat dashboard-stat-link" role="link" tabindex="0" aria-label="Termine öffnen" onclick="showById(\'eventsCalendar\')" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();showById(\'eventsCalendar\')}"><span class="stat-icon">🔔</span><span class="stat-label">Offene Erinnerungen</span><strong id="dashboardRemindersCount">–</strong><small>Termine öffnen ↗</small></article>'+
-    '<article class="dashboard-stat dashboard-stat-link dashboard-message-stat" role="link" tabindex="0" aria-label="Nachrichten öffnen" onclick="showCommunityMessages()" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();showCommunityMessages()}"><span class="stat-icon">✉️</span><span class="stat-label">Nachrichten</span><strong> </strong><small>Nachrichten öffnen ↗</small></article>';
+    '';
   const recent=all.slice(0,3);
   birds.innerHTML=recent.length?recent.map(p=>{
     const photo=p.photo_url?'<img src="'+esc(p.photo_url)+'" alt="Taube '+esc(p.ring)+'">':'🕊️';
