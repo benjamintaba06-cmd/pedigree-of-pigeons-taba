@@ -2579,12 +2579,7 @@ footer nav.footer-legal-nav .footer-contact-link:focus-visible{
       <div class="dashboard-panel-head"><div><span class="dashboard-kicker">DEINE KOLLEKTION</span><h3>Zuletzt hinzugefügt</h3></div><button class="dashboard-text-link" onclick="showById('pigeons')" type="button">Alle Tauben ansehen ↗</button></div>
       <div class="dashboard-bird-grid" id="dashboardBirds"><div class="dashboard-empty">Deine Tauben erscheinen hier, sobald dein Bestand geladen ist.</div></div>
     </div>
-    <div class="dashboard-panel dashboard-activity-panel">
-      <div class="dashboard-panel-head dashboard-duplicate-breeding-head"><div><span class="dashboard-kicker">ZUCHT</span><h3>Aktuelle Zuchtaktivitäten</h3></div><button class="dashboard-text-link" type="button" onclick="showById('breeding')">Zucht öffnen ↗</button></div>
-      <div id="dashboardBreedingActivity" class="dashboard-list dashboard-duplicate-breeding-list"><p class="dashboard-empty">Zuchtaktivitäten werden geladen …</p></div>
-      <div id="dashboardUpcomingEvents" class="hidden" aria-hidden="true"></div>
-      <div id="dashboardOpenReminders" class="hidden" aria-hidden="true"></div>
-    </div>
+
   </div>
   <section class="dashboard-marketplace" aria-labelledby="dashboardMarketplaceTitle">
     <div class="dashboard-panel-head"><div><span class="dashboard-kicker">GEMEINSCHAFT</span><h3 id="dashboardMarketplaceTitle">Aktuelle Taubenangebote</h3><p class="sub">Entdecke Angebote aus der TABA-Züchtergemeinschaft.</p></div><button class="dashboard-text-link" type="button" onclick="showMarketplace()">Alle Angebote ansehen ↗</button></div>
@@ -7046,9 +7041,9 @@ function updateTabaDashboard(){
   const year=new Date().getFullYear();
   const young=all.filter(p=>p.birth&&String(p.birth).slice(0,4)===String(year)).length;
   stats.innerHTML=
-    '<article class="dashboard-stat"><span class="stat-icon">🕊</span><span class="stat-label">Tauben im Bestand</span><strong>'+all.length+'</strong><small>Deine Tauben</small></article>'+
-    '<article class="dashboard-stat"><span class="stat-icon">🧬</span><span class="stat-label">Aktive Zuchtpaare</span><strong id="dashboardPairsCount">–</strong><small>Aktuell zusammengeführt</small></article>'+
-    '<article class="dashboard-stat"><span class="stat-icon">🌱</span><span class="stat-label">Jungtiere dieses Jahr</span><strong>'+young+'</strong><small>Nach Geburtsdatum</small></article>'+
+    '<article class="dashboard-stat dashboard-stat-link" role="link" tabindex="0" aria-label="Meine Tauben öffnen" onclick="showById(\'pigeons\')" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();showById(\'pigeons\')}"><span class="stat-icon">🕊</span><span class="stat-label">Tauben im Bestand</span><strong>'+all.length+'</strong><small>Meine Tauben öffnen ↗</small></article>'+
+    '<article class="dashboard-stat dashboard-stat-link" role="link" tabindex="0" aria-label="Zucht und Gesundheit öffnen" onclick="showById(\'breeding\')" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();showById(\'breeding\')}"><span class="stat-icon">🧬</span><span class="stat-label">Aktive Zuchtpaare</span><strong id="dashboardPairsCount">–</strong><small>Zucht öffnen ↗</small></article>'+
+    '<article class="dashboard-stat dashboard-stat-link" role="link" tabindex="0" aria-label="Jungtiere in Meine Tauben ansehen" onclick="showById(\'pigeons\')" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();showById(\'pigeons\')}"><span class="stat-icon">🌱</span><span class="stat-label">Jungtiere dieses Jahr</span><strong>'+young+'</strong><small>Meine Tauben öffnen ↗</small></article>'+
     '<article class="dashboard-stat dashboard-stat-link" role="link" tabindex="0" aria-label="Termine öffnen" onclick="showById(\'eventsCalendar\')" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();showById(\'eventsCalendar\')}"><span class="stat-icon">🔔</span><span class="stat-label">Offene Erinnerungen</span><strong id="dashboardRemindersCount">–</strong><small>Termine öffnen ↗</small></article>';
   const recent=all.slice(0,3);
   birds.innerHTML=recent.length?recent.map(p=>{
