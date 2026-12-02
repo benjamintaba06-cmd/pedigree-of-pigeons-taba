@@ -5742,9 +5742,12 @@ async function updateMessageUnreadBadge(user, unreadMessages) {
   if (conversationDot) conversationDot.classList.toggle('hidden', unreadConversationCount === 0);
   if (notificationDot) notificationDot.classList.toggle('hidden', unreadNotificationCount === 0);
   if (navBadge) {
-    const totalUnread = unreadConversationCount + unreadNotificationCount;
-    navBadge.classList.toggle('hidden', totalUnread === 0);
-    navBadge.title = totalUnread ? `${totalUnread} ungelesene Hinweise` : '';
+    // Der Punkt unter „Gemeinschaft“ zeigt ausschließlich ungelesene Chat-Nachrichten.
+    // Benachrichtigungen behalten ihren eigenen Punkt im Benachrichtigungsbereich.
+    navBadge.classList.toggle('hidden', unreadConversationCount === 0);
+    navBadge.title = unreadConversationCount
+      ? `${unreadConversationCount} ungelesene Nachrichten`
+      : '';
   }
 }
 
