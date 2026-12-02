@@ -3244,8 +3244,10 @@ function showById(id){
 function showMarketplace(button){
   const navButton = button || document.querySelector('nav button[onclick="showMarketplace(this)"]');
   show('breeders', navButton);
-  const salesTab = document.querySelector('[data-breeder-panel="sales"]');
-  showBreederPanel('sales', salesTab);
+  document.querySelectorAll('.breeder-panel').forEach(panel => panel.classList.add('hidden'));
+  document.getElementById('breederPanel-sales')?.classList.remove('hidden');
+  document.querySelectorAll('.breeder-subnav button').forEach(tab => tab.classList.remove('active'));
+  document.querySelector('[data-breeder-panel="sales"]')?.classList.add('active');
 }
 
 function showInboxPanel(name, button){
