@@ -2075,6 +2075,9 @@ input:focus,select:focus,textarea:focus{border-color:var(--taba-sage);box-shadow
 </style>
 <style id="taba-pigeon-management">
 #pigeons{max-width:1180px;margin:0 auto}
+#pigeons>.pigeon-filter-toolbar,#pigeons>.pigeon-results-heading,#pigeons>#list{grid-column:2}
+#pigeons>.pigeon-filter-toolbar{min-width:0}
+#pigeons>.pigeon-results-heading{min-width:0}
 #pigeons>h2{font-size:clamp(25px,3vw,34px);color:var(--taba-forest);margin-bottom:5px}
 .pigeon-wizard-card{padding:clamp(17px,2.4vw,28px);border-radius:18px;background:#fff}
 .pigeon-wizard-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
@@ -2416,7 +2419,7 @@ body.pigeon-profile-open{overflow:hidden}
     <h4>4. Foto</h4>
     <p class="sub">Ein Foto macht deine Taubenkarte leichter wiedererkennbar. Du kannst diesen Schritt überspringen.</p>
     <label for="pigeonPhoto">Taubenfoto <span class="optional-mark">optional · maximal 8 MB</span></label>
-    <input id="pigeonPhoto" type="file" accept="image/*">
+    <input id="pigeonPhoto" type="file" accept="image/*" onchange="updatePigeonPhotoName(this)">
     <p id="pigeonPhotoName" class="taba-muted" aria-live="polite">Noch kein Foto ausgewählt.</p>
   </div>
   <div class="pigeon-wizard-step hidden" data-wizard-step="5">
@@ -2525,7 +2528,7 @@ body.pigeon-profile-open{overflow:hidden}
    <label>Vater</label><select id="youngFather"></select>
    <label>Mutter</label><select id="youngMother"></select>
    <button class="action" onclick="saveYoungPigeon()">Jungtier speichern & Stammbaum verknüpfen</button>
-   <p class="taba-muted">Eltern werden direkt in den Feldern father_id und mother_id der neuen Taube gespeichert.</p>
+   <p class="taba-muted">Die ausgewählten Eltern werden direkt mit der Jungtaube im Stammbaum verknüpft.</p>
   </div>
   <div class="taba-module-card">
    <h3>3. Gesundheitsakte</h3>
@@ -3420,6 +3423,7 @@ function startTabaReminderChecks(){
 function show(id, btn) {
   const section = document.getElementById(id);
   if (!section) return;
+  closePigeonProfile();
 
   document.querySelectorAll('main section').forEach(s => s.classList.add('hidden'));
   section.classList.remove('hidden');
@@ -3969,6 +3973,10 @@ function updatePigeonWizardSummary(){
   ];
   host.innerHTML=rows.map(row=>'<div class="pigeon-summary-row"><span>'+esc(row[0])+'</span><strong>'+esc(row[1])+'</strong></div>').join('');
 }
+function updatePigeonPhotoName(input){
+  const label=document.getElementById('pigeonPhotoName');
+  if(label)label.textContent=input?.files?.[0]?.name||'Noch kein Foto ausgewählt.';
+}
 function resetPigeonWizard(){
   ['ring','name','breed','color','birth','notes','newPigeonFather','newPigeonMother'].forEach(id=>{const field=document.getElementById(id);if(field)field.value='';});
   const photo=document.getElementById('pigeonPhoto');if(photo)photo.value='';
@@ -3991,11 +3999,13 @@ function switchPigeonProfileTab(id,tab){
   const bird=pigeons.find(p=>String(p.id)===String(id));
   if(bird)renderPigeonProfileTab(bird,tab);
 }
+let pigeonProfileRequestId=0;
 async function renderPigeonProfileTab(bird,tab){
+  const profileRequest=++pigeonProfileRequestId;
   const host=document.getElementById('pigeonProfileContent');if(!host)return;
   const title=document.getElementById('pigeonProfileTitle');
   if(title)title.textContent=bird.name||bird.ring||'Taubenprofil';
-  const tabs=[['overview','Übersicht'],['pedigree','Abstammung'],['health','Gesundheit'],['performance','Flugleistung'],['images','Bilder']];
+  const tabs=[['overview','Übersicht'],['pedigree','Abstammung'],['breeding','Zucht'],['health','Gesundheit'],['performance','Flugleistung'],['images','Bilder']];
   const sex=bird.sex==='male'?'Täuber':bird.sex==='female'?'Täubin':'Unbekannt';
   const date=bird.birth?new Date(String(bird.birth).slice(0,10)+'T12:00:00').toLocaleDateString('de-DE',{month:'long',year:'numeric'}):'Nicht angegeben';
   let body='';
@@ -4008,7 +4018,9 @@ async function renderPigeonProfileTab(bird,tab){
     const father=pigeons.find(p=>String(p.id)===String(bird.father));
     const mother=pigeons.find(p=>String(p.id)===String(bird.mother));
     const parentLabel=(p,id,kind)=>id?(p?esc(p.ring)+(p.name?' · '+esc(p.name):''):'Hinterlegt, nicht im eigenen Bestand'):'Noch nicht zugeordnet';
+    const descendants=pigeons.filter(p=>String(p.father)===String(bird.id)||String(p.mother)===String(bird.id));
     body='<div class="pigeon-profile-parents"><article><small>VATER</small><strong>'+(bird.father?parentLabel(father,bird.father,'Vater'):'Noch nicht zugeordnet')+'</strong></article><article><small>MUTTER</small><strong>'+(bird.mother?parentLabel(mother,bird.mother,'Mutter'):'Noch nicht zugeordnet')+'</strong></article></div>'+
+      '<h4>Nachkommen</h4>'+(descendants.length?descendants.map(p=>'<div class="pigeon-profile-record"><strong>'+esc(p.ring)+'</strong><span>'+esc(p.name||'Ohne Namen')+'</span></div>').join(''):'<p class="sub">Für diese Taube sind noch keine Nachkommen im eigenen Bestand verknüpft.</p>')+
       '<button type="button" class="action" onclick="openPigeonPedigree(&#39;'+esc(bird.id)+'&#39;)">Vollständigen Stammbaum öffnen</button>';
   }else if(tab==='health'||tab==='performance'){
     const {data:authData,error:authError}=await supabaseClient.auth.getUser();
@@ -4020,10 +4032,22 @@ async function renderPigeonProfileTab(bird,tab){
       const {data,error}=await supabaseClient.from('taba_flight_results').select('flight_date,distance_km,duration_minutes,placement,notes').eq('owner_id',authData.user.id).eq('pigeon_id',bird.id).order('flight_date',{ascending:false}).limit(100);
       body=error?'<p class="sub">Die Flugleistungen konnten nicht geladen werden.</p>':(data||[]).length?(data||[]).map(row=>'<div class="pigeon-profile-record"><strong>'+new Date(row.flight_date+'T12:00:00').toLocaleDateString('de-DE')+'</strong><span>'+esc(row.distance_km??'–')+' km · '+esc(row.duration_minutes??'–')+' Min. · Platz '+esc(row.placement??'–')+'<br>'+esc(row.notes||'')+'</span></div>').join(''):'<p class="sub">Noch keine Flugleistungen vorhanden.</p>';
     }
+  }else if(tab==='breeding'){
+    const {data:authData,error:authError}=await supabaseClient.auth.getUser();
+    if(authError||!authData?.user){body='<p class="sub">Bitte melde dich erneut an.</p>';}
+    else{
+      const {data,error}=await supabaseClient.from('taba_breeding_pairs').select('male_id,female_id,pair_date,status,note').eq('owner_id',authData.user.id).or('male_id.eq.'+bird.id+',female_id.eq.'+bird.id).order('pair_date',{ascending:false}).limit(30);
+      body=error?'<p class="sub">Die Zuchtinformationen konnten nicht geladen werden.</p>':(data||[]).length?(data||[]).map(pair=>{
+        const partnerId=String(pair.male_id)===String(bird.id)?pair.female_id:pair.male_id;
+        const partner=pigeons.find(p=>String(p.id)===String(partnerId));
+        return '<div class="pigeon-profile-record"><strong>'+(partner?esc(partner.ring)+(partner.name?' · '+esc(partner.name):''):'Zuchtpartner nicht im eigenen Bestand')+'</strong><span>'+(pair.status==='active'?'Aktives Zuchtpaar':'Zuchtpaar')+(pair.pair_date?' · '+new Date(pair.pair_date+'T12:00:00').toLocaleDateString('de-DE'):'')+(pair.note?' · '+esc(pair.note):'')+'</span></div>';
+      }).join(''):'<p class="sub">Für diese Taube ist noch kein Zuchtpaar dokumentiert.</p>';
+    }
   }else if(tab==='images'){
     body=bird.photo_url?'<img class="pigeon-profile-large-photo" src="'+esc(bird.photo_url)+'" alt="Foto '+esc(bird.ring)+'">':'<p class="sub">Für diese Taube ist noch kein Foto hinterlegt.</p>';
     body+='<button type="button" class="action" onclick="changePigeonPhoto(&#39;'+esc(bird.id)+'&#39;)">📷 Foto hinzufügen oder ändern</button>';
   }
+  if(profileRequest!==pigeonProfileRequestId)return;
   host.innerHTML='<div class="pigeon-profile-tabs">'+tabs.map(item=>'<button type="button" class="'+(item[0]===tab?'active':'')+'" onclick="switchPigeonProfileTab(&#39;'+esc(bird.id)+'&#39;,&#39;'+item[0]+'&#39;)">'+item[1]+'</button>').join('')+'</div>'+
     '<div class="pigeon-profile-tab-content">'+body+'</div>';
 }
