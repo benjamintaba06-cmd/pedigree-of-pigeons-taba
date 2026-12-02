@@ -61,16 +61,22 @@ Status: bestehende Stammbaumlogik analysiert und die Bedienoberfläche erweitert
 
 ## Phase 4 — Zucht & Gesundheit
 
-1. Vor UI-Änderungen nachvollziehen, welche Funktionen in welche parallelen Zucht-, Gesundheits- und Leistungstabellen schreiben.
-2. Unterbereiche und geführte Formulare vereinheitlichen, ohne Datensätze unbemerkt zwischen Modellen zu verschieben.
-3. Owner-Filter und RLS-Verhalten aller bestehenden Abfragen prüfen.
+Status: im Frontend umgesetzt; Syntax und Struktur geprüft.
 
+- Der Bereich ist in fünf klare Unterbereiche gegliedert: Zuchtpaare, Jungtiere, Gesundheitsakte, Flugleistungen und Zuchtkalender.
+- Die vorhandenen Eingabe- und Speicherfunktionen bleiben erhalten; die Beschriftungen wurden in klare Aktionen umformuliert.
+- Die Leistungsübersicht erscheint im Flugleistungsbereich.
+- Die bestehende Tabellenaufteilung und Owner-Filter bleiben erhalten; keine Daten wurden zwischen den historischen Modellen verschoben.
+- Keine Datenbank-, RLS-, Edge-Function- oder Storage-Änderung.
 ## Phase 5 — Gemeinschaft
 
-1. Beiträge, Züchterverzeichnis, Nachrichten und Marktplatz visuell vereinheitlichen.
-2. Bildorientierte Angebotskarten ausschließlich mit den Feldern der vorhandenen sicheren Marktplatz-RPC darstellen.
-3. Nachrichten, Benachrichtigungsaktionen, Moderation und Verkäuferkontakt erhalten.
+Status: bestehende Funktionen und Unterbereiche visuell überarbeitet; Syntax geprüft.
 
+- Beiträge, Taubenangebote, Züchterverzeichnis und Nachrichten sind über einen einheitlichen Gemeinschaftsbereich erreichbar.
+- Nachrichten und Benachrichtigungen sind als getrennte Unterbereiche des Posteingangs erreichbar.
+- Community-Beiträge, Züchterkarten und Marktplatzkarten erhalten ein einheitliches Kartenlayout.
+- Marktplatzdaten kommen weiterhin ausschließlich aus der vorhandenen sicheren RPC get_active_sales_market.
+- Einschränkung: Die RPC gibt derzeit keine freigegebenen Angebotsfotos oder Foto-URLs zurück. Deshalb zeigt die Oberfläche eine Taubenillustration statt erfundener oder aus privaten Speicherpfaden abgeleiteter Bilder. Eine echte Angebotsgalerie benötigt zuerst ein explizites Freigabekonzept und eine Backend-Prüfung.
 ## Qualitäts- und Freigabekriterien
 
 - Syntaxprüfung aller Inline-Skripte nach jeder Änderung.
