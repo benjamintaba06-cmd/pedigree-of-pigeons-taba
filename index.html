@@ -2665,8 +2665,8 @@ footer nav.footer-legal-nav .footer-contact-link:focus-visible{
 <p class="sub">Verfolge die Abstammung über mehrere Generationen. Fehlende Elternteile kannst du direkt hier zuordnen oder neu anlegen.</p>
 <div class="card">
 <label>Ausgangspunkt auswählen</label>
-<div class="qr-input-row"><select id="selected" onchange="tree()"><option value="">Noch keine Taube vorhanden</option></select>
-<button type="button" class="qr-scan-button" onclick="openQrScanner('selected')" aria-label="QR-Code für Stammbaum-Ausgangspunkt scannen">▦ QR scannen</button></div>
+<div class="qr-input-row pedigree-start-row"><select id="selected" onchange="tree()"><option value="">Bitte Taube auswählen</option></select>
+<button type="button" class="qr-scan-button" onclick="openQrScanner('selected')" aria-label="QR-Code für Stammbaum-Ausgangspunkt scannen">▦ QR scannen</button><button type="button" class="tree-node-button pedigree-start-add" onclick="createTreeRoot()">＋ Erste Taube hinzufügen</button></div>
 <div class="pedigree-toolbar">
   <label for="pedigreeGenerations">Generationen</label>
   <select id="pedigreeGenerations" onchange="tree()" aria-label="Anzahl der Vorfahrengenerationen">
@@ -4445,7 +4445,7 @@ function tree(){
  const el=document.getElementById('treeview');
  if(!el) return;
  if(!p){
-   el.innerHTML=`<div class="centerbird"><div>🕊️</div><strong>Dein Stammbaum beginnt hier</strong><div>Wähle oben eine Taube aus oder füge deine erste hinzu.</div><button type="button" class="tree-node-button" onclick="createTreeRoot()">＋ Erste Taube hinzufügen</button></div>`;
+   el.innerHTML='';
    return;
  }
  const levels=[[{bird:p,root:true}]];
@@ -7089,6 +7089,92 @@ footer nav.footer-legal-nav button.footer-contact-link:focus-visible {
 }
 .dashboard-activity-panel > .dashboard-calendar-head {
   margin-top:0!important;
+}
+</style>
+
+<style id="pedigree-start-card-premium">
+/* Der obere Auswahlbereich übernimmt die hochwertige grüne Gestaltung des bisherigen Leerzustands. */
+#pedigree > .card:first-of-type{
+  padding:clamp(18px,2.5vw,28px)!important;
+  border:1px solid #b99a59!important;
+  border-radius:20px!important;
+  background:linear-gradient(125deg,#153b32 0%,#1d4b3b 58%,#285b49 100%)!important;
+  color:#fff!important;
+  box-shadow:0 12px 30px rgba(21,59,50,.12)!important;
+}
+#pedigree > .card:first-of-type > label,
+#pedigree > .card:first-of-type .pedigree-toolbar > label{
+  color:#e4d3a8!important;
+  font-weight:750!important;
+  letter-spacing:.07em!important;
+  text-transform:uppercase!important;
+}
+#pedigree > .card:first-of-type .sub,
+#pedigree > .card:first-of-type .pedigree-view-toolbar .sub{
+  color:rgba(255,255,255,.78)!important;
+}
+#pedigree > .card:first-of-type .qr-input-row{
+  display:flex!important;
+  flex-wrap:wrap!important;
+  gap:10px!important;
+  align-items:stretch!important;
+}
+#pedigree > .card:first-of-type #selected{
+  flex:1 1 260px!important;
+  min-width:0!important;
+  min-height:48px!important;
+  border:1px solid rgba(214,183,122,.65)!important;
+  border-radius:12px!important;
+  background:#fff!important;
+  color:#26332c!important;
+}
+#pedigree > .card:first-of-type .qr-scan-button,
+#pedigree > .card:first-of-type .pedigree-start-add{
+  min-height:48px!important;
+  padding:11px 16px!important;
+  border:1px solid #d6b77a!important;
+  border-radius:12px!important;
+  background:#d6b77a!important;
+  color:#173d30!important;
+  font-weight:750!important;
+  white-space:nowrap!important;
+  box-shadow:none!important;
+}
+#pedigree > .card:first-of-type .pedigree-toolbar,
+#pedigree > .card:first-of-type .pedigree-view-toolbar{
+  margin-top:14px!important;
+  padding:13px 15px!important;
+  border:1px solid rgba(255,255,255,.16)!important;
+  border-radius:14px!important;
+  background:rgba(255,255,255,.09)!important;
+}
+#pedigree > .card:first-of-type .pedigree-toolbar select{
+  min-height:42px!important;
+  border:1px solid rgba(214,183,122,.5)!important;
+  border-radius:10px!important;
+  background:#fff!important;
+  color:#26332c!important;
+}
+#pedigree > .card:first-of-type .pedigree-zoom-controls button{
+  min-height:42px!important;
+  border:1px solid #d6b77a!important;
+  border-radius:10px!important;
+  background:#d6b77a!important;
+  color:#173d30!important;
+}
+#pedigree > .card:first-of-type .pedigree-zoom-controls span{
+  color:#fff!important;
+}
+#pedigree > .card:first-of-type > #treeview:empty{display:none!important}
+#pedigree > .card:first-of-type .pedigree-analysis-card,
+#pedigree > .card:first-of-type > .card{
+  background:#fff!important;
+  color:#26332c!important;
+  border-color:#e7e4d9!important;
+}
+@media(max-width:600px){
+  #pedigree > .card:first-of-type .pedigree-start-row>*{flex:1 1 100%!important;width:100%!important}
+  #pedigree > .card:first-of-type .pedigree-view-toolbar{display:flex;flex-direction:column;align-items:flex-start;gap:10px}
 }
 </style>
 </body>
