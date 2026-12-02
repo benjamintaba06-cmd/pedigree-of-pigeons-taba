@@ -7452,54 +7452,16 @@ footer nav.footer-legal-nav button.footer-contact-link:focus-visible {
 </style>
 
 <style id="taba-gold-emboss-interaction">
-/* Sehr feine Goldprägung im Seitenhintergrund – bewusst hinter allen Inhalten gehalten. */
+/* Dezente, dauerhaft sichtbare Goldprägung – ohne Lichtstreifen oder Animation. */
 body{
   background-color:#f3f4ef;
   background-image:
     radial-gradient(ellipse at 12% 8%,rgba(214,183,122,.105),transparent 38%),
     radial-gradient(ellipse at 88% 92%,rgba(190,157,91,.075),transparent 42%),
-    repeating-linear-gradient(135deg,rgba(185,151,82,.018) 0,rgba(185,151,82,.018) 1px,transparent 1px,transparent 5px);
+    repeating-linear-gradient(135deg,rgba(185,151,82,.022) 0,rgba(185,151,82,.022) 1px,transparent 1px,transparent 5px);
   background-attachment:fixed;
 }
-body::after{
-  content:"";
-  position:fixed;
-  inset:-35% -60%;
-  z-index:99990;
-  pointer-events:none;
-  opacity:0;
-  transform:translateX(-45%) rotate(-8deg);
-  background:linear-gradient(108deg,transparent 42%,rgba(255,255,255,0) 46%,rgba(231,202,139,.10) 48%,rgba(255,248,220,.34) 49%,rgba(198,158,78,.13) 50%,transparent 54%);
-}
-body.taba-gold-glint::after{
-  animation:tabaGoldGlint 1.15s ease-out both;
-}
-@keyframes tabaGoldGlint{
-  0%{opacity:0;transform:translateX(-45%) rotate(-8deg)}
-  18%{opacity:.9}
-  100%{opacity:0;transform:translateX(45%) rotate(-8deg)}
-}
-@media(prefers-reduced-motion:reduce){
-  body.taba-gold-glint::after{animation:none;opacity:0}
-}
 </style>
-<script id="taba-gold-glint-interaction">
-(function(){
-  let lastGlint=0;
-  function goldGlint(){
-    const now=Date.now();
-    if(now-lastGlint<220)return;
-    lastGlint=now;
-    document.body.classList.remove('taba-gold-glint');
-    void document.body.offsetWidth;
-    document.body.classList.add('taba-gold-glint');
-  }
-  document.addEventListener('click',goldGlint,true);
-  document.addEventListener('keydown',function(event){
-    if(['Enter',' ','Escape','ArrowDown','ArrowUp'].includes(event.key))goldGlint();
-  },true);
-  document.addEventListener('touchstart',goldGlint,{capture:true,passive:true});
-})();
-</script>
+
 </body>
 </html>
