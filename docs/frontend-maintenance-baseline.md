@@ -1,13 +1,13 @@
 # Frontend maintenance baseline — 2026-12-02
 
-This is the current structural inventory after UX/UI phase 1. See ux-redesign-plan.md for the phased scope and verification gates.
+This is the current structural inventory after UX/UI phases 1 and 2. See ux-redesign-plan.md for the phased scope and verification gates.
 
 ## Measured structure
 
-- 310,563 characters and 6,373 lines in index.html.
-- 12 embedded style elements.
-- 1 inline application script block(s) detected by HTML-aware scan; main inline script approximately 165 KB.
-- 132 traditional function declarations and 103 inline event attributes detected by simple source scans.
+- 336,425 characters and 6,682 lines in index.html.
+- 13 embedded style elements.
+- Main inline application script approximately 179 KB.
+- 145 traditional function declarations and 116 inline event attributes detected by simple source scans.
 - Static single-file PWA using vanilla HTML/CSS/JavaScript. QRCode.js and Supabase JS v2 are loaded from jsDelivr. No React/Vue/Vite build pipeline is present.
 - Manifest and Service Worker remain separate production assets; Cloudflare Pages should continue serving the repository root without a build command.
 
@@ -15,8 +15,10 @@ This is the current structural inventory after UX/UI phase 1. See ux-redesign-pl
 
 - Supabase project zntuhivibdibocuarewa uses PostgreSQL 17 and has 32 public tables; RLS is enabled on all 32.
 - Pigeon parent relationships are stored in pigeons.father_id and pigeons.mother_id.
+- The add-pigeon wizard writes only to the existing pigeons table and existing pigeon-photos storage bucket. Parent relationships use the existing father_id/mother_id columns.
+- The pigeon profile reads health and flight records from the same existing models used by the current breeding hub: taba_pigeon_health and taba_flight_results.
 - There are overlapping/legacy models for pairings (pairings and taba_breeding_pairs), health (taba_health_records and taba_pigeon_health) and flight results (taba_flight_records and taba_flight_results). Do not merge or migrate these as part of UI work.
-- The dashboard reads from existing pigeons, taba_breeding_pairs, taba_calendar_events and taba_breeding_events data. No schema or policy change was required for phase 1.
+- The dashboard reads from existing pigeons, taba_breeding_pairs, taba_calendar_events and taba_breeding_events data. No schema or policy change was required for phases 1 or 2.
 
 ## Safe refactoring rules
 
