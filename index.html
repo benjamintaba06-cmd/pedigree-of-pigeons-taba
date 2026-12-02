@@ -2898,6 +2898,7 @@ async function closeContactRequest(id) {
 }
  let pigeons=[];
  let activeConversationId = null;
+let activeConversationOtherName = 'Chatpartner';
 try{pigeons=JSON.parse(localStorage.getItem('taba_pigeons')||'[]')}catch(e){pigeons=[]}
   
 const TABA_CALENDAR_TIME_ZONE = 'Europe/Berlin';
@@ -4702,9 +4703,10 @@ function filterNewConversationBreeders() {
   }
 
   activeConversationId = conversation.id;
+  activeConversationOtherName = breeder.display_name || 'Chatpartner';
 
   document.getElementById('conversationTitle').textContent =
-    'Unterhaltung mit ' + breeder.display_name;
+    'Unterhaltung mit ' + activeConversationOtherName;
 
   document.getElementById('conversationView')
     .classList.remove('hidden');
@@ -4715,6 +4717,7 @@ function filterNewConversationBreeders() {
 }
   function closeConversation() {
   activeConversationId = null;
+  activeConversationOtherName = 'Chatpartner';
 
   document.getElementById('conversationView')
     .classList.add('hidden');
@@ -4813,7 +4816,7 @@ function filterNewConversationBreeders() {
 
   list.innerHTML = data.map(message => `
     <div class="card">
-      <strong>${message.sender_id === user.id ? 'Du' : 'Züchter'}</strong>
+      <strong>${message.sender_id === user.id ? 'Du' : esc(activeConversationOtherName)}</strong>
       <p>${esc(message.body)}</p>
       <p class="sub">
         ${new Date(message.created_at).toLocaleString('de-DE')}
