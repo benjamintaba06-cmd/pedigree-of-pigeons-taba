@@ -2066,6 +2066,23 @@ input:focus,select:focus,textarea:focus{border-color:var(--taba-sage);box-shadow
 .dashboard-collection-link .dashboard-notifications-section{cursor:default}
 .dashboard-notifications-section{margin-top:22px;padding-top:18px;border-top:1px solid var(--taba-line,#e7e8df)}
 .dashboard-notifications-section .dashboard-panel-head{margin-bottom:10px}
+
+/* Navigation: nur Übersicht und das Drei-Punkte-Menü bleiben im Header */
+.taba-main-nav .nav-group{flex:0 1 auto;max-width:none}
+.taba-main-nav .nav-group-links{display:flex;justify-content:center;grid-template-columns:none}
+.taba-main-nav .nav-group-links button{min-width:132px}
+.dashboard-quick-access{margin:18px 0 4px;padding:20px;background:#fff;border:1px solid var(--taba-line,#e7e8df);border-radius:18px;box-shadow:var(--taba-shadow,0 12px 30px rgba(24,55,43,.06))}
+.dashboard-quick-access .dashboard-panel-head{margin-bottom:13px}
+.dashboard-quick-access .dashboard-panel-head h3{margin:4px 0}
+.dashboard-quick-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}
+.dashboard-quick-card{display:grid;grid-template-columns:42px 1fr;grid-template-rows:auto auto;align-items:center;column-gap:11px;min-width:0;padding:13px;text-align:left;border:1px solid var(--taba-line,#e7e8df);border-radius:13px;background:#fbfcfa;color:var(--taba-forest,#173f34);cursor:pointer;transition:transform .16s ease,border-color .16s ease,box-shadow .16s ease}
+.dashboard-quick-card:hover{transform:translateY(-2px);border-color:#c5aa70;box-shadow:0 8px 20px rgba(24,55,43,.08)}
+.dashboard-quick-card:focus-visible{outline:3px solid #c5aa70;outline-offset:3px}
+.dashboard-quick-card>span{grid-row:1/3;display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:#eaf1eb;font-size:19px}
+.dashboard-quick-card strong{font-size:12px;line-height:1.35}
+.dashboard-quick-card small{margin-top:3px;color:var(--taba-muted,#78857d);font-size:10px;line-height:1.35}
+@media(max-width:700px){.dashboard-quick-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.dashboard-quick-access{padding:15px}}
+@media(max-width:390px){.dashboard-quick-grid{grid-template-columns:1fr}.dashboard-quick-card{padding:11px}}
 .dashboard-overview-grid{grid-template-columns:minmax(0,1.05fr) minmax(320px,.95fr);gap:14px;margin-top:14px}
 .dashboard-panel{padding:17px;border-radius:16px;background:#fff;box-shadow:none}
 .dashboard-panel-head{margin-bottom:12px}
@@ -2545,10 +2562,6 @@ footer nav.footer-legal-nav .footer-contact-link:focus-visible{
 <nav class="taba-main-nav" aria-label="Hauptnavigation">
   <div class="nav-group"><div class="nav-group-links">
     <button class="active" onclick="show('dashboard',this)" aria-label="Übersicht"><span class="nav-icon">⌂</span><span class="nav-label">Übersicht</span></button>
-    <button onclick="show('pigeons',this)" aria-label="Meine Tauben"><span class="nav-icon">🕊</span><span class="nav-label">Meine Tauben</span></button>
-    <button onclick="show('pedigree',this)" aria-label="Stammbäume"><span class="nav-icon">🌳</span><span class="nav-label">Stammbäume</span></button>
-    <button onclick="show('breeding',this)" aria-label="Zucht und Gesundheit"><span class="nav-icon">🧬</span><span class="nav-label">Zucht & Gesundheit</span></button>
-    <button onclick="show('breeders',this)" aria-label="Gemeinschaft"><span class="nav-icon">👥</span><span class="nav-label">Gemeinschaft</span><span id="unreadCount" class="unread-dot hidden"></span></button>
   </div></div>
   <details class="nav-more">
     <summary aria-label="Weitere Funktionen" title="Weitere Funktionen">•••</summary>
@@ -2583,6 +2596,17 @@ footer nav.footer-legal-nav .footer-contact-link:focus-visible{
     <article class="dashboard-stat"><span class="stat-icon">🌱</span><span class="stat-label">Jungtiere dieses Jahr</span><strong>–</strong><small>Nach Geburtsdatum</small></article>
     <article class="dashboard-stat"><span class="stat-icon">🔔</span><span class="stat-label">Offene Erinnerungen</span><strong>–</strong><small>Für kommende Termine</small></article>
   </div>
+  <section class="dashboard-quick-access" aria-label="Alle Bereiche">
+    <div class="dashboard-panel-head"><div><span class="dashboard-kicker">DEIN BEREICH</span><h3>Alle Bereiche</h3><p class="sub">Wähle direkt aus, was du öffnen möchtest.</p></div></div>
+    <div class="dashboard-quick-grid">
+      <button type="button" class="dashboard-quick-card" onclick="showById('pigeons')"><span>🕊️</span><strong>Meine Tauben</strong><small>Bestand und Taubenkarten</small></button>
+      <button type="button" class="dashboard-quick-card" onclick="showById('pedigree')"><span>🌳</span><strong>Stammbäume</strong><small>Abstammung und Linien</small></button>
+      <button type="button" class="dashboard-quick-card" onclick="showById('breeding')"><span>🧬</span><strong>Zucht & Gesundheit</strong><small>Paare und Gesundheitsdaten</small></button>
+      <button type="button" class="dashboard-quick-card" onclick="showById('breeders')"><span>👥</span><strong>Gemeinschaft</strong><small>Züchter und Angebote</small></button>
+      <button type="button" class="dashboard-quick-card" onclick="showCommunityMessages()"><span>💬</span><strong>Nachrichten</strong><small>Private Unterhaltungen</small></button>
+      <button type="button" class="dashboard-quick-card" onclick="showById('eventsCalendar')"><span>📅</span><strong>Termine</strong><small>Kalender und Erinnerungen</small></button>
+    </div>
+  </section>
   <div class="dashboard-main-grid dashboard-overview-grid">
     <div class="dashboard-panel dashboard-collection dashboard-collection-link" role="link" tabindex="0" aria-label="Meine Tauben öffnen" onclick="if(!event.target.closest('#dashboardNotificationsSection'))showById('pigeons')" onkeydown="if(event.target===this&&(event.key==='Enter'||event.key===' ')){event.preventDefault();showById('pigeons')}">
       <div class="dashboard-panel-head"><div><span class="dashboard-kicker">DEINE KOLLEKTION</span><h3>Zuletzt hinzugefügt</h3></div></div>
