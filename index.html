@@ -2548,7 +2548,7 @@ body.pigeon-profile-open{overflow:hidden}
   <div id="tabaPerformanceChart" class="taba-performance-chart"><p class="sub">Diagramm wird geladen …</p></div>
  </div>
  <div class="taba-module-grid breeding-panels">
-  <div class="taba-module-card hidden" data-breeding-panel="young">
+  <div class="taba-module-card" data-breeding-panel="pairs">
    <h3>1. Zuchtbuch & Zuchtpaare</h3>
    <label> Täuber </label><select id="pairMale"></select>
    <label> Täubin </label><select id="pairFemale"></select>
@@ -2559,7 +2559,7 @@ body.pigeon-profile-open{overflow:hidden}
    <button class="action" onclick="saveBreedingPair()">Neues Zuchtpaar anlegen</button>
    <div id="pairList" class="taba-list-item taba-muted">Noch nicht geladen.</div>
   </div>
-  <div class="taba-module-card hidden" data-breeding-panel="health">
+  <div class="taba-module-card hidden" data-breeding-panel="young">
    <h3>2. Jungtier erfassen</h3>
    <label>Ringnummer *</label><input id="youngRing" placeholder="Ringnummer">
    <label>Name</label><input id="youngName" placeholder="Name (optional)">
@@ -2572,7 +2572,7 @@ body.pigeon-profile-open{overflow:hidden}
    <button class="action" onclick="saveYoungPigeon()">Jungtier hinzufügen</button>
    <p class="taba-muted">Die ausgewählten Eltern werden direkt mit der Jungtaube im Stammbaum verknüpft.</p>
   </div>
-  <div class="taba-module-card hidden" data-breeding-panel="flight">
+  <div class="taba-module-card hidden" data-breeding-panel="health">
    <h3>3. Gesundheitsakte</h3>
    <label>Taube</label><select id="healthPigeon"></select>
    <div class="taba-form-row">
@@ -2584,7 +2584,7 @@ body.pigeon-profile-open{overflow:hidden}
    <button class="action" onclick="saveHealthRecord()">Eintrag erstellen</button>
    <div id="healthList" class="taba-muted"></div>
   </div>
-  <div class="taba-module-card hidden" data-breeding-panel="calendar">
+  <div class="taba-module-card hidden" data-breeding-panel="flight">
    <h3>4. Flug- & Leistungsprotokoll</h3>
    <label>Taube</label><select id="flightPigeon"></select>
    <div class="taba-form-row">
@@ -2599,7 +2599,7 @@ body.pigeon-profile-open{overflow:hidden}
    <button class="action" onclick="saveFlightRecord()">Leistung dokumentieren</button>
    <div id="flightList" class="taba-muted"></div>
   </div>
-  <div class="taba-module-card" data-breeding-panel="pairs">
+  <div class="taba-module-card hidden" data-breeding-panel="calendar">
    <h3>5. Zuchtkalender</h3>
    <p class="taba-muted">Termine werden aus Paarbildung und Zucht-Ereignissen angezeigt. Eigene Erinnerungen kannst du ergänzen.</p>
    <label>Termin</label><input id="eventTitle" placeholder="z. B. Schlupfkontrolle">
