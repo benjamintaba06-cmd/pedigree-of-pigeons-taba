@@ -1804,6 +1804,7 @@ hr{border-color:var(--taba-line)!important}
 .dashboard-title-link:focus-visible,.dashboard-heading-link:focus-visible{outline:3px solid #c5aa70;outline-offset:5px;border-radius:6px}
 .dashboard-heading-link:hover h3{text-decoration:underline;text-decoration-color:#c5aa70;text-underline-offset:4px}
 .dashboard-date{font-size:11px;color:var(--taba-muted,#78857d)}.dashboard-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
+.dashboard-message-stat{grid-column:3/5}
 .dashboard-stat-link{cursor:pointer;transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease}
 .dashboard-stat-link:hover{transform:translateY(-2px);border-color:#c5aa70;box-shadow:0 10px 26px rgba(24,55,43,.10)}
 .dashboard-stat-link:focus-visible{outline:3px solid #c5aa70;outline-offset:3px}
@@ -1827,7 +1828,7 @@ hr{border-color:var(--taba-line)!important}
 .dashboard-feature-gold{background:linear-gradient(120deg,#f3eee1,#fffefa)}.dashboard-feature-icon{flex:0 0 43px;height:43px;display:grid;place-items:center;border-radius:13px;background:#dce9dd;font-size:20px}
 .dashboard-feature-gold .dashboard-feature-icon{background:#eee4cc}.dashboard-feature h3{font:600 23px/1.05 'Cormorant Garamond',Georgia,serif;color:var(--taba-forest,#173f34);margin:7px 0}
 .dashboard-feature p{font-size:11px;line-height:1.6;color:var(--taba-muted,#78857d);margin:0 0 8px}
-@media(max-width:1050px){.dashboard-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.dashboard-main-grid{grid-template-columns:1fr}}
+@media(max-width:1050px){.dashboard-message-stat{grid-column:1/-1}.dashboard-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.dashboard-main-grid{grid-template-columns:1fr}}
 @media(max-width:620px){.dashboard-hero{grid-template-columns:1fr;min-height:0;padding:26px 22px}.dashboard-hero-art{min-height:120px;opacity:.9}.dashboard-dove{font-size:84px}.dashboard-orbit{width:145px;height:145px}.orbit-two{width:185px;height:185px}.dashboard-art-caption{bottom:-2px}.dashboard-heading-row{align-items:start;flex-direction:column}.dashboard-stats{gap:9px}.dashboard-stat{padding:13px;grid-template-columns:34px 1fr;column-gap:8px}.stat-icon{width:33px;height:33px;font-size:15px}.dashboard-stat strong{font-size:24px}.dashboard-bird-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.dashboard-bird:nth-child(3){display:none}.dashboard-bird-photo{height:105px}.dashboard-bottom-grid{grid-template-columns:1fr}.dashboard-feature{padding:17px}}
 
 /* TABA – aufgeräumte, kontrastreiche Übersicht */
@@ -7044,7 +7045,8 @@ function updateTabaDashboard(){
     '<article class="dashboard-stat dashboard-stat-link" role="link" tabindex="0" aria-label="Meine Tauben öffnen" onclick="showById(\'pigeons\')" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();showById(\'pigeons\')}"><span class="stat-icon">🕊</span><span class="stat-label">Tauben im Bestand</span><strong>'+all.length+'</strong><small>Meine Tauben öffnen ↗</small></article>'+
     '<article class="dashboard-stat dashboard-stat-link" role="link" tabindex="0" aria-label="Zucht und Gesundheit öffnen" onclick="showById(\'breeding\')" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();showById(\'breeding\')}"><span class="stat-icon">🧬</span><span class="stat-label">Aktive Zuchtpaare</span><strong id="dashboardPairsCount">–</strong><small>Zucht öffnen ↗</small></article>'+
     '<article class="dashboard-stat dashboard-stat-link" role="link" tabindex="0" aria-label="Jungtiere in Meine Tauben ansehen" onclick="showById(\'pigeons\')" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();showById(\'pigeons\')}"><span class="stat-icon">🌱</span><span class="stat-label">Jungtiere dieses Jahr</span><strong>'+young+'</strong><small>Meine Tauben öffnen ↗</small></article>'+
-    '<article class="dashboard-stat dashboard-stat-link" role="link" tabindex="0" aria-label="Termine öffnen" onclick="showById(\'eventsCalendar\')" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();showById(\'eventsCalendar\')}"><span class="stat-icon">🔔</span><span class="stat-label">Offene Erinnerungen</span><strong id="dashboardRemindersCount">–</strong><small>Termine öffnen ↗</small></article>';
+    '<article class="dashboard-stat dashboard-stat-link" role="link" tabindex="0" aria-label="Termine öffnen" onclick="showById(\'eventsCalendar\')" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();showById(\'eventsCalendar\')}"><span class="stat-icon">🔔</span><span class="stat-label">Offene Erinnerungen</span><strong id="dashboardRemindersCount">–</strong><small>Termine öffnen ↗</small></article>'+
+    '<article class="dashboard-stat dashboard-stat-link dashboard-message-stat" role="link" tabindex="0" aria-label="Nachrichten öffnen" onclick="showCommunityMessages()" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();showCommunityMessages()}"><span class="stat-icon">✉️</span><span class="stat-label">Nachrichten</span><strong> </strong><small>Nachrichten öffnen ↗</small></article>';
   const recent=all.slice(0,3);
   birds.innerHTML=recent.length?recent.map(p=>{
     const photo=p.photo_url?'<img src="'+esc(p.photo_url)+'" alt="Taube '+esc(p.ring)+'">':'🕊️';
