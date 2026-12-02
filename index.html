@@ -3020,15 +3020,16 @@ footer nav.footer-legal-nav .footer-contact-link:focus-visible{
 </section>
 
 <section id="notificationsPage" class="hidden">
-  <h2>🔔 Alle Benachrichtigungen</h2>
-  <p class="sub">Hier findest du deine vollständigen Beiträge, Hinweise und Mitteilungen.</p>
+  <h2>💬 Gemeinschaft</h2>
+  <p class="sub">Hier findest du Beiträge, Hinweise und Mitteilungen gemeinsam an einem Ort.</p>
   <div class="row" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center">
     <button type="button" class="action" onclick="showById('dashboard')">← Zurück zur Übersicht</button>
     <button type="button" class="action" onclick="document.getElementById('communityComposerOverlay').classList.remove('hidden')">＋ Beitrag erstellen</button>
   </div>
-  <div id="communityPosts" style="margin-top:16px"><p class="sub">Beiträge werden geladen ...</p></div>
-  <h3 style="margin-top:24px">🔔 Benachrichtigungen</h3>
-  <div id="notificationList" class="notification-list"><p class="sub">Benachrichtigungen werden geladen …</p></div>
+  <div class="community-feed" style="margin-top:16px">
+    <div id="communityPosts"><p class="sub">Beiträge werden geladen ...</p></div>
+    <div id="notificationList" class="notification-list community-feed-notifications" style="margin-top:0"><p class="sub">Hinweise und Mitteilungen werden geladen …</p></div>
+  </div>
 </section>
 
 <div id="communityComposerOverlay" class="login-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="communityComposerTitle" onclick="if(event.target===this)this.classList.add('hidden')">
