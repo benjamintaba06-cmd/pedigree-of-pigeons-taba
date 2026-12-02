@@ -3018,22 +3018,31 @@ footer nav.footer-legal-nav .footer-contact-link:focus-visible{
 
 <section id="notificationsPage" class="hidden">
   <h2>🔔 Alle Benachrichtigungen</h2>
-  <p class="sub">Hier findest du deine vollständigen Hinweise und Mitteilungen.</p>
-  <button type="button" class="action" onclick="showById('dashboard')">← Zurück zur Übersicht</button>
-  <div class="card community-composer" style="margin-top:18px">
-    <h3>📝 Beitrag erstellen</h3>
-    <label for="communityPostText">Was möchtest du mit der Gemeinschaft teilen?</label>
-    <textarea id="communityPostText" rows="4" placeholder="Schreibe etwas über deine Tauben, Zucht oder Neuigkeiten ..."></textarea>
-    <label for="communityPostImage">Bild hinzufügen (optional)</label>
-    <input id="communityPostImage" type="file" accept="image/*" onchange="previewCommunityPostImage(this)">
-    <img id="communityPostPreview" class="hidden" alt="Bildvorschau" style="max-width:100%;max-height:260px;border-radius:12px;margin-top:10px">
-    <button class="action" type="button" onclick="publishCommunityPost()">Beitrag veröffentlichen</button>
-    <p id="communityPostMessage" class="sub"></p>
+  <p class="sub">Hier findest du deine vollständigen Beiträge, Hinweise und Mitteilungen.</p>
+  <div class="row" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center">
+    <button type="button" class="action" onclick="showById('dashboard')">← Zurück zur Übersicht</button>
+    <button type="button" class="action" onclick="document.getElementById('communityComposerOverlay').classList.remove('hidden')">＋ Beitrag erstellen</button>
   </div>
   <div id="communityPosts" style="margin-top:16px"><p class="sub">Beiträge werden geladen ...</p></div>
   <h3 style="margin-top:24px">🔔 Benachrichtigungen</h3>
   <div id="notificationList" class="notification-list"><p class="sub">Benachrichtigungen werden geladen …</p></div>
 </section>
+
+<div id="communityComposerOverlay" class="login-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="communityComposerTitle" onclick="if(event.target===this)this.classList.add('hidden')">
+  <div class="contact-modal-shell" style="width:100%;max-width:620px;margin:auto" onclick="event.stopPropagation()">
+    <button type="button" class="action contact-close" style="display:block;width:100%;margin:0;padding:8px 12px;line-height:1.2;border-radius:12px 12px 0 0;background:#203d34;color:#fff" onclick="document.getElementById('communityComposerOverlay').classList.add('hidden')" aria-label="Beitragsfenster schließen">✕ Schließen</button>
+    <div class="card community-composer" style="margin:0;border-radius:0 0 18px 18px">
+      <h3 id="communityComposerTitle">📝 Beitrag erstellen</h3>
+      <label for="communityPostText">Was möchtest du mit der Gemeinschaft teilen?</label>
+      <textarea id="communityPostText" rows="4" placeholder="Schreibe etwas über deine Tauben, Zucht oder Neuigkeiten ..."></textarea>
+      <label for="communityPostImage">Bild hinzufügen (optional)</label>
+      <input id="communityPostImage" type="file" accept="image/*" onchange="previewCommunityPostImage(this)">
+      <img id="communityPostPreview" class="hidden" alt="Bildvorschau" style="max-width:100%;max-height:260px;border-radius:12px;margin-top:10px">
+      <button class="action" type="button" onclick="publishCommunityPost()">Beitrag veröffentlichen</button>
+      <p id="communityPostMessage" class="sub"></p>
+    </div>
+  </div>
+</div>
 
 <div id="pigeonProfileOverlay" class="login-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="pigeonProfileTitle" onclick="if(event.target===this)closePigeonProfile()">
   <div class="pigeon-profile-modal">
