@@ -2137,6 +2137,26 @@ body.pigeon-profile-open{overflow:hidden}
 @media(max-width:760px){.pigeon-profile-grid{grid-template-columns:1fr}.pigeon-filter-selects{grid-template-columns:1fr 1fr}.pigeon-profile-card{grid-template-columns:76px minmax(0,1fr)}.pigeon-profile-card .bird{width:76px;height:88px}}
 @media(max-width:480px){.pigeon-wizard-step-indicators span{font-size:8px}.pigeon-wizard-actions button{min-width:0;flex:1}.pigeon-wizard-summary,.pigeon-profile-facts,.pigeon-profile-parents{grid-template-columns:1fr 1fr}.pigeon-profile-modal{padding:16px;border-radius:16px}.pigeon-profile-tabs button{padding:9px 10px}}
 </style>
+<style id="taba-pedigree-interaction">
+.pedigree-view-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:10px 0 12px;padding:10px 12px;border:1px solid var(--taba-line);border-radius:12px;background:#fff}
+.pedigree-zoom-controls{display:flex;align-items:center;gap:6px}
+.pedigree-zoom-controls button,.pedigree-level-controls button{min-width:36px;min-height:36px;padding:7px 10px;border:1px solid var(--taba-line);border-radius:9px;background:#F0F3EF;color:var(--taba-forest);font-weight:700}
+.pedigree-zoom-controls span{min-width:52px;text-align:center;font-size:12px;font-weight:700;color:var(--taba-forest)}
+.pedigree-level-controls{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:10px 0;padding:10px 12px;border-radius:12px;background:#EDF2EC}
+.pedigree-level-controls>span{margin-right:5px;font-size:11px;font-weight:700;color:var(--taba-forest)}
+.pedigree-level-controls button{min-height:32px;font-size:11px}
+.pedigree-level-controls button[aria-expanded="false"]{background:var(--taba-forest);color:#fff}
+.pedigree-level.pedigree-generation-collapsed{display:none!important}
+.pedigree-scroll{cursor:grab;touch-action:pan-x pan-y;overscroll-behavior:contain}
+.pedigree-scroll.is-panning{cursor:grabbing;user-select:none}
+.pedigree-diagram{zoom:1}
+@media(max-width:620px){
+ .pedigree-view-toolbar{align-items:flex-start;flex-direction:column}
+ .pedigree-level-controls{gap:5px}
+ .pedigree-level-controls>span{flex:1 0 100%}
+ .pedigree-zoom-controls button{min-height:42px}
+}
+</style>
 </head>
 <body>
 
@@ -2454,19 +2474,23 @@ body.pigeon-profile-open{overflow:hidden}
 
 <section id="pedigree" class="hidden">
 <h2>Stammbaum</h2>
-<p class="sub">Der Stammbaum zeigt vier Generationen. Klicke auf ein leeres Elternfeld, um eine Taube zuzuordnen oder neu einzutragen.</p>
+<p class="sub">Verfolge die Abstammung über mehrere Generationen. Fehlende Elternteile kannst du direkt hier zuordnen oder neu anlegen.</p>
 <div class="card">
 <label>Ausgangspunkt auswählen</label>
 <div class="qr-input-row"><select id="selected" onchange="tree()"><option value="">Noch keine Taube vorhanden</option></select>
 <button type="button" class="qr-scan-button" onclick="openQrScanner('selected')" aria-label="QR-Code für Stammbaum-Ausgangspunkt scannen">▦ QR scannen</button></div>
 <div class="pedigree-toolbar">
-  <label for="pedigreeGenerations">Ansicht</label>
+  <label for="pedigreeGenerations">Generationen</label>
   <select id="pedigreeGenerations" onchange="tree()" aria-label="Anzahl der Vorfahrengenerationen">
     <option value="3">3 Generationen</option>
     <option value="4" selected>4 Generationen</option>
     <option value="5">5 Generationen</option>
   </select>
-  <span class="sub">Wähle, wie weit die Abstammung zurückverfolgt werden soll.</span>
+  <span class="sub">Wähle die Tiefe deiner Abstammungsansicht.</span>
+</div>
+<div class="pedigree-view-toolbar">
+  <div class="pedigree-zoom-controls"><button type="button" onclick="changePedigreeZoom(-0.1)" aria-label="Stammbaum verkleinern">−</button><span id="pedigreeZoomLabel">100 %</span><button type="button" onclick="changePedigreeZoom(0.1)" aria-label="Stammbaum vergrößern">+</button><button type="button" onclick="resetPedigreeZoom()">Zurücksetzen</button></div>
+  <span class="sub">Auf dem Smartphone wischen, am Computer die freie Fläche ziehen.</span>
 </div>
 <div id="treeview"><p class="sub">Stammbaum wird geladen ...</p></div>
 <div class="card pedigree-analysis-card">
@@ -4232,15 +4256,17 @@ function tree(){
      return `<button type="button" class="tree-node-button pedigree-card ${level===0?'pedigree-root':''}" data-level="${level}" data-index="${index}" onclick="selectPedigreeBird('${b.id}')">${b.photo_url?`<img src="${b.photo_url}" alt="" class="pedigree-photo">`:'🕊️'}${level?entry.label:'Ausgewählte Taube'}<strong>${esc(b.ring)}</strong>${b.name?`<span>${esc(b.name)}</span>`:''}${level?'<small>Als Mittelpunkt öffnen ↗</small>':''}</button>`;
    }
    if(entry.parent){
-     return `<button type="button" class="tree-node-button parent pedigree-card" data-level="${level}" data-index="${index}" onclick="assignTreeSlot('${entry.parent.id}','${entry.relation}')">${entry.label}<br><strong>EMPTY</strong><small>＋ Taube hinzufügen</small></button>`;
+     return `<button type="button" class="tree-node-button parent pedigree-card" data-level="${level}" data-index="${index}" onclick="assignTreeSlot('${entry.parent.id}','${entry.relation}')">${entry.label}<br><strong>Elternteil fehlt</strong><small>＋ Taube hinzufügen</small></button>`;
    }
-   return `<button type="button" class="tree-node-button parent tree-slot-locked pedigree-card" data-level="${level}" data-index="${index}" disabled>${entry.label}<br><strong>EMPTY</strong><small>Zuerst die Elterntaube eintragen</small></button>`;
+   return `<button type="button" class="tree-node-button parent tree-slot-locked pedigree-card" data-level="${level}" data-index="${index}" disabled>${entry.label}<br><strong>Nicht zugeordnet</strong><small>Zuerst die Elterntaube eintragen</small></button>`;
  };
  const columnCount=2**generationCount;
  const diagramWidth=Math.max(1920,columnCount*118);
- let html=`<div class="pedigree-scroll"><div class="pedigree-diagram" style="width:${diagramWidth}px;min-width:${diagramWidth}px"><svg class="pedigree-connectors" aria-hidden="true"></svg>`;
- levels.forEach((entries,level)=>{
-   html+=`<div class="pedigree-level pedigree-generation-${level}"><div class="tree-generation-label">${level===0?'Ausgewählte Taube':`${level}. Generation · ${entries.length} Abstammungsplätze`}</div><div class="pedigree-grid" data-level-row="${level}" style="grid-template-columns:repeat(${columnCount},minmax(0,1fr))">`;
+ const generationButtons=Array.from({length:generationCount},(_,index)=>'<button type="button" aria-expanded="true" onclick="togglePedigreeGeneration('+(index+1)+',this)">− '+(index+1)+'. Gen.</button>').join('');
+ let html='<div class="pedigree-level-controls"><span>Generationen ein-/ausklappen</span>'+generationButtons+'</div>'+
+   '<div class="pedigree-scroll"><div class="pedigree-diagram" style="width:'+diagramWidth+'px;min-width:'+diagramWidth+'px"><svg class="pedigree-connectors" aria-hidden="true"></svg>';
+levels.forEach((entries,level)=>{
+   html+=`<div class="pedigree-level pedigree-generation-${level}" data-generation-level="${level}"><div class="tree-generation-label">${level===0?'Ausgewählte Taube':`${level}. Generation · ${entries.length} Abstammungsplätze`}</div><div class="pedigree-grid" data-level-row="${level}" style="grid-template-columns:repeat(${columnCount},minmax(0,1fr))">`;
    entries.forEach((entry,index)=>{
      const span=columnCount/entries.length;
      html+=`<div class="pedigree-cell" style="grid-column:${index*span+1}/span ${span}">${card(entry,level,index)}</div>`;
@@ -4249,12 +4275,29 @@ function tree(){
  });
  html+='</div></div><p class="sub">Die Verbindungslinien zeigen für jede Taube Vater und Mutter und führen die Abstammung über alle vier Generationen fort.</p>';
  el.innerHTML=html;
+  applyPedigreeZoom();
  const redraw=()=>drawPedigreeConnectors();
  requestAnimationFrame(redraw);
  setTimeout(redraw,120);
  const scroll=el.querySelector('.pedigree-scroll');
  if(scroll){
    scroll.addEventListener('scroll',redraw,{passive:true});
+    let drag=null;
+    scroll.addEventListener('pointerdown',event=>{
+      if(event.pointerType!=='mouse'||event.button!==0||event.target.closest('.pedigree-card'))return;
+      drag={x:event.clientX,y:event.clientY,left:scroll.scrollLeft,top:scroll.scrollTop};
+      scroll.classList.add('is-panning');
+      scroll.setPointerCapture(event.pointerId);
+    });
+    scroll.addEventListener('pointermove',event=>{
+      if(!drag)return;
+      scroll.scrollLeft=drag.left-(event.clientX-drag.x);
+      scroll.scrollTop=drag.top-(event.clientY-drag.y);
+    });
+    const stopDrag=()=>{drag=null;scroll.classList.remove('is-panning');};
+    scroll.addEventListener('pointerup',stopDrag);
+    scroll.addEventListener('pointercancel',stopDrag);
+    scroll.addEventListener('lostpointercapture',stopDrag);
  }
  if(typeof ResizeObserver!=='undefined'){
    const observer=new ResizeObserver(redraw);
@@ -4262,6 +4305,29 @@ function tree(){
  }
 }
 
+let pedigreeZoom=1;
+function applyPedigreeZoom(){
+  document.querySelectorAll('#treeview .pedigree-diagram').forEach(diagram=>diagram.style.zoom=String(pedigreeZoom));
+  const label=document.getElementById('pedigreeZoomLabel');
+  if(label)label.textContent=Math.round(pedigreeZoom*100)+' %';
+  requestAnimationFrame(()=>drawPedigreeConnectors());
+}
+function changePedigreeZoom(delta){
+  pedigreeZoom=Math.max(0.45,Math.min(1.6,Math.round((pedigreeZoom+delta)*100)/100));
+  applyPedigreeZoom();
+}
+function resetPedigreeZoom(){pedigreeZoom=1;applyPedigreeZoom();}
+function togglePedigreeGeneration(level,button){
+  const collapsed=button?.getAttribute('aria-expanded')==='true';
+  document.querySelectorAll('#treeview .pedigree-level[data-generation-level]').forEach(row=>{
+    if(Number(row.dataset.generationLevel)>=level)row.classList.toggle('pedigree-generation-collapsed',collapsed);
+  });
+  if(button){
+    button.setAttribute('aria-expanded',String(!collapsed));
+    button.textContent=(collapsed?'+ ':'− ')+level+'. Gen.';
+  }
+  drawPedigreeConnectors();
+}
 function pedigreeAncestors(bird, maxDepth=8){
  const result=new Map();
  function walk(node,depth,path){
@@ -4442,7 +4508,8 @@ function downloadPedigreePDF(){
    main { width:100% !important; max-width:none !important; margin:0 !important; padding:0 !important; }
    #treeview { width:100% !important; max-width:none !important; }
    .pedigree-scroll { width:100% !important; overflow:visible !important; padding:0 !important; }
-   .pedigree-diagram {
+   .pedigree-level-controls,.pedigree-view-toolbar { display:none !important; }
+   .pedigree-diagram { zoom:1 !important;
      width:${treeElement.querySelector('.pedigree-diagram')?.scrollWidth||1944}px !important;
      min-width:${treeElement.querySelector('.pedigree-diagram')?.scrollWidth||1944}px !important;
      max-width:none !important;
