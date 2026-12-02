@@ -2682,7 +2682,7 @@ body.pigeon-profile-open{overflow:hidden}
     <button type="button" class="action active" data-breeder-panel="community" onclick="showBreederPanel('community',this)">📝 Beiträge</button>
     <button type="button" class="action" data-breeder-panel="sales" onclick="showBreederPanel('sales',this)">🐦 Taubenangebote</button>
     <button type="button" class="action" data-breeder-panel="directory" onclick="showBreederPanel('directory',this)">👥 Züchterverzeichnis</button>
-    <button type="button" class="action" onclick="showCommunityMessages()">💬 Nachrichten <span id="communityUnreadCount" class="unread-dot hidden"></span></button>
+    <button type="button" class="action" onclick="showCommunityMessages()">💬 Nachrichten </button>
   </div>
 
   <div id="breederPanel-community" class="breeder-panel">
@@ -3562,8 +3562,6 @@ function showMarketplace(button){
 function showCommunityMessages(){
   const navButton=document.querySelector("nav button[onclick=\"show('breeders',this)\"]");
   show('inbox',navButton);
-  const tab=document.querySelector('[data-inbox-panel="conversations"]');
-  showInboxPanel('conversations',tab);
 }
 
 function showCommunityNotifications(){
