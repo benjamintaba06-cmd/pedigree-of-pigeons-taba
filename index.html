@@ -5035,6 +5035,33 @@ html body .dashboard-community-actions button.dashboard-community-action:active{
     linear-gradient(108deg,#94d5a6 0%,#bed68f 26%,#d7d28a 52%,#e4bb68 78%,#eab65d 100%) !important;
 }
 </style>
+
+<script id="taba-gold-background-loader">
+(async function(){
+  const files=[
+    '/assets/taba-bg-part-01.bin',
+    '/assets/taba-bg-part-02.bin',
+    '/assets/taba-bg-part-03.bin',
+    '/assets/taba-bg-part-04.bin'
+  ];
+  try{
+    const responses=await Promise.all(files.map(path=>fetch(path,{cache:'force-cache'})));
+    if(responses.some(response=>!response.ok)) throw new Error('Nicht alle Hintergrundteile konnten geladen werden.');
+    const buffers=await Promise.all(responses.map(response=>response.arrayBuffer()));
+    const total=buffers.reduce((sum,buffer)=>sum+buffer.byteLength,0);
+    const joined=new Uint8Array(total);
+    let offset=0;
+    buffers.forEach(buffer=>{joined.set(new Uint8Array(buffer),offset);offset+=buffer.byteLength;});
+    const imageUrl=URL.createObjectURL(new Blob([joined],{type:'image/webp'}));
+    document.body.style.setProperty('background-image','linear-gradient(rgba(255,250,238,.18),rgba(255,250,238,.18)),url("'+imageUrl+'")','important');
+    document.body.style.setProperty('background-position','center center','important');
+    document.body.style.setProperty('background-size','cover','important');
+    document.body.style.setProperty('background-repeat','no-repeat','important');
+    document.body.style.setProperty('background-attachment','fixed','important');
+  }catch(error){console.warn('TABA-Goldhintergrund konnte nicht geladen werden:',error);}
+})();
+</script>
+
 </body>
  </html>`);
  win.document.close();
@@ -7483,7 +7510,7 @@ footer nav.footer-legal-nav button.footer-contact-link:focus-visible {
 html,body{min-height:100%}
 body{
   background-color:#f5ead5 !important;
-  background-image:linear-gradient(rgba(255,250,238,.18),rgba(255,250,238,.18)),url('/assets/taba-gold-background.webp') !important;
+  background-image:linear-gradient(rgba(255,250,238,.18),rgba(255,250,238,.18)) !important;
   background-position:center center !important;
   background-size:cover !important;
   background-repeat:no-repeat !important;
