@@ -2301,6 +2301,21 @@ body.pigeon-profile-open{overflow:hidden}
   .taba-main-nav .nav-more-menu button:hover{background:#E8EEE7}
 }
 </style>
+
+<style id="footer-contact-neutral-override">
+footer nav.footer-legal-nav .footer-contact-link,
+footer nav.footer-legal-nav .footer-contact-link:hover,
+footer nav.footer-legal-nav .footer-contact-link:active,
+footer nav.footer-legal-nav .footer-contact-link:focus,
+footer nav.footer-legal-nav .footer-contact-link:focus-visible{
+  appearance:none!important;-webkit-appearance:none!important;
+  background:transparent!important;background-color:transparent!important;
+  color:var(--taba-muted,#6d7b72)!important;
+  border:0!important;border-radius:0!important;box-shadow:none!important;
+  transform:none!important;outline-offset:2px;
+  font:500 11px/1.3 inherit!important;text-decoration:none!important;
+}
+</style>
 </head>
 <body>
 
@@ -2905,7 +2920,7 @@ body.pigeon-profile-open{overflow:hidden}
   </div>
   <div class="footer-brandline">PEDIGREE OF PIGEONS BY TABA</div>
   <nav class="footer-legal-nav" aria-label="Kontakt und rechtliche Informationen">
-    <button type="button" onclick="openContactModal()">Kontakt</button>
+    <button class="footer-contact-link" type="button" onclick="openContactModal()">Kontakt</button>
     <a href="/privacy.html">Datenschutz</a>
     <a href="/account-deletion.html">Konto löschen</a>
   </nav>
