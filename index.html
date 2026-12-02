@@ -1374,6 +1374,15 @@ footer .footer-copyright{font-size:9px;color:var(--taba-muted,#6d7b72);text-alig
 }
 
 
+
+/* WhatsApp-ähnliche Versand-, Zustell- und Lesebestätigungen */
+.dm-message-meta{display:flex;align-items:center;justify-content:flex-end;gap:4px;margin-top:4px;min-height:12px}
+.dm-message-time{margin-top:0!important}
+.dm-message-receipt{display:inline-block;font-size:13px;font-weight:800;letter-spacing:-3px;line-height:1;white-space:nowrap;padding-right:2px}
+.dm-message-receipt.is-sent{color:#87938d}
+.dm-message-receipt.is-delivered{color:#87938d}
+.dm-message-receipt.is-read{color:#2196f3}
+
 /* WhatsApp-artige Sprechblasen für private Nachrichten */
 #messageList{
   display:flex!important;flex-direction:column!important;gap:9px!important;
@@ -5694,7 +5703,7 @@ function filterNewConversationBreeders() {
 
   const { data, error } = await supabaseClient
     .from('messages')
-    .select('id, sender_id, body, created_at, read_at')
+    .select('id, sender_id, body, created_at, delivered_at, read_at')
     .eq('conversation_id', activeConversationId)
     .order('created_at', { ascending: true });
 
@@ -5712,12 +5721,22 @@ function filterNewConversationBreeders() {
   list.innerHTML = data.map(message => {
     const own = message.sender_id === user.id;
     const time = new Date(message.created_at).toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' });
+    const receipt = own
+      ? (message.read_at
+          ? '<span class="dm-message-receipt is-read" aria-label="Gelesen" title="Gelesen">✓✓</span>'
+          : message.delivered_at
+            ? '<span class="dm-message-receipt is-delivered" aria-label="Zugestellt" title="Zugestellt">✓✓</span>'
+            : '<span class="dm-message-receipt is-sent" aria-label="Gesendet" title="Gesendet">✓</span>')
+      : '';
     return `
       <div class="dm-message-row ${own ? 'dm-message-own' : 'dm-message-incoming'}">
         <article class="dm-message-bubble">
           ${own ? '' : `<strong class="dm-message-sender">${esc(activeConversationOtherName)}</strong>`}
           <p class="dm-message-body">${esc(message.body)}</p>
-          <time class="dm-message-time" datetime="${esc(message.created_at)}">${time}</time>
+          <div class="dm-message-meta">
+            <time class="dm-message-time" datetime="${esc(message.created_at)}">${time}</time>
+            ${receipt}
+          </div>
         </article>
       </div>
     `;
@@ -5814,6 +5833,16 @@ async function loadConversations() {
     .neq('sender_id', user.id)
     .is('read_at', null);
   if (unreadError) console.error('Ungelesene Nachrichten konnten nicht geladen werden:', unreadError);
+  // Sobald der Empfänger seine Nachrichtenliste abruft, gelten neue Nachrichten als zugestellt.
+  const deliveredIds = (unreadMessages || []).map(message => message.id);
+  if (deliveredIds.length) {
+    const { error: deliveryError } = await supabaseClient
+      .from('messages')
+      .update({ delivered_at: new Date().toISOString() })
+      .in('id', deliveredIds)
+      .is('delivered_at', null);
+    if (deliveryError) console.error('Zustellstatus konnte nicht aktualisiert werden:', deliveryError);
+  }
   const unreadByConversation = {};
   (unreadMessages || []).forEach(m => {
     unreadByConversation[m.conversation_id] = (unreadByConversation[m.conversation_id] || 0) + 1;
