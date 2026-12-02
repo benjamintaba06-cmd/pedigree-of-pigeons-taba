@@ -6186,6 +6186,15 @@ async function loadNotifications() {
     return;
   }
 
+  // Benachrichtigungen nach 30 Tagen automatisch beim Laden aufräumen.
+  const notificationExpiry = new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toISOString();
+  const { error: cleanupError } = await supabaseClient
+    .from('notifications')
+    .delete()
+    .eq('recipient_id', user.id)
+    .lt('created_at', notificationExpiry);
+  if (cleanupError) console.warn('Abgelaufene Benachrichtigungen konnten nicht gelöscht werden:', cleanupError);
+
   const { data, error } = await supabaseClient
     .from('notifications')
     .select('id, title, message, created_at, read_at, type, related_sale_id, related_user_id, action_completed_at')
@@ -6304,11 +6313,26 @@ async function markNotificationRead(id) {
 
   if (!user) return;
 
+  // Beim Markieren einer Benachrichtigung werden auch alle älteren
+  // sowie gleichzeitig eingegangenen Benachrichtigungen als gelesen markiert.
+  const { data: selectedNotification, error: lookupError } = await supabaseClient
+    .from('notifications')
+    .select('created_at')
+    .eq('id', id)
+    .eq('recipient_id', user.id)
+    .maybeSingle();
+
+  if (lookupError || !selectedNotification) {
+    alert('Benachrichtigung konnte nicht gefunden werden.');
+    return;
+  }
+
   const { error } = await supabaseClient
     .from('notifications')
     .update({ read_at: new Date().toISOString() })
-    .eq('id', id)
-    .eq('recipient_id', user.id);
+    .eq('recipient_id', user.id)
+    .lte('created_at', selectedNotification.created_at)
+    .is('read_at', null);
 
   if (error) {
     alert('Fehler beim Markieren: ' + error.message);
