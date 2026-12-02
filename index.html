@@ -5008,6 +5008,33 @@ function downloadPedigreePDF(){
    <\/script>
  
 
+
+<style id="taba-community-tile-background-final">
+/* Nur die Kachel-Hintergründe ändern: Schrift, Schriftfarben und Typografie bleiben unangetastet. */
+html body .dashboard-community-actions button.dashboard-community-action{
+  background-color:#dce8c5 !important;
+  background-image:
+    radial-gradient(ellipse at 18% 18%,rgba(255,255,255,.52) 0%,rgba(255,255,255,0) 48%),
+    radial-gradient(ellipse at 82% 86%,rgba(239,195,103,.30) 0%,rgba(239,195,103,0) 52%),
+    linear-gradient(108deg,#bce8c9 0%,#cde5b5 25%,#dce1a5 50%,#e9d18c 76%,#f0ca7d 100%) !important;
+  background-size:100% 100% !important;
+  transition:background-image .3s ease,background-color .3s ease,box-shadow .3s ease,transform .18s ease !important;
+}
+html body .dashboard-community-actions button.dashboard-community-action:hover,
+html body .dashboard-community-actions button.dashboard-community-action:focus-visible{
+  background-image:
+    radial-gradient(ellipse at 22% 25%,rgba(255,255,255,.72) 0%,rgba(255,255,255,0) 58%),
+    radial-gradient(ellipse at 78% 78%,rgba(239,190,83,.48) 0%,rgba(239,190,83,0) 62%),
+    linear-gradient(108deg,#a8dfb8 0%,#c4e1aa 24%,#d8dc9a 50%,#e8c879 76%,#efbd68 100%) !important;
+  box-shadow:inset 0 2px 3px rgba(255,255,255,.78),inset 0 -3px 8px rgba(130,100,42,.13),0 9px 22px rgba(116,88,34,.18) !important;
+}
+html body .dashboard-community-actions button.dashboard-community-action:active{
+  background-image:
+    radial-gradient(ellipse at 24% 22%,rgba(255,255,255,.64) 0%,transparent 56%),
+    radial-gradient(ellipse at 80% 80%,rgba(238,181,64,.55) 0%,transparent 64%),
+    linear-gradient(108deg,#94d5a6 0%,#bed68f 26%,#d7d28a 52%,#e4bb68 78%,#eab65d 100%) !important;
+}
+</style>
 </body>
  </html>`);
  win.document.close();
