@@ -2168,6 +2168,38 @@ body.pigeon-profile-open{overflow:hidden}
 @media(max-width:700px){.breeding-subnav{grid-template-columns:repeat(2,minmax(0,1fr))}.breeding-subnav button{font-size:11px}}
 
 </style>
+<style id="taba-community-redesign">
+#breeders>h2,#inbox>h2{font-size:clamp(25px,3vw,34px);color:var(--taba-forest)}
+#breeders>.sub{max-width:760px;line-height:1.55}
+.breeder-subnav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:16px 0;padding:9px;background:#E9EEE7;border:1px solid var(--taba-line);border-radius:14px}
+.breeder-subnav button{min-width:0;min-height:44px;padding:9px 10px;border-radius:10px;font-size:12px}
+.breeder-subnav button:not(.active){background:#fff;color:var(--taba-forest);border:1px solid #E1E7DF}
+.breeder-subnav button.active{background:var(--taba-forest);color:#fff}
+.community-composer{border:1px solid var(--taba-line);border-radius:16px;background:#fff;box-shadow:none;padding:18px}
+.community-composer textarea{min-height:105px}
+.community-post{border:1px solid var(--taba-line);border-radius:16px;background:#fff;box-shadow:none;padding:17px}
+.community-post img{width:100%;max-height:430px;object-fit:contain;background:#F3F4EF}
+.breeder-card{border:1px solid var(--taba-line);border-radius:15px;background:#fff;box-shadow:none}
+.breeder-card h3,.breeder-card strong{color:var(--taba-forest)}
+.marketplace-listing-card{display:grid;grid-template-columns:100px minmax(0,1fr);gap:13px;padding:15px;border:1px solid var(--taba-line);border-radius:16px;background:#fff;box-shadow:none}
+.marketplace-listing-card>.pigeon{display:contents}
+.marketplace-listing-card .bird{grid-column:1;grid-row:1/4;width:100px;height:112px;border-radius:13px;background:linear-gradient(145deg,#E7EEE8,#F6F4EC);color:var(--taba-forest);font-size:42px}
+.marketplace-listing-card .bird img{width:100%;height:100%;object-fit:cover;border-radius:13px}
+.marketplace-listing-card .pigeon-info{grid-column:2;grid-row:1;align-self:center;min-width:0}
+.marketplace-listing-card .tag{grid-column:2;grid-row:2;justify-self:start;background:#EAF1EB;color:var(--taba-forest);font-size:13px}
+.marketplace-listing-card>.sub,.marketplace-listing-card>p.sub{grid-column:1/-1}
+.marketplace-listing-card .action{grid-column:1/-1;min-height:44px}
+.dashboard-market-card{padding:13px;border:1px solid var(--taba-line);border-radius:14px;background:#FAFBF8}
+.dashboard-market-card .bird{width:64px;height:64px;flex:0 0 64px;border-radius:12px;background:#E8EFE8;color:var(--taba-forest);font-size:31px}
+.dashboard-market-card .tag{background:#EAF1EB;color:var(--taba-forest);white-space:nowrap}
+.dashboard-market-card .action{width:100%;margin-top:7px}
+@media(max-width:720px){
+ .breeder-subnav{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .breeder-subnav button{font-size:11px}
+ .marketplace-listing-card{grid-template-columns:76px minmax(0,1fr);gap:10px}
+ .marketplace-listing-card .bird{width:76px;height:86px;font-size:34px}
+}
+
 </head>
 <body>
 
@@ -5115,7 +5147,7 @@ async function loadPigeonListings() {
       : Number(item.price).toLocaleString('de-DE', { style: 'currency', currency: 'EUR' });
     const isOwner = currentUser?.id === item.seller_id;
     return `
-      <article class="${compact ? 'dashboard-market-card' : 'card'}">
+      <article class="${compact ? 'dashboard-market-card' : 'card marketplace-listing-card'}">
         <div class="pigeon">
           <div class="bird" aria-hidden="true">🕊️</div>
           <div class="pigeon-info">
