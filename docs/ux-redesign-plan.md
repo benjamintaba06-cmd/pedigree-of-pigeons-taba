@@ -48,10 +48,16 @@ Status: im Frontend umgesetzt; Syntax und Struktur geprüft.
 
 ## Phase 3 — Stammbäume
 
-1. Bestehenden Baumrenderer, PDF-Export, Teilen und Elternzuordnung vollständig nachvollziehen.
-2. Elternkarten, fehlende Elternteile und mobile Darstellung verbessern, ohne father_id/mother_id zu verändern.
-3. Zoom, Verschieben und Generationensteuerung erst nach Prüfung von PDF- und Touch-Interaktionen ergänzen.
-4. Profil-Deep-Links und Freigaberechte erhalten.
+Status: bestehende Stammbaumlogik analysiert und die Bedienoberfläche erweitert; Syntax geprüft.
+
+- Die vorhandene Datenbeziehung über father_id/mother_id bleibt unverändert.
+- Bereits vorhandene Zuordnungsdialoge können bestehende Tauben auswählen oder eine neue Elterntaube direkt anlegen.
+- Fehlende Elternteile werden als „Elternteil fehlt“ angezeigt und bleiben direkt anklickbar.
+- Die bestehende Generationenauswahl (3–5 Generationen), Karten und SVG-Verbindungslinien bleiben erhalten.
+- Ergänzt: Zoomsteuerung, Ziehen der freien Fläche am Desktop, natives Wischen auf Touch-Geräten und einzelne Generationen ein-/ausklappen.
+- Verbindungslinien berücksichtigen die gewählte Generationenzahl und aktuell sichtbare Karten.
+- PDF-Export blendet die UI-Steuerung aus, stellt für den Export alle Generationen dar und erhält den aktuellen Zoom-/Einklappzustand in der Websiteansicht.
+- Keine Datenbank-, RLS-, Edge-Function- oder Storage-Änderung.
 
 ## Phase 4 — Zucht & Gesundheit
 
