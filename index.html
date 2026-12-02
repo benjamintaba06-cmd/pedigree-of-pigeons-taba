@@ -7061,14 +7061,14 @@ async function loadTabaDashboardDetails(){
   const activity=document.getElementById('dashboardBreedingActivity');
   const eventsHost=document.getElementById('dashboardUpcomingEvents');
   const remindersHost=document.getElementById('dashboardOpenReminders');
-  if(!activity||!eventsHost||!remindersHost)return;
+  if(!document.getElementById('dashboardPairsCount')&&!document.getElementById('dashboardRemindersCount'))return;
   const {data:authData,error:authError}=await supabaseClient.auth.getUser();
   if(requestId!==dashboardDetailsRequest)return;
   const user=authData?.user;
   if(authError||!user){
-    activity.innerHTML='<p class="sub">Bitte anmelden, um deine Zuchtaktivitäten zu sehen.</p>';
-    eventsHost.innerHTML='<p class="sub">Bitte anmelden, um deine Termine zu sehen.</p>';
-    remindersHost.innerHTML='<p class="sub">Bitte anmelden, um deine Erinnerungen zu sehen.</p>';
+    if(activity)activity.innerHTML='<p class="sub">Bitte anmelden, um deine Zuchtaktivitäten zu sehen.</p>';
+    if(eventsHost)eventsHost.innerHTML='<p class="sub">Bitte anmelden, um deine Termine zu sehen.</p>';
+    if(remindersHost)remindersHost.innerHTML='<p class="sub">Bitte anmelden, um deine Erinnerungen zu sehen.</p>';
     return;
   }
   const now=new Date(), nowIso=now.toISOString(), today=now.toISOString().slice(0,10);
@@ -7082,7 +7082,7 @@ async function loadTabaDashboardDetails(){
   const pairCountNode=document.getElementById('dashboardPairsCount');
   if(pairCountNode)pairCountNode.textContent=String(pairCount);
   const pairs=pairsResult.data||[];
-  activity.innerHTML=pairsResult.error
+  if(activity)activity.innerHTML=pairsResult.error
     ?'<p class="sub">Zuchtaktivitäten konnten gerade nicht geladen werden.</p>'
     :pairs.length?pairs.map(pair=>{
       const male=pigeons.find(p=>String(p.id)===String(pair.male_id));
@@ -7096,7 +7096,7 @@ async function loadTabaDashboardDetails(){
   const calendarEvents=(calendarResult.data||[]).map(item=>({id:'c-'+item.id,title:item.title,date:item.starts_at,reminder_at:item.reminder_at,kind:'Termin'}));
   const breedingEvents=(breedingEventsResult.data||[]).map(item=>({id:'b-'+item.id,title:item.title,date:item.event_date,reminder_at:null,kind:'Zuchtereignis'}));
   const upcoming=[...calendarEvents,...breedingEvents].filter(item=>item.date).sort((a,b)=>new Date(a.date)-new Date(b.date)).slice(0,4);
-  eventsHost.innerHTML=(calendarResult.error&&breedingEventsResult.error)
+  if(eventsHost)eventsHost.innerHTML=(calendarResult.error&&breedingEventsResult.error)
     ?'<p class="sub">Termine konnten gerade nicht geladen werden.</p>'
     :upcoming.length?upcoming.map(item=>{
       const date=new Date(item.date);
@@ -7107,7 +7107,7 @@ async function loadTabaDashboardDetails(){
   const reminders=calendarEvents.filter(item=>item.reminder_at&&new Date(item.reminder_at)>=now).sort((a,b)=>new Date(a.reminder_at)-new Date(b.reminder_at));
   const reminderCountNode=document.getElementById('dashboardRemindersCount');
   if(reminderCountNode)reminderCountNode.textContent=String(reminders.length);
-  remindersHost.innerHTML=reminders.length?reminders.slice(0,3).map(item=>{
+  if(remindersHost)remindersHost.innerHTML=reminders.length?reminders.slice(0,3).map(item=>{
     const date=new Date(item.reminder_at);
     return '<div class="dashboard-list-row"><span class="dashboard-list-icon">🔔</span><span><strong>'+esc(item.title)+'</strong><small>Erinnerung am '+date.toLocaleDateString('de-DE')+' · '+date.toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'})+' Uhr</small></span></div>';
   }).join('')
