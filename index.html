@@ -2281,6 +2281,28 @@ body.pigeon-profile-open{overflow:hidden}
   }
 }
 </style>
+<style id="taba-tablet-secondary-navigation">
+@media(min-width:1100px){
+  .taba-main-nav{gap:12px;justify-content:space-between}
+  .taba-main-nav>.nav-group{flex:1 1 auto;max-width:none;min-width:0}
+  .taba-main-nav .nav-group-links{grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
+  .taba-main-nav .nav-more{flex:0 1 36%;min-width:0}
+  .taba-main-nav .nav-more summary{display:none!important}
+  .taba-main-nav .nav-more-menu{
+    position:static!important;display:flex!important;align-items:center;
+    justify-content:flex-end;gap:6px;width:100%;min-width:0;
+    padding:0;border:0;border-radius:0;background:transparent;
+    box-shadow:none;overflow:visible;max-height:none;
+  }
+  .taba-main-nav .nav-more-menu button{
+    display:flex;align-items:center;justify-content:center;flex:1 1 0;
+    min-width:0;min-height:46px;padding:8px 10px;border:1px solid var(--taba-line);
+    border-radius:12px;background:#F3F4EF;color:var(--taba-forest);
+    text-align:center;font-size:12px;font-weight:650;white-space:nowrap;
+  }
+  .taba-main-nav .nav-more-menu button:hover{background:#E8EEE7}
+}
+</style>
 </head>
 <body>
 
