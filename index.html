@@ -2947,25 +2947,15 @@ footer nav.footer-legal-nav .footer-contact-link:focus-visible{
   <p class="sub">Entdecke Mitglieder der TABA-Züchtergemeinschaft und aktuelle Tauben-Verkaufsanzeigen.</p>
 
   <div class="breeder-subnav">
-    <button type="button" class="action active" data-breeder-panel="community" onclick="showBreederPanel('community',this)">📝 Beiträge</button>
+    <button type="button" class="action active" data-breeder-panel="community" onclick="showById('notificationsPage')">📝 Beiträge</button>
     <button type="button" class="action" data-breeder-panel="sales" onclick="showBreederPanel('sales',this)">🐦 Taubenangebote</button>
     <button type="button" class="action" data-breeder-panel="directory" onclick="showBreederPanel('directory',this)">👥 Züchterverzeichnis</button>
     <button type="button" class="action" onclick="showCommunityMessages()">💬 Nachrichten </button>
   </div>
 
   <div id="breederPanel-community" class="breeder-panel">
-  <h3>📝 Im Züchterkreis posten</h3>
-  <div class="card community-composer">
-    <label for="communityPostText">Was möchtest du mit den anderen Züchtern teilen?</label>
-    <textarea id="communityPostText" rows="4" placeholder="Schreibe etwas über deine Tauben, Zucht oder Neuigkeiten ..."></textarea>
-    <label for="communityPostImage">Bild hinzufügen (optional)</label>
-    <input id="communityPostImage" type="file" accept="image/*" onchange="previewCommunityPostImage(this)">
-    <img id="communityPostPreview" class="hidden" alt="Bildvorschau" style="max-width:100%;max-height:260px;border-radius:12px;margin-top:10px">
-    <button class="action" onclick="publishCommunityPost()">Beitrag veröffentlichen</button>
-    <p id="communityPostMessage" class="sub"></p>
-  </div>
-  <div id="communityPosts"><p class="sub">Beiträge werden geladen ...</p></div>
-
+    <p class="sub">Beiträge und Neuigkeiten findest du jetzt unter Benachrichtigungen.</p>
+    <button type="button" class="action" onclick="showById('notificationsPage')">🔔 Zu Beiträgen & Benachrichtigungen</button>
   </div>
   <div id="breederPanel-sales" class="breeder-panel hidden">
   <h3>🐦 Tauben im Angebot</h3>
@@ -3033,6 +3023,18 @@ footer nav.footer-legal-nav .footer-contact-link:focus-visible{
   <h2>🔔 Alle Benachrichtigungen</h2>
   <p class="sub">Hier findest du deine vollständigen Hinweise und Mitteilungen.</p>
   <button type="button" class="action" onclick="showById('dashboard')">← Zurück zur Übersicht</button>
+  <div class="card community-composer" style="margin-top:18px">
+    <h3>📝 Beitrag erstellen</h3>
+    <label for="communityPostText">Was möchtest du mit der Gemeinschaft teilen?</label>
+    <textarea id="communityPostText" rows="4" placeholder="Schreibe etwas über deine Tauben, Zucht oder Neuigkeiten ..."></textarea>
+    <label for="communityPostImage">Bild hinzufügen (optional)</label>
+    <input id="communityPostImage" type="file" accept="image/*" onchange="previewCommunityPostImage(this)">
+    <img id="communityPostPreview" class="hidden" alt="Bildvorschau" style="max-width:100%;max-height:260px;border-radius:12px;margin-top:10px">
+    <button class="action" type="button" onclick="publishCommunityPost()">Beitrag veröffentlichen</button>
+    <p id="communityPostMessage" class="sub"></p>
+  </div>
+  <div id="communityPosts" style="margin-top:16px"><p class="sub">Beiträge werden geladen ...</p></div>
+  <h3 style="margin-top:24px">🔔 Benachrichtigungen</h3>
   <div id="notificationList" class="notification-list"><p class="sub">Benachrichtigungen werden geladen …</p></div>
 </section>
 
@@ -3861,6 +3863,10 @@ function show(id, btn) {
     loadPigeonListings();
     loadTabaDashboardDetails();
     loadNotifications();
+  }
+  if (id === 'notificationsPage') {
+    loadNotifications();
+    loadCommunityPosts();
   }
   if (id === 'breeding') {
     showBreedingPanel('pairs');
@@ -5444,8 +5450,6 @@ async function loadBreeders() {
 
   list.innerHTML = '<p class="sub">Züchter werden geladen ...</p>';
   if (listingBox) listingBox.innerHTML = '<p class="sub">Verkaufsanzeigen werden geladen ...</p>';
-  await loadCommunityPosts();
-
   const { data, error } = await supabaseClient
     .from('breeders')
     .select('id, display_name, location_label, bio, breeding_focus')
