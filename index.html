@@ -3892,12 +3892,12 @@ function render(){
         '<small class="pigeon-details">'+esc(sexLabel)+' · '+esc(yearLabel)+' · '+esc(p.breed||'Rasse offen')+'</small>'+
         (p.pigeon_status==='sold'?'<strong class="pigeon-sold">VERKAUFT</strong>':'')+
         '</div><div class="pigeon-actions">'+
-        '<button type="button" class="profile-open-action" onclick="openPigeonProfile(\\''+esc(p.id)+'\\')">Profil ansehen</button>'+
-        (p.pigeon_status==='in_loft'?'<button type="button" class="action" onclick="sellPigeonFromInventory(\\''+esc(p.id)+'\\')">Anbieten</button>':'')+
-        '<button type="button" onclick="showPigeonQr(\\''+esc(p.id)+'\\')" aria-label="Persönlichen QR-Code anzeigen">▦ QR</button>'+
-        '<button type="button" onclick="editPigeon(\\''+esc(p.id)+'\\')" aria-label="Bearbeiten">✏️</button>'+
-        '<button type="button" onclick="changePigeonPhoto(\\''+esc(p.id)+'\\')" aria-label="Foto ändern">📷</button>'+
-        '<button type="button" class="danger-action" onclick="removePigeon(\\''+esc(p.id)+'\\')" aria-label="Löschen">🗑️</button>'+
+        '<button type="button" class="profile-open-action" onclick="openPigeonProfile(&#39;'+esc(p.id)+'&#39;)">Profil ansehen</button>'+
+        (p.pigeon_status==='in_loft'?'<button type="button" class="action" onclick="sellPigeonFromInventory(&#39;'+esc(p.id)+'&#39;)">Anbieten</button>':'')+
+        '<button type="button" onclick="showPigeonQr(&#39;'+esc(p.id)+'&#39;)" aria-label="Persönlichen QR-Code anzeigen">▦ QR</button>'+
+        '<button type="button" onclick="editPigeon(&#39;'+esc(p.id)+'&#39;)" aria-label="Bearbeiten">✏️</button>'+
+        '<button type="button" onclick="changePigeonPhoto(&#39;'+esc(p.id)+'&#39;)" aria-label="Foto ändern">📷</button>'+
+        '<button type="button" class="danger-action" onclick="removePigeon(&#39;'+esc(p.id)+'&#39;)" aria-label="Löschen">🗑️</button>'+
         '</div></article>';
     }).join('')||'<p class="sub pigeon-no-results">Keine Tauben für diese Suche oder Filter gefunden.</p>';
   }
@@ -3987,6 +3987,10 @@ function closePigeonProfile(){
   document.getElementById('pigeonProfileOverlay')?.classList.add('hidden');
   document.body.classList.remove('pigeon-profile-open');
 }
+function switchPigeonProfileTab(id,tab){
+  const bird=pigeons.find(p=>String(p.id)===String(id));
+  if(bird)renderPigeonProfileTab(bird,tab);
+}
 async function renderPigeonProfileTab(bird,tab){
   const host=document.getElementById('pigeonProfileContent');if(!host)return;
   const title=document.getElementById('pigeonProfileTitle');
@@ -4005,7 +4009,7 @@ async function renderPigeonProfileTab(bird,tab){
     const mother=pigeons.find(p=>String(p.id)===String(bird.mother));
     const parentLabel=(p,id,kind)=>id?(p?esc(p.ring)+(p.name?' · '+esc(p.name):''):'Hinterlegt, nicht im eigenen Bestand'):'Noch nicht zugeordnet';
     body='<div class="pigeon-profile-parents"><article><small>VATER</small><strong>'+(bird.father?parentLabel(father,bird.father,'Vater'):'Noch nicht zugeordnet')+'</strong></article><article><small>MUTTER</small><strong>'+(bird.mother?parentLabel(mother,bird.mother,'Mutter'):'Noch nicht zugeordnet')+'</strong></article></div>'+
-      '<button type="button" class="action" onclick="openPigeonPedigree(\\''+esc(bird.id)+'\\')">Vollständigen Stammbaum öffnen</button>';
+      '<button type="button" class="action" onclick="openPigeonPedigree(&#39;'+esc(bird.id)+'&#39;)">Vollständigen Stammbaum öffnen</button>';
   }else if(tab==='health'||tab==='performance'){
     const {data:authData,error:authError}=await supabaseClient.auth.getUser();
     if(authError||!authData?.user){body='<p class="sub">Bitte melde dich erneut an.</p>';}
@@ -4018,9 +4022,9 @@ async function renderPigeonProfileTab(bird,tab){
     }
   }else if(tab==='images'){
     body=bird.photo_url?'<img class="pigeon-profile-large-photo" src="'+esc(bird.photo_url)+'" alt="Foto '+esc(bird.ring)+'">':'<p class="sub">Für diese Taube ist noch kein Foto hinterlegt.</p>';
-    body+='<button type="button" class="action" onclick="changePigeonPhoto(\\''+esc(bird.id)+'\\')">📷 Foto hinzufügen oder ändern</button>';
+    body+='<button type="button" class="action" onclick="changePigeonPhoto(&#39;'+esc(bird.id)+'&#39;)">📷 Foto hinzufügen oder ändern</button>';
   }
-  host.innerHTML='<div class="pigeon-profile-tabs">'+tabs.map(item=>'<button type="button" class="'+(item[0]===tab?'active':'')+'" onclick="renderPigeonProfileTab(pigeons.find(p=>String(p.id)===\\''+esc(bird.id)+'\\'),\\''+item[0]+'\\')">'+item[1]+'</button>').join('')+'</div>'+
+  host.innerHTML='<div class="pigeon-profile-tabs">'+tabs.map(item=>'<button type="button" class="'+(item[0]===tab?'active':'')+'" onclick="switchPigeonProfileTab(&#39;'+esc(bird.id)+'&#39;,&#39;'+item[0]+'&#39;)">'+item[1]+'</button>').join('')+'</div>'+
     '<div class="pigeon-profile-tab-content">'+body+'</div>';
 }
 function openPigeonPedigree(id){
