@@ -35,10 +35,16 @@ Status: im Frontend umgesetzt.
 
 ## Phase 2 — Meine Tauben
 
-1. Responsive Profilkarten mit Foto, Ringnummer, Name, Geschlecht, Jahrgang und Rasse.
-2. Suche und clientseitige Filter für Ringnummer, Geschlecht, Jahrgang und Rasse; bestehende owner_id-Beschränkung bleibt erhalten.
-3. Geführter Assistent zum Hinzufügen einer Taube, der weiterhin den bestehenden Speicherpfad einschließlich QR-Scan und Foto-Upload nutzt.
-4. Tabbed Detailansicht für Grunddaten, Stammbaum, Eltern/Nachkommen, Zucht, Gesundheit, Flugleistungen und Bilder.
+Status: im Frontend umgesetzt; Syntax und Struktur geprüft.
+
+- Responsive Tauben-Profilkarten mit Foto, Ringnummer, Name, Geschlecht, Jahrgang und Rasse.
+- Suche und Filter für Ringnummer, Name, Rasse, Geschlecht und Jahrgang; bestehender owner_id-Filter bleibt erhalten.
+- Fünfstufiger Assistent: Grunddaten, Eigenschaften, Abstammung, Foto und Zusammenfassung.
+- Elternauswahl aus dem vorhandenen Bestand; Vater/Mutter dürfen nicht identisch sein, eine Taube kann nicht ihr eigener Elternteil sein und bekannte Geschlechter werden geprüft.
+- Speichern erfolgt weiterhin über den bestehenden addPigeon()-Pfad. Foto-Upload nutzt weiterhin den bestehenden pigeon-photos-Bucket. Bereits vorhandene Elternbeziehungen bleiben erhalten, wenn im Assistenten keine neuen Eltern ausgewählt werden.
+- Tabbed Detailprofil mit Übersicht, Abstammung und Nachkommen, Zucht, Gesundheit, Flugleistung und Bildern.
+- Gesundheits- und Flugdaten werden aus den bestehenden Tabellen taba_pigeon_health und taba_flight_results gelesen. Die Oberfläche zeigt das vorhandene Einzel-Foto; eine separate Bildergalerie-Tabelle existiert derzeit nicht.
+- Keine Datenbank-, RLS-, Edge-Function- oder Storage-Änderung.
 
 ## Phase 3 — Stammbäume
 
