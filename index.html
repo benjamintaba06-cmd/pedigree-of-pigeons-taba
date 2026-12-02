@@ -7452,54 +7452,50 @@ footer nav.footer-legal-nav button.footer-contact-link:focus-visible {
 </style>
 
 <style id="taba-gold-emboss-interaction">
-/* Perlmuttartige, reliefartige Prägung nach dem Look der weißen Monster-Dose:
-   organische Licht- und Schattenflächen statt Karos, Streifen oder Lichtblitzen. */
+/* Deutlich sichtbare, metallisch geprägte Oberfläche – organisch wie die Reliefstruktur der Monster-Dose. */
 body{
-  background-color:#f4f3ec !important;
+  background-color:#e8e4d8 !important;
   background-image:
-    radial-gradient(ellipse 42% 28% at 12% 18%,rgba(255,255,255,.92) 0%,rgba(255,255,255,.35) 42%,transparent 72%),
-    radial-gradient(ellipse 34% 24% at 82% 24%,rgba(204,174,112,.13) 0%,rgba(255,255,255,.22) 46%,transparent 74%),
-    radial-gradient(ellipse 48% 32% at 72% 82%,rgba(255,255,255,.8) 0%,rgba(201,169,105,.12) 48%,transparent 76%),
-    radial-gradient(ellipse 30% 22% at 18% 78%,rgba(196,164,101,.11) 0%,rgba(255,255,255,.3) 50%,transparent 78%),
-    linear-gradient(135deg,#f7f6f0 0%,#eeeee6 48%,#f8f6ef 100%) !important;
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop stop-color='%23fffdf4' stop-opacity='.88'/%3E%3Cstop offset='.48' stop-color='%23c9b477' stop-opacity='.36'/%3E%3Cstop offset='1' stop-color='%238c7441' stop-opacity='.20'/%3E%3C/linearGradient%3E%3Cfilter id='s' x='-30%25' y='-30%25' width='160%25' height='160%25'%3E%3CfeGaussianBlur stdDeviation='1.3'/%3E%3C/filter%3E%3C/defs%3E%3Cg fill='none' stroke='url(%23g)' stroke-width='3'%3E%3Cpath d='M-20 110 C20 25 70 25 110 110 S200 195 240 110'/%3E%3Cpath d='M-20 110 C20 195 70 195 110 110 S200 25 240 110'/%3E%3Cpath d='M110 -20 C25 20 25 70 110 110 S195 200 110 240'/%3E%3Cpath d='M110 -20 C195 20 195 70 110 110 S25 200 110 240'/%3E%3C/g%3E%3Cg fill='none' stroke='%23fffdf3' stroke-opacity='.75' stroke-width='2'%3E%3Cpath d='M-20 108 C20 23 70 23 110 108 S200 193 240 108'/%3E%3Cpath d='M-20 112 C20 197 70 197 110 112 S200 27 240 112'/%3E%3C/g%3E%3C/svg%3E"),
+    radial-gradient(ellipse at 18% 20%,rgba(255,255,255,.92),transparent 48%),
+    radial-gradient(ellipse at 82% 78%,rgba(188,151,72,.25),transparent 52%),
+    linear-gradient(135deg,#f6f3e9 0%,#e6e1d3 50%,#f4f0e5 100%) !important;
+  background-size:220px 220px,cover,cover,cover !important;
   background-attachment:fixed !important;
 }
-/* Dezente organische Reliefkonturen auf der Fläche – weich geprägt, nicht gemustert. */
+/* Zusätzliche Reliefkante: heller Glanz oben links, warmer Metallschatten unten rechts. */
 body::before{
   content:"";
   position:fixed;
   inset:0;
   z-index:0;
   pointer-events:none;
-  opacity:.34;
+  opacity:.72;
   background:
-    radial-gradient(ellipse 36% 18% at 18% 32%,transparent 58%,rgba(255,255,255,.72) 59%,rgba(177,145,82,.10) 60%,transparent 63%),
-    radial-gradient(ellipse 42% 22% at 78% 58%,transparent 58%,rgba(255,255,255,.65) 59%,rgba(177,145,82,.09) 60%,transparent 63%),
-    radial-gradient(ellipse 30% 16% at 48% 88%,transparent 58%,rgba(255,255,255,.62) 59%,rgba(177,145,82,.08) 60%,transparent 64%);
+    repeating-radial-gradient(ellipse at 50% 50%,transparent 0 34px,rgba(255,255,255,.30) 35px,rgba(150,119,57,.16) 37px,transparent 40px);
+  background-size:440px 340px;
   mix-blend-mode:soft-light;
 }
-/* Grün-Gold-Verlauf der Gemeinschaftskacheln mit fühlbarem Relief. */
+/* Kacheln: klar erkennbarer Grün-zu-Gold-Metallic-Verlauf. */
 .dashboard-community-action{
-  background:linear-gradient(112deg,#c8e8d1 0%,#dce7bd 44%,#ecd49a 100%) !important;
-  border:1px solid #c2a568 !important;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.92),inset 0 -2px 5px rgba(139,113,58,.08),0 4px 13px rgba(80,91,55,.10) !important;
+  background:linear-gradient(112deg,#b9e2c6 0%,#d4e2ad 38%,#e5d18f 70%,#e9c477 100%) !important;
+  border:1px solid #b39451 !important;
+  box-shadow:inset 0 2px 2px rgba(255,255,255,.92),inset 0 -3px 7px rgba(130,100,42,.16),0 5px 15px rgba(80,91,55,.12) !important;
   transition:background .28s ease,transform .18s ease,box-shadow .22s ease,border-color .22s ease !important;
 }
 .dashboard-community-action:hover,
 .dashboard-community-action:focus-visible{
-  background:linear-gradient(112deg,#addfbb 0%,#d7dfa8 44%,#e8c779 100%) !important;
-  border-color:#a98949 !important;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.85),inset 0 -2px 5px rgba(139,113,58,.12),0 9px 22px rgba(116,88,34,.18) !important;
+  background:linear-gradient(112deg,#91d4a7 0%,#c4d991 38%,#dec16f 70%,#e2b451 100%) !important;
+  border-color:#967637 !important;
+  box-shadow:inset 0 2px 2px rgba(255,255,255,.85),inset 0 -3px 7px rgba(130,100,42,.20),0 10px 24px rgba(116,88,34,.22) !important;
 }
 .dashboard-community-action:active{
-  background:linear-gradient(112deg,#91d2a5 0%,#cbd58f 44%,#dfb65e 100%) !important;
+  background:linear-gradient(112deg,#78c995 0%,#b7d17c 38%,#d5b65b 70%,#d9a83e 100%) !important;
   transform:translateY(1px) scale(.985) !important;
-  box-shadow:inset 0 3px 8px rgba(73,78,43,.18),0 1px 3px rgba(73,78,43,.12) !important;
-  border-color:#98763d !important;
+  box-shadow:inset 0 4px 10px rgba(73,78,43,.22),0 1px 3px rgba(73,78,43,.12) !important;
+  border-color:#876525 !important;
 }
-@media(prefers-reduced-motion:reduce){
-  .dashboard-community-action{transition:none !important}
-}
+@media(prefers-reduced-motion:reduce){.dashboard-community-action{transition:none !important}}
 </style>
 
 </body>
