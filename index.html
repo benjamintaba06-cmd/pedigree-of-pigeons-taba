@@ -6923,6 +6923,22 @@ async function loadTabaDashboardDetails(){
   :'<p class="sub">Keine offenen Erinnerungen hinterlegt.</p>';
 }
 
+
+  // Das Drei-Punkte-Menü schließt sich bei Klick außerhalb oder nach einer Auswahl.
+  document.addEventListener('click', function(event) {
+    const moreMenu = document.querySelector('.taba-main-nav .nav-more');
+    if (!moreMenu || !moreMenu.hasAttribute('open')) return;
+    if (!event.target.closest('.taba-main-nav .nav-more')) {
+      moreMenu.removeAttribute('open');
+    } else if (event.target.closest('.nav-more-menu button')) {
+      moreMenu.removeAttribute('open');
+    }
+  });
+  document.addEventListener('keydown', function(event) {
+    if (event.key !== 'Escape') return;
+    document.querySelector('.taba-main-nav .nav-more[open]')?.removeAttribute('open');
+  });
+
 </script>
 
 </body>
