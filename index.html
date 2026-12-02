@@ -1461,6 +1461,31 @@ button.breeder-profile-back:focus-visible {
 .taba-performance-value{text-align:right;color:#43564d;font-weight:700;font-variant-numeric:tabular-nums}
 @media(max-width:540px){.taba-performance-metric{grid-template-columns:82px minmax(40px,1fr) 82px;gap:6px;font-size:11px}.taba-performance-row{padding:10px}}
 
+/* Kleinanzeigen-inspirierte TABA-Navigation und Startseiten-Marktplatz */
+.taba-market-nav{justify-content:center;box-shadow:0 5px 18px rgba(18,59,50,.07);border-bottom:1px solid var(--taba-line)}
+.taba-market-nav .nav-group{border:0;padding:0}
+.taba-market-nav .nav-group-links{gap:8px;flex-wrap:wrap}
+.taba-market-nav button{padding:12px 16px;border-radius:999px;background:#f0f4f0;color:#29443b;transition:background .18s ease,transform .18s ease}
+.taba-market-nav button:hover{background:#e2eee6;transform:translateY(-1px)}
+.taba-market-nav button.active{background:var(--taba-forest);color:#fff}
+.dashboard-marketplace{margin:22px 0 26px;padding:22px;background:#fff;border:1px solid var(--taba-line);border-radius:20px;box-shadow:var(--taba-shadow)}
+.dashboard-marketplace .dashboard-panel-head{align-items:flex-start;gap:14px}
+.dashboard-marketplace .dashboard-panel-head h3{margin:5px 0}
+.dashboard-market-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:13px;margin-top:16px}
+.dashboard-market-card{min-width:0;padding:15px;border:1px solid var(--taba-line);border-radius:15px;background:#fbfcfa}
+.dashboard-market-card .pigeon{align-items:flex-start}
+.dashboard-market-card .bird{flex:0 0 48px}
+.dashboard-market-card .tag{white-space:nowrap;background:#e6f2e9;color:#24563d}
+.dashboard-market-card .action{width:100%;margin-top:5px;padding:11px 12px}
+.dashboard-market-card .sub{margin:10px 0 0}
+@media(max-width:600px){
+ .taba-market-nav{position:sticky;top:0;padding:9px 10px;justify-content:flex-start}
+ .taba-market-nav .nav-group-links{flex-wrap:nowrap;gap:6px}
+ .taba-market-nav button{padding:11px 13px;font-size:12px}
+ .dashboard-marketplace{padding:16px;margin:18px 0}
+ .dashboard-marketplace .dashboard-panel-head{flex-direction:column}
+ .dashboard-market-grid{grid-template-columns:1fr}
+}
 </style>
 
 <style id="taba-mobile-layout-fixes">
@@ -2071,17 +2096,14 @@ footer a[href*="contact"],
   </div>
 </div>
 
-<nav>
-  <div class="nav-group">
-    <div class="nav-group-links">
-      <button class="active" onclick="show('dashboard',this)">⌂ Übersicht</button>
-    </div>
-  </div>
-  <div class="nav-group">
-    <div class="nav-group-links">
-      <button onclick="show('inbox',this)">💬 DM’s <span id="unreadCount" class="unread-dot hidden"></span></button>
-    </div>
-  </div>
+<nav class="taba-market-nav" aria-label="Hauptnavigation">
+  <div class="nav-group"><div class="nav-group-links">
+    <button class="active" onclick="show('dashboard',this)">⌂ Start</button>
+    <button onclick="show('pigeons',this)">🕊 Meine Tauben</button>
+    <button onclick="showMarketplace(this)">🐦 Marktplatz</button>
+    <button onclick="show('breeders',this)">👥 Züchterkreis</button>
+    <button onclick="show('inbox',this)">💬 Nachrichten <span id="unreadCount" class="unread-dot hidden"></span></button>
+  </div></div>
 </nav>
 
 <main>
@@ -2115,6 +2137,11 @@ footer a[href*="contact"],
       <button class="dashboard-shortcut" type="button" onclick="showById('pigeonData')"><span>▦</span><span><strong>Daten einsehen</strong><small>Taubenakte per QR-Code: Gewicht, Impfstatus und Partner</small></span><b>↗</b></button>
     </div>
   </div>
+
+  <section class="dashboard-marketplace" aria-labelledby="dashboardMarketplaceTitle">
+    <div class="dashboard-panel-head"><div><span class="dashboard-kicker">ENTDECKEN & VERBINDEN</span><h3 id="dashboardMarketplaceTitle">Aktuelle Taubenangebote</h3><p class="sub">Finde besondere Tauben aus der TABA-Züchtergemeinschaft.</p></div><button class="dashboard-text-link" type="button" onclick="showMarketplace()">Alle Angebote ansehen ↗</button></div>
+    <div id="dashboardMarketListings" class="dashboard-market-grid"><p class="dashboard-empty">Aktuelle Angebote werden geladen …</p></div>
+  </section>
 
   <div class="dashboard-bottom-grid">
     <article class="dashboard-feature" role="button" tabindex="0" aria-label="Zuchtzentrum öffnen" onclick="showById('breeding')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();showById('breeding')}"><div class="dashboard-feature-icon">🌿</div><div><span class="dashboard-kicker">ZUCHT & PLANUNG</span><h3>Deine nächste Zuchtsaison beginnt mit Überblick.</h3><p>Verwalte Zuchtpaare, dokumentiere Jungtiere und behalte wichtige Ereignisse im Blick.</p></div></article>
@@ -3177,6 +3204,9 @@ function show(id, btn) {
   if (id === 'pigeons' || id === 'sellPigeon') {
     loadPigeons();
   }
+  if (id === 'dashboard') {
+    loadPigeonListings();
+  }
   if (id === 'eventsCalendar') {
     loadTabaPublicEvents();
   }
@@ -3209,6 +3239,13 @@ function showById(id){
  const button = document.querySelector(`nav button[onclick="show('${id}',this)"]`);
  show(id, button || null);
  if (id === 'breeding') loadBreedingHub();
+}
+
+function showMarketplace(button){
+  const navButton = button || document.querySelector('nav button[onclick="showMarketplace(this)"]');
+  show('breeders', navButton);
+  const salesTab = document.querySelector('[data-breeder-panel="sales"]');
+  showBreederPanel('sales', salesTab);
 }
 
 function showInboxPanel(name, button){
@@ -4492,9 +4529,12 @@ async function loadBreeders() {
 }
 
 async function loadPigeonListings() {
-  const box = document.getElementById('pigeonListings');
-  if (!box) return;
-  box.innerHTML = '<p class="sub">Verkaufsanzeigen werden geladen ...</p>';
+  const boxes = [
+    { element: document.getElementById('pigeonListings'), limit: Infinity, compact: false },
+    { element: document.getElementById('dashboardMarketListings'), limit: 3, compact: true }
+  ].filter(target => target.element);
+  if (!boxes.length) return;
+  boxes.forEach(target => target.element.innerHTML = '<p class="sub">Verkaufsanzeigen werden geladen ...</p>');
 
   // Der RPC gibt ausschließlich ausdrücklich für den Markt freigegebene Felder zurück.
   // Private Taubennotizen, Fotospeicherpfade und Abstammungsdaten werden nicht offengelegt.
@@ -4505,22 +4545,22 @@ async function loadPigeonListings() {
 
   if (error) {
     console.error('Fehler beim Laden der Verkaufsanzeigen:', error);
-    box.innerHTML = '<p class="sub">Die Verkaufsanzeigen konnten nicht geladen werden: ' + esc(error.message) + '</p>';
+    boxes.forEach(target => target.element.innerHTML = '<p class="sub">Die Verkaufsanzeigen konnten nicht geladen werden.</p>');
     return;
   }
   if (!listings?.length) {
-    box.innerHTML = '<p class="sub">Aktuell sind keine Tauben zum Verkauf eingestellt.</p>';
+    boxes.forEach(target => target.element.innerHTML = '<p class="sub">Aktuell sind keine Tauben zum Verkauf eingestellt.</p>');
     return;
   }
 
   const currentUser = authData?.user;
-  box.innerHTML = listings.map(item => {
+  const renderListing = (item, compact) => {
     const priceText = item.price === null || item.price === undefined
       ? 'VB'
       : Number(item.price).toLocaleString('de-DE', { style: 'currency', currency: 'EUR' });
     const isOwner = currentUser?.id === item.seller_id;
     return `
-      <article class="card">
+      <article class="${compact ? 'dashboard-market-card' : 'card'}">
         <div class="pigeon">
           <div class="bird" aria-hidden="true">🕊️</div>
           <div class="pigeon-info">
@@ -4531,9 +4571,13 @@ async function loadPigeonListings() {
         </div>
         ${item.hatch_date ? `<p class="sub">Geboren: ${new Date(item.hatch_date).toLocaleDateString('de-DE')}</p>` : ''}
         <p class="sub">Angeboten von: <strong>${esc(item.seller_name || 'TABA-Mitglied')}</strong>${item.seller_location ? ' · ' + esc(item.seller_location) : ''}</p>
-        ${isOwner ? '<p class="sub">Deine Verkaufsanzeige</p>' : currentUser ? `<button type="button" class="action" onclick="startConversation('${item.seller_id}')">✉️ Interesse zeigen / Verkäufer kontaktieren</button>` : '<p class="sub">Melde dich an, um den Verkäufer zu kontaktieren.</p>'}
+        ${isOwner ? '<p class="sub">Deine Verkaufsanzeige</p>' : currentUser ? `<button type="button" class="action" onclick="startConversation('${item.seller_id}')">✉️ Verkäufer kontaktieren</button>` : '<p class="sub">Melde dich an, um den Verkäufer zu kontaktieren.</p>'}
       </article>`;
-  }).join('');
+  };
+  boxes.forEach(target => {
+    const visible = listings.slice(0, target.limit);
+    target.element.innerHTML = visible.map(item => renderListing(item, target.compact)).join('');
+  });
 }
 
 let newConversationBreederCache = null;
