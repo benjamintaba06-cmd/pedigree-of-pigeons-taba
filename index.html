@@ -2580,13 +2580,10 @@ footer nav.footer-legal-nav .footer-contact-link:focus-visible{
       <div class="dashboard-bird-grid" id="dashboardBirds"><div class="dashboard-empty">Deine Tauben erscheinen hier, sobald dein Bestand geladen ist.</div></div>
     </div>
     <div class="dashboard-panel dashboard-activity-panel">
-      <div class="dashboard-panel-head dashboard-duplicate-breeding-head"><div><span class="dashboard-kicker">ZUCHT & PLANUNG</span><h3>Aktuelle Zuchtaktivitäten</h3></div><button class="dashboard-text-link" type="button" onclick="showById('breeding')">Zucht öffnen ↗</button></div>
+      <div class="dashboard-panel-head dashboard-duplicate-breeding-head"><div><span class="dashboard-kicker">ZUCHT</span><h3>Aktuelle Zuchtaktivitäten</h3></div><button class="dashboard-text-link" type="button" onclick="showById('breeding')">Zucht öffnen ↗</button></div>
       <div id="dashboardBreedingActivity" class="dashboard-list dashboard-duplicate-breeding-list"><p class="dashboard-empty">Zuchtaktivitäten werden geladen …</p></div>
-      <div class="dashboard-panel-head dashboard-calendar-head"><div><span class="dashboard-kicker">TERMINE</span><h3>Termine</h3><p class="sub">Alles Wichtige, das als Nächstes ansteht.</p></div><button class="dashboard-text-link" type="button" onclick="showById('eventsCalendar')">Alle Termine ↗</button></div>
-      <div class="dashboard-subsection-head dashboard-upcoming-subhead"><div><span class="dashboard-kicker">TERMINE</span><h3>Anstehende Termine</h3></div></div>
-      <div id="dashboardUpcomingEvents" class="dashboard-list"><p class="dashboard-empty">Termine werden geladen …</p></div>
-      <div class="dashboard-subsection-head"><div><span class="dashboard-kicker">ERINNERUNGEN</span><h3>Offene Erinnerungen</h3></div></div>
-      <div id="dashboardOpenReminders" class="dashboard-list"><p class="dashboard-empty">Erinnerungen werden geladen …</p></div>
+      <div id="dashboardUpcomingEvents" class="hidden" aria-hidden="true"></div>
+      <div id="dashboardOpenReminders" class="hidden" aria-hidden="true"></div>
     </div>
   </div>
   <section class="dashboard-marketplace" aria-labelledby="dashboardMarketplaceTitle">
