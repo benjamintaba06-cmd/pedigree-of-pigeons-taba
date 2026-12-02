@@ -4713,10 +4713,10 @@ function downloadPedigreePDF(){
      body { print-color-adjust:exact; -webkit-print-color-adjust:exact; }
    }
  
-/* Minimaler Schnellzugriff für das Administratorkonto */
+/* Dezenter Admin-Schnellzugriff – passend zur Konto-Markierung, in Gold */
 .taba-admin-shortcut{max-width:1180px;margin:8px auto;padding:0 18px;text-align:right}
-.taba-admin-shortcut a{display:inline-flex;align-items:center;gap:5px;padding:5px 9px;border:1px solid rgba(23,63,52,.14);border-radius:8px;background:rgba(255,255,255,.72);color:var(--taba-muted,#6d7b72);font-size:11px;font-weight:600;line-height:1.2;text-decoration:none;box-shadow:none}
-.taba-admin-shortcut a:hover,.taba-admin-shortcut a:focus-visible{color:var(--taba-forest,#173f34);border-color:var(--taba-gold,#c6a45b);outline:none}
+.taba-admin-shortcut a{display:inline-flex;align-items:center;justify-content:center;gap:5px;box-sizing:border-box;min-height:38px;padding:6px 11px;border:1px solid var(--taba-gold,#c6a45b);border-radius:999px;background:var(--taba-gold,#c6a45b);color:var(--taba-forest,#173f34);font-size:12px;font-weight:700;letter-spacing:.02em;line-height:1.2;text-decoration:none;box-shadow:none}
+.taba-admin-shortcut a:hover,.taba-admin-shortcut a:focus-visible{background:#d7b66d;border-color:#d7b66d;color:#173f34;outline:2px solid rgba(198,164,91,.35);outline-offset:2px}
 </style>
  </head>
  <body>
