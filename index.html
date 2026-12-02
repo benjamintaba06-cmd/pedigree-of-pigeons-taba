@@ -2280,25 +2280,56 @@ body.pigeon-profile-open{overflow:hidden}
 }
 </style>
 <style id="taba-tablet-secondary-navigation">
-@media(min-width:1100px){
-  .taba-main-nav{gap:12px;justify-content:space-between}
-  .taba-main-nav>.nav-group{flex:1 1 auto;max-width:none;min-width:0}
-  .taba-main-nav .nav-group-links{grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
-  .taba-main-nav .nav-more{flex:0 1 36%;min-width:0}
-  .taba-main-nav .nav-more summary{display:none!important}
+/* Auch auf breiten Tablets bleiben Zusatzfunktionen hinter dem Drei-Punkte-Menü. */
+@media(min-width:901px){
+  .taba-main-nav{overflow:visible!important;align-items:center!important;gap:12px!important}
+  .taba-main-nav>.nav-group{flex:1 1 auto!important;min-width:0!important;max-width:none!important}
+  .taba-main-nav .nav-group-links{grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:7px!important}
+  .taba-main-nav .nav-more{position:relative!important;display:block!important;flex:0 0 42px!important;min-width:42px!important;width:42px!important;overflow:visible!important}
+  .taba-main-nav .nav-more summary{display:grid!important;place-items:center!important;width:42px!important;height:42px!important;flex:none!important}
   .taba-main-nav .nav-more-menu{
-    position:static!important;display:flex!important;align-items:center;
-    justify-content:flex-end;gap:6px;width:100%;min-width:0;
-    padding:0;border:0;border-radius:0;background:transparent;
-    box-shadow:none;overflow:visible;max-height:none;
+    position:absolute!important;
+    display:none!important;
+    flex-direction:column!important;
+    align-items:stretch!important;
+    justify-content:flex-start!important;
+    top:calc(100% + 9px)!important;
+    right:0!important;
+    left:auto!important;
+    bottom:auto!important;
+    z-index:300!important;
+    width:240px!important;
+    min-width:240px!important;
+    max-width:min(280px,calc(100vw - 24px))!important;
+    max-height:min(70vh,420px)!important;
+    overflow-y:auto!important;
+    gap:4px!important;
+    padding:8px!important;
+    border:1px solid var(--taba-line)!important;
+    border-radius:14px!important;
+    background:#fff!important;
+    box-shadow:0 16px 38px rgba(20,40,30,.18)!important;
   }
+  .taba-main-nav .nav-more[open] .nav-more-menu{display:grid!important}
   .taba-main-nav .nav-more-menu button{
-    display:flex;align-items:center;justify-content:center;flex:1 1 0;
-    min-width:0;min-height:46px;padding:8px 10px;border:1px solid var(--taba-line);
-    border-radius:12px;background:#F3F4EF;color:var(--taba-forest);
-    text-align:center;font-size:12px;font-weight:650;white-space:nowrap;
+    display:flex!important;
+    align-items:center!important;
+    justify-content:flex-start!important;
+    flex:0 0 auto!important;
+    width:100%!important;
+    min-width:0!important;
+    min-height:46px!important;
+    padding:12px 14px!important;
+    border:0!important;
+    border-radius:9px!important;
+    background:transparent!important;
+    color:var(--taba-ink)!important;
+    text-align:left!important;
+    font-size:13px!important;
+    font-weight:600!important;
+    white-space:normal!important;
   }
-  .taba-main-nav .nav-more-menu button:hover{background:#E8EEE7}
+  .taba-main-nav .nav-more-menu button:hover{background:var(--taba-paper)!important}
 }
 </style>
 
