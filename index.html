@@ -2073,6 +2073,66 @@ input:focus,select:focus,textarea:focus{border-color:var(--taba-sage);box-shadow
  .taba-main-nav *, .dashboard-bird{transition:none!important}
 }
 </style>
+<style id="taba-pigeon-management">
+#pigeons{max-width:1180px;margin:0 auto}
+#pigeons>h2{font-size:clamp(25px,3vw,34px);color:var(--taba-forest);margin-bottom:5px}
+.pigeon-wizard-card{padding:clamp(17px,2.4vw,28px);border-radius:18px;background:#fff}
+.pigeon-wizard-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.pigeon-wizard-heading h3{margin:5px 0;font-size:21px;color:var(--taba-forest)}
+.wizard-step-count{padding:7px 10px;border-radius:20px;background:#EDF2EC;color:var(--taba-forest);font-size:11px;font-weight:700;white-space:nowrap}
+.pigeon-wizard-progress{height:6px;margin:16px 0 10px;border-radius:10px;background:#E9EDE7;overflow:hidden}
+.pigeon-wizard-progress span{display:block;width:20%;height:100%;background:var(--taba-sage);border-radius:10px;transition:width .18s ease}
+.pigeon-wizard-step-indicators{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin-bottom:22px}
+.pigeon-wizard-step-indicators span{font-size:10px;text-align:center;color:#8A968D;padding:6px 2px;border-bottom:2px solid #E5EAE3}
+.pigeon-wizard-step-indicators span.active{color:var(--taba-forest);font-weight:800;border-color:var(--taba-gold)}
+.pigeon-wizard-step-indicators span.complete{color:var(--taba-green);border-color:var(--taba-sage)}
+.pigeon-wizard-step h4{margin:0 0 5px;color:var(--taba-forest);font-size:17px}
+.required-mark{color:#A35B45;font-weight:800}.optional-mark{color:var(--taba-muted);font-size:10px;font-weight:400;margin-left:4px}
+.pigeon-wizard-step{min-height:205px}
+.pigeon-wizard-actions{display:flex;justify-content:space-between;gap:10px;margin-top:18px;padding-top:14px;border-top:1px solid var(--taba-line)}
+.pigeon-wizard-actions button{min-width:120px}
+.pigeon-wizard-actions .wizard-prev{background:#EDF1EB;color:var(--taba-forest);border:1px solid var(--taba-line)}
+.pigeon-wizard-summary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.pigeon-summary-row{display:grid;gap:4px;padding:10px;border-radius:10px;background:#F6F8F4;min-width:0}
+.pigeon-summary-row span{font-size:10px;color:var(--taba-muted)}
+.pigeon-summary-row strong{font-size:12px;overflow-wrap:anywhere}
+.pigeon-filter-toolbar{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin:12px 0}
+.pigeon-filter-toolbar .qr-input-row{margin:0}
+.pigeon-filter-selects{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.pigeon-filter-selects select{margin:0;font-size:13px}
+.pigeon-results-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:8px 0}
+.pigeon-profile-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.pigeon-profile-card{display:grid;grid-template-columns:90px minmax(0,1fr);gap:12px;align-items:start;padding:13px;margin:0;border-radius:15px;background:#fff;box-shadow:none}
+.pigeon-profile-card .bird{width:90px;height:104px;overflow:hidden;border-radius:12px;background:#EDF2EC}
+.pigeon-profile-card .bird img{width:100%;height:100%;object-fit:cover}
+.pigeon-profile-card .pigeon-info{display:grid;gap:5px;min-width:0}
+.pigeon-profile-card .pigeon-ring{font-size:14px;color:var(--taba-forest);overflow-wrap:anywhere}
+.pigeon-profile-card .pigeon-name{font-size:12px;font-weight:650;color:var(--taba-ink)}
+.pigeon-profile-card .pigeon-details{font-size:11px;line-height:1.45;color:var(--taba-muted)}
+.pigeon-profile-card .pigeon-actions{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px}
+.pigeon-profile-card .pigeon-actions button{min-height:36px;padding:8px 10px;font-size:11px;border-radius:9px}
+.pigeon-profile-card .pigeon-actions .profile-open-action{background:#EAF1EB;color:var(--taba-forest);border:1px solid #DDE7DD;font-weight:700}
+.pigeon-profile-modal{width:min(760px,100%);margin:auto;padding:clamp(17px,3vw,28px);border-radius:20px;background:#fff;box-shadow:0 24px 70px rgba(0,0,0,.24);text-align:left}
+.pigeon-profile-modal-head{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.pigeon-profile-modal-head h2{margin:4px 0;color:var(--taba-forest);font-size:24px}
+.pigeon-profile-tabs{display:flex;gap:6px;overflow-x:auto;margin:18px 0 14px;padding-bottom:7px;border-bottom:1px solid var(--taba-line)}
+.pigeon-profile-tabs button{flex:0 0 auto;padding:10px 12px;border:0;border-radius:9px;background:#F0F3EF;color:#526258;font-size:12px;font-weight:650}
+.pigeon-profile-tabs button.active{background:var(--taba-forest);color:#fff}
+.pigeon-profile-tab-content{min-height:160px}
+.pigeon-profile-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.pigeon-profile-facts>div,.pigeon-profile-parents article{display:grid;gap:5px;padding:12px;border:1px solid var(--taba-line);border-radius:11px;background:#FAFBF8}
+.pigeon-profile-facts small,.pigeon-profile-parents small{font-size:10px;color:var(--taba-muted)}
+.pigeon-profile-facts strong,.pigeon-profile-parents strong{font-size:13px;overflow-wrap:anywhere}
+.pigeon-profile-notes{margin-top:14px;padding:12px;border-radius:11px;background:#F5F7F3}
+.pigeon-profile-notes h4{margin:0 0 6px}.pigeon-profile-notes p{margin:0;font-size:13px;white-space:pre-wrap}
+.pigeon-profile-parents{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.pigeon-profile-record{display:grid;gap:5px;padding:12px 0;border-bottom:1px solid var(--taba-line);font-size:12px}
+.pigeon-profile-record span{color:var(--taba-muted);line-height:1.5}
+.pigeon-profile-large-photo{display:block;width:100%;max-height:380px;object-fit:contain;background:#F3F4EF;border-radius:13px;margin-bottom:12px}
+body.pigeon-profile-open{overflow:hidden}
+@media(max-width:760px){.pigeon-profile-grid{grid-template-columns:1fr}.pigeon-filter-selects{grid-template-columns:1fr 1fr}.pigeon-profile-card{grid-template-columns:76px minmax(0,1fr)}.pigeon-profile-card .bird{width:76px;height:88px}}
+@media(max-width:480px){.pigeon-wizard-step-indicators span{font-size:8px}.pigeon-wizard-actions button{min-width:0;flex:1}.pigeon-wizard-summary,.pigeon-profile-facts,.pigeon-profile-parents{grid-template-columns:1fr 1fr}.pigeon-profile-modal{padding:16px;border-radius:16px}.pigeon-profile-tabs button{padding:9px 10px}}
+</style>
 </head>
 <body>
 
@@ -2319,33 +2379,70 @@ input:focus,select:focus,textarea:focus{border-color:var(--taba-sage);box-shadow
 <section id="pigeons">
 <h2>Meine Tauben</h2>
 <p class="sub">Deine persönliche Taubendatenbank.</p>
-<div class="card">
-<h3>Neue Taube eintragen</h3>
-<label>Ringnummer *</label>
-<div class="qr-input-row"><input id="ring" placeholder="z.B. DV-01234-2025" required>
-<button type="button" class="qr-scan-button" onclick="openQrScanner('ring')" aria-label="QR-Code für Ringnummer scannen">▦ QR scannen</button></div>
-<label>Name</label>
-<input id="name" placeholder="Name der Taube">
-<label>Rasse *</label>
-<input id="breed" placeholder="z.B. Brieftaube, Lahore, King" required>
-<label>Geschlecht</label>
-<select id="sex"><option value="male">Täuber</option><option value="female">Täubin</option><option value="unknown">Unbekannt</option></select>
-<label>Farbe / Zeichnung</label>
-<input id="color" placeholder="z.B. Blaugehämmert">
-<label>Geburtsjahr / Monat</label>
-<input id="birth" type="month">
-<label>Notizen</label>
-<textarea id="notes" placeholder="Herkunft, Leistung, Bemerkungen..."></textarea>
-<label>Taubenfoto</label>
-<input id="pigeonPhoto" type="file" accept="image/*">
-<button class="action" onclick="addPigeon()">Taube speichern</button>
-<p class="sub" style="margin:8px 0 0">* Pflichtfeld</p>
+<div class="card pigeon-wizard-card" id="pigeonWizard">
+  <div class="pigeon-wizard-heading"><div><span class="dashboard-kicker">DEINE TAUBENKARTEI</span><h3>Neue Taube hinzufügen</h3><p class="sub">In wenigen Schritten zu einem vollständigen Taubenprofil.</p></div><span class="wizard-step-count" id="wizardStepCount">Schritt 1 von 5</span></div>
+  <div class="pigeon-wizard-progress" role="progressbar" aria-label="Fortschritt beim Anlegen einer Taube" aria-valuemin="1" aria-valuemax="5" aria-valuenow="1"><span id="pigeonWizardProgress"></span></div>
+  <div class="pigeon-wizard-step-indicators" aria-hidden="true"><span class="active">Grunddaten</span><span>Eigenschaften</span><span>Abstammung</span><span>Foto</span><span>Prüfen</span></div>
+  <div class="pigeon-wizard-step" data-wizard-step="1">
+    <h4>1. Grunddaten</h4>
+    <p class="sub">Beginne mit der eindeutigen Kennzeichnung deiner Taube.</p>
+    <label for="ring">Ringnummer <span class="required-mark">*</span></label>
+    <div class="qr-input-row"><input id="ring" placeholder="z. B. DV-01234-2025" required><button type="button" class="qr-scan-button" onclick="openQrScanner('ring')" aria-label="QR-Code für Ringnummer scannen">▦ QR scannen</button></div>
+    <label for="name">Name <span class="optional-mark">optional</span></label>
+    <input id="name" placeholder="Name der Taube">
+  </div>
+  <div class="pigeon-wizard-step hidden" data-wizard-step="2">
+    <h4>2. Eigenschaften</h4>
+    <p class="sub">Ergänze die wichtigsten Merkmale. Die Rasse ist für den Bestand erforderlich.</p>
+    <label for="breed">Rasse <span class="required-mark">*</span></label>
+    <input id="breed" placeholder="z. B. Brieftaube, Lahore, King" required>
+    <div class="taba-form-row">
+      <div><label for="sex">Geschlecht</label><select id="sex"><option value="male">Täuber</option><option value="female">Täubin</option><option value="unknown">Unbekannt</option></select></div>
+      <div><label for="birth">Geburtsdatum</label><input id="birth" type="month"></div>
+    </div>
+    <label for="color">Farbe / Zeichnung <span class="optional-mark">optional</span></label>
+    <input id="color" placeholder="z. B. Blaugehämmert">
+    <label for="notes">Notizen <span class="optional-mark">optional</span></label>
+    <textarea id="notes" rows="2" placeholder="Herkunft, Leistung oder weitere Bemerkungen"></textarea>
+  </div>
+  <div class="pigeon-wizard-step hidden" data-wizard-step="3">
+    <h4>3. Abstammung</h4>
+    <p class="sub">Ordne bereits erfasste Eltern zu. Du kannst diese Angaben auch später ergänzen.</p>
+    <label for="newPigeonFather">Vater <span class="optional-mark">optional</span></label><select id="newPigeonFather"><option value="">Vater noch nicht zugeordnet</option></select>
+    <label for="newPigeonMother">Mutter <span class="optional-mark">optional</span></label><select id="newPigeonMother"><option value="">Mutter noch nicht zugeordnet</option></select>
+    <p class="taba-muted">Nur Tauben aus deinem eigenen Bestand werden hier zur Auswahl angeboten.</p>
+  </div>
+  <div class="pigeon-wizard-step hidden" data-wizard-step="4">
+    <h4>4. Foto</h4>
+    <p class="sub">Ein Foto macht deine Taubenkarte leichter wiedererkennbar. Du kannst diesen Schritt überspringen.</p>
+    <label for="pigeonPhoto">Taubenfoto <span class="optional-mark">optional · maximal 8 MB</span></label>
+    <input id="pigeonPhoto" type="file" accept="image/*">
+    <p id="pigeonPhotoName" class="taba-muted" aria-live="polite">Noch kein Foto ausgewählt.</p>
+  </div>
+  <div class="pigeon-wizard-step hidden" data-wizard-step="5">
+    <h4>5. Zusammenfassung</h4>
+    <p class="sub">Prüfe deine Angaben, bevor du die Taube speicherst.</p>
+    <div id="pigeonWizardSummary" class="pigeon-wizard-summary"></div>
+  </div>
+  <div class="pigeon-wizard-actions">
+    <button type="button" class="dashboard-ghost wizard-prev" id="pigeonWizardPrev" onclick="movePigeonWizard(-1)" disabled>Zurück</button>
+    <button type="button" class="action" id="pigeonWizardNext" onclick="movePigeonWizard(1)">Weiter</button>
+    <button type="button" class="action hidden" id="pigeonWizardSave" onclick="addPigeon()">Taube speichern</button>
+  </div>
+  <p class="sub" style="margin:8px 0 0"><span class="required-mark">*</span> Pflichtfeld · alle anderen Angaben sind optional.</p>
 </div>
 <h3>Dein Bestand</h3>
 <p class="sub">Alle deine eingetragenen Tauben erscheinen hier. ✏️ <strong>Bearbeiten:</strong> Ringnummer, Name, Rasse und weitere Angaben ändern. 🗑️ <strong>Löschen:</strong> Eine Taube dauerhaft aus deinem Bestand entfernen. 🐦 <strong>Verkaufen:</strong> Eine Taube mit Preis oder „VB“ im Züchterkreis zum Verkauf anbieten. Sie erscheint dort als Verkaufsanzeige; bereits angebotene oder verkaufte Tauben können nicht erneut angeboten werden.</p>
-<div class="qr-input-row"><input id="search" placeholder="🔎 Ringnummer oder Name suchen..." oninput="render()">
-<button type="button" class="qr-scan-button" onclick="openQrScanner('search')" aria-label="QR-Code zum Suchen scannen">▦ QR scannen</button></div>
-<div id="list"><p class="sub">Dein Bestand wird geladen ...</p></div>
+<div class="pigeon-filter-toolbar">
+  <div class="qr-input-row"><input id="search" type="search" placeholder="Taube nach Ringnummer, Name oder Rasse suchen …" oninput="render()"><button type="button" class="qr-scan-button" onclick="openQrScanner('search')" aria-label="QR-Code zum Suchen scannen">▦ QR scannen</button></div>
+  <div class="pigeon-filter-selects">
+    <select id="pigeonFilterSex" aria-label="Nach Geschlecht filtern" onchange="render()"><option value="">Alle Geschlechter</option><option value="male">Täuber</option><option value="female">Täubinnen</option><option value="unknown">Unbekannt</option></select>
+    <select id="pigeonFilterYear" aria-label="Nach Jahrgang filtern" onchange="render()"><option value="">Alle Jahrgänge</option></select>
+    <select id="pigeonFilterBreed" aria-label="Nach Rasse filtern" onchange="render()"><option value="">Alle Rassen</option></select>
+  </div>
+</div>
+<div class="pigeon-results-heading"><span id="pigeonResultCount" class="sub">Bestand wird geladen …</span><button type="button" class="dashboard-text-link" onclick="resetPigeonFilters()">Filter zurücksetzen</button></div>
+<div id="list" class="pigeon-profile-grid"><p class="sub">Dein Bestand wird geladen ...</p></div>
 
 
 </section>
@@ -2592,6 +2689,12 @@ input:focus,select:focus,textarea:focus{border-color:var(--taba-sage);box-shadow
 </div>
 </section>
 
+<div id="pigeonProfileOverlay" class="login-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="pigeonProfileTitle" onclick="if(event.target===this)closePigeonProfile()">
+  <div class="pigeon-profile-modal">
+    <div class="pigeon-profile-modal-head"><div><span class="dashboard-kicker">DEINE TAUBENKARTEI</span><h2 id="pigeonProfileTitle">Taubenprofil</h2></div><button type="button" class="action" onclick="closePigeonProfile()" aria-label="Profil schließen">✕</button></div>
+    <div id="pigeonProfileContent"><p class="sub">Profil wird geladen …</p></div>
+  </div>
+</div>
 </main>
 
 <footer>
@@ -3455,11 +3558,13 @@ async function addPigeon(){
     sex: document.getElementById('sex').value,
     color: document.getElementById('color').value.trim() || null,
     hatch_date: document.getElementById('birth').value ? document.getElementById('birth').value + '-01' : null,
-    notes: document.getElementById('notes').value.trim() || null
+    notes: document.getElementById('notes').value.trim() || null,
+    father_id: document.getElementById('newPigeonFather')?.value || null,
+    mother_id: document.getElementById('newPigeonMother')?.value || null
   };
 
   const { data: existing, error: lookupError } = await supabaseClient
-    .from('pigeons').select('id')
+    .from('pigeons').select('id,father_id,mother_id')
     .eq('owner_id', user.id).eq('ring_number', ring).maybeSingle();
 
   if (lookupError) {
@@ -3467,14 +3572,19 @@ async function addPigeon(){
     return;
   }
 
+  // Vorhandene Elternbeziehungen bleiben erhalten, wenn im Assistenten kein neuer Elternteil gewählt wird.
+  if (!pigeon.father_id && existing?.father_id) pigeon.father_id = existing.father_id;
+  if (!pigeon.mother_id && existing?.mother_id) pigeon.mother_id = existing.mother_id;
   // ID clientseitig vergeben, damit INSERT keine RETURNING/SELECT-Berechtigung benötigt.
   const newPigeonId = existing?.id || crypto.randomUUID();
+  if (pigeon.father_id === newPigeonId || pigeon.mother_id === newPigeonId) { alert('Eine Taube kann nicht ihr eigener Elternteil sein.'); return; }
+  if (pigeon.father_id && pigeon.father_id === pigeon.mother_id) { alert('Vater und Mutter müssen unterschiedliche Tauben sein.'); return; }
   if (!existing) pigeon.id = newPigeonId;
 
   const saveResult = existing
     ? await supabaseClient.from('pigeons').update({
         name: pigeon.name, breed: pigeon.breed, sex: pigeon.sex, color: pigeon.color,
-        hatch_date: pigeon.hatch_date, notes: pigeon.notes
+        hatch_date: pigeon.hatch_date, notes: pigeon.notes, father_id: pigeon.father_id, mother_id: pigeon.mother_id
       }).eq('id', existing.id).eq('owner_id', user.id)
     : await supabaseClient.from('pigeons').insert(pigeon);
 
@@ -3498,7 +3608,7 @@ async function addPigeon(){
     const field = document.getElementById(id);
     if (field) field.value = '';
   });
-  const photoInput=document.getElementById('pigeonPhoto'); if(photoInput) photoInput.value='';
+  resetPigeonWizard();
   await loadPigeons();
   if (!existing) await refreshLoggedInXp();
   alert(existing ? 'Taube wurde aktualisiert!' : 'Taube wurde gespeichert!');
@@ -3717,41 +3827,207 @@ handlePigeonDeepLink();
 }
 
 // Baut die Bestandsliste und die Auswahl für den Stammbaum aus den geladenen Supabase-Daten auf.
+function updatePigeonParentOptions(){
+  const father=document.getElementById('newPigeonFather');
+  const mother=document.getElementById('newPigeonMother');
+  const build=(select,label)=>{
+    if(!select)return;
+    const old=select.value;
+    select.innerHTML='<option value="">'+label+'</option>'+pigeons.map(p=>{
+      const sex=p.sex==='male'?'Täuber':p.sex==='female'?'Täubin':'Geschlecht offen';
+      return '<option value="'+esc(p.id)+'">'+esc(p.ring)+(p.name?' · '+esc(p.name):'')+' — '+sex+'</option>';
+    }).join('');
+    if(pigeons.some(p=>String(p.id)===String(old)))select.value=old;
+  };
+  build(father,'Vater noch nicht zugeordnet');
+  build(mother,'Mutter noch nicht zugeordnet');
+}
+
+function updatePigeonFilterOptions(){
+  const yearSelect=document.getElementById('pigeonFilterYear');
+  const breedSelect=document.getElementById('pigeonFilterBreed');
+  const update=(select,values,placeholder)=>{
+    if(!select)return;
+    const old=select.value;
+    select.innerHTML='<option value="">'+placeholder+'</option>'+values.map(value=>'<option value="'+esc(value)+'">'+esc(value)+'</option>').join('');
+    if(values.some(value=>String(value)===String(old)))select.value=old;
+  };
+  const years=[...new Set(pigeons.map(p=>p.birth?String(p.birth).slice(0,4):'').filter(Boolean))].sort((a,b)=>b.localeCompare(a));
+  const breeds=[...new Set(pigeons.map(p=>(p.breed||'').trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'de'));
+  update(yearSelect,years,'Alle Jahrgänge');
+  update(breedSelect,breeds,'Alle Rassen');
+}
+
+function resetPigeonFilters(){
+  ['search','pigeonFilterSex','pigeonFilterYear','pigeonFilterBreed'].forEach(id=>{
+    const field=document.getElementById(id);if(field)field.value='';
+  });
+  render();
+}
+
 function render(){
-  const list = document.getElementById('list');
-  const search = (document.getElementById('search')?.value || '').trim().toLocaleLowerCase('de-DE');
-  if (list) {
-    const filtered = pigeons.filter(p =>
-      (p.ring || '').toLocaleLowerCase('de-DE').includes(search) ||
-      (p.name || '').toLocaleLowerCase('de-DE').includes(search) ||
-      (p.breed || '').toLocaleLowerCase('de-DE').includes(search)
-    );
-    list.innerHTML = filtered.map(p => `
-      <article class="card pigeon">
-        <div class="bird">${p.photo_url ? `<img src="${p.photo_url}" alt="Foto ${esc(p.ring)}">` : '<span aria-hidden="true">🕊️</span>'}</div>
-        <div class="pigeon-info">
-          <strong class="pigeon-ring">${esc(p.ring)}</strong>
-          <small class="pigeon-details">${esc(p.name || 'Ohne Namen')} · ${esc(p.breed || 'Rasse nicht angegeben')} · ${p.sex==='male'?'Täuber':p.sex==='female'?'Täubin':'Unbekannt'} · ${esc(p.color || 'Farbe nicht angegeben')}${p.pigeon_status === 'sold' ? '<br><strong class="pigeon-sold">VERKAUFT</strong>' : ''}</small>
-        </div>
-        <div class="pigeon-actions">
-          ${p.pigeon_status === 'in_loft' ? `<button type="button" class="action" onclick="sellPigeonFromInventory('${p.id}')">🐦 Verkaufen</button>` : ''}
-          <button type="button" onclick="showPigeonQr('${p.id}')" aria-label="Persönlichen QR-Code anzeigen">▦ QR</button>
-          <button type="button" onclick="editPigeon('${p.id}')" aria-label="Bearbeiten">✏️ Bearbeiten</button>
-          <button type="button" onclick="changePigeonPhoto('${p.id}')" aria-label="Foto ändern">📷 Foto</button>
-          <button type="button" class="danger-action" onclick="removePigeon('${p.id}')" aria-label="Löschen">🗑️ Löschen</button>
-        </div>
-      </article>`).join('') || '<p class="sub">Noch keine Tauben eingetragen.</p>';
+  const list=document.getElementById('list');
+  updatePigeonFilterOptions();
+  updatePigeonParentOptions();
+  const search=(document.getElementById('search')?.value||'').trim().toLocaleLowerCase('de-DE');
+  const sex=document.getElementById('pigeonFilterSex')?.value||'';
+  const year=document.getElementById('pigeonFilterYear')?.value||'';
+  const breed=document.getElementById('pigeonFilterBreed')?.value||'';
+  const filtered=pigeons.filter(p=>{
+    const matchesSearch=[p.ring,p.name,p.breed,p.color].some(value=>String(value||'').toLocaleLowerCase('de-DE').includes(search));
+    const matchesSex=!sex||p.sex===sex;
+    const matchesYear=!year||(p.birth&&String(p.birth).slice(0,4)===year);
+    const matchesBreed=!breed||p.breed===breed;
+    return matchesSearch&&matchesSex&&matchesYear&&matchesBreed;
+  });
+  if(list){
+    list.innerHTML=filtered.map(p=>{
+      const photo=p.photo_url?'<img src="'+esc(p.photo_url)+'" alt="Foto '+esc(p.ring)+'">':'<span aria-hidden="true">🕊️</span>';
+      const sexLabel=p.sex==='male'?'Täuber':p.sex==='female'?'Täubin':'Unbekannt';
+      const yearLabel=p.birth?String(p.birth).slice(0,4):'Jahrgang offen';
+      return '<article class="card pigeon pigeon-profile-card">'+
+        '<div class="bird">'+photo+'</div>'+
+        '<div class="pigeon-info"><strong class="pigeon-ring">'+esc(p.ring)+'</strong>'+
+        '<span class="pigeon-name">'+esc(p.name||'Ohne Namen')+'</span>'+
+        '<small class="pigeon-details">'+esc(sexLabel)+' · '+esc(yearLabel)+' · '+esc(p.breed||'Rasse offen')+'</small>'+
+        (p.pigeon_status==='sold'?'<strong class="pigeon-sold">VERKAUFT</strong>':'')+
+        '</div><div class="pigeon-actions">'+
+        '<button type="button" class="profile-open-action" onclick="openPigeonProfile(\\''+esc(p.id)+'\\')">Profil ansehen</button>'+
+        (p.pigeon_status==='in_loft'?'<button type="button" class="action" onclick="sellPigeonFromInventory(\\''+esc(p.id)+'\\')">Anbieten</button>':'')+
+        '<button type="button" onclick="showPigeonQr(\\''+esc(p.id)+'\\')" aria-label="Persönlichen QR-Code anzeigen">▦ QR</button>'+
+        '<button type="button" onclick="editPigeon(\\''+esc(p.id)+'\\')" aria-label="Bearbeiten">✏️</button>'+
+        '<button type="button" onclick="changePigeonPhoto(\\''+esc(p.id)+'\\')" aria-label="Foto ändern">📷</button>'+
+        '<button type="button" class="danger-action" onclick="removePigeon(\\''+esc(p.id)+'\\')" aria-label="Löschen">🗑️</button>'+
+        '</div></article>';
+    }).join('')||'<p class="sub pigeon-no-results">Keine Tauben für diese Suche oder Filter gefunden.</p>';
   }
-  const selected = document.getElementById('selected');
-  if (selected) {
-    const oldValue = selected.value;
-    selected.innerHTML = '<option value="">Bitte Taube auswählen</option>' + pigeons.map(p => `<option value="${p.id}">${esc(p.ring)}${p.name ? ' – ' + esc(p.name) : ''}</option>`).join('');
-    if (pigeons.some(p => String(p.id) === String(oldValue))) selected.value = oldValue;
-    else if (pigeons.length) selected.value = String(pigeons[0].id);
+  const count=document.getElementById('pigeonResultCount');
+  if(count)count.textContent=filtered.length+' von '+pigeons.length+' Tauben';
+  const selected=document.getElementById('selected');
+  if(selected){
+    const oldValue=selected.value;
+    selected.innerHTML='<option value="">Bitte Taube auswählen</option>'+pigeons.map(p=>'<option value="'+esc(p.id)+'">'+esc(p.ring)+(p.name?' – '+esc(p.name):'')+'</option>').join('');
+    if(pigeons.some(p=>String(p.id)===String(oldValue)))selected.value=oldValue;
+    else if(pigeons.length)selected.value=String(pigeons[0].id);
   }
-  if (typeof tree === 'function') tree();
-  if (typeof loadPedigreePairOptions === 'function') loadPedigreePairOptions();
-  if (typeof updateTabaDashboard === 'function') updateTabaDashboard();
+  if(typeof tree==='function')tree();
+  if(typeof loadPedigreePairOptions==='function')loadPedigreePairOptions();
+  if(typeof updateTabaDashboard==='function')updateTabaDashboard();
+}
+
+let currentPigeonWizardStep=1;
+function setPigeonWizardStep(step){
+  currentPigeonWizardStep=Math.max(1,Math.min(5,step));
+  document.querySelectorAll('[data-wizard-step]').forEach(panel=>panel.classList.toggle('hidden',Number(panel.dataset.wizardStep)!==currentPigeonWizardStep));
+  document.querySelectorAll('.pigeon-wizard-step-indicators span').forEach((item,index)=>{
+    item.classList.toggle('active',index+1===currentPigeonWizardStep);
+    item.classList.toggle('complete',index+1<currentPigeonWizardStep);
+  });
+  const count=document.getElementById('wizardStepCount');
+  if(count)count.textContent='Schritt '+currentPigeonWizardStep+' von 5';
+  const progress=document.getElementById('pigeonWizardProgress');
+  if(progress)progress.style.width=(currentPigeonWizardStep*20)+'%';
+  const bar=progress?.parentElement;
+  if(bar)bar.setAttribute('aria-valuenow',String(currentPigeonWizardStep));
+  const prev=document.getElementById('pigeonWizardPrev'),next=document.getElementById('pigeonWizardNext'),save=document.getElementById('pigeonWizardSave');
+  if(prev)prev.disabled=currentPigeonWizardStep===1;
+  if(next)next.classList.toggle('hidden',currentPigeonWizardStep===5);
+  if(save)save.classList.toggle('hidden',currentPigeonWizardStep!==5);
+  if(currentPigeonWizardStep===3)updatePigeonParentOptions();
+  if(currentPigeonWizardStep===5)updatePigeonWizardSummary();
+}
+function movePigeonWizard(direction){
+  if(direction>0&&currentPigeonWizardStep===1&&!document.getElementById('ring')?.value.trim()){
+    alert('Bitte trage zuerst die Ringnummer ein.');document.getElementById('ring')?.focus();return;
+  }
+  if(direction>0&&currentPigeonWizardStep===2&&!document.getElementById('breed')?.value.trim()){
+    alert('Bitte trage die Rasse ein.');document.getElementById('breed')?.focus();return;
+  }
+  if(direction>0&&currentPigeonWizardStep===3){
+    const father=document.getElementById('newPigeonFather')?.value||'';
+    const mother=document.getElementById('newPigeonMother')?.value||'';
+    if(father&&mother&&father===mother){alert('Vater und Mutter müssen unterschiedliche Tauben sein.');return;}
+  }
+  setPigeonWizardStep(currentPigeonWizardStep+direction);
+}
+function updatePigeonWizardSummary(){
+  const host=document.getElementById('pigeonWizardSummary');if(!host)return;
+  const father=document.getElementById('newPigeonFather');
+  const mother=document.getElementById('newPigeonMother');
+  const sex=document.getElementById('sex')?.selectedOptions?.[0]?.textContent||'Unbekannt';
+  const photo=document.getElementById('pigeonPhoto')?.files?.[0];
+  const rows=[
+    ['Ringnummer',document.getElementById('ring')?.value||'–'],
+    ['Name',document.getElementById('name')?.value||'Ohne Namen'],
+    ['Rasse',document.getElementById('breed')?.value||'–'],
+    ['Geschlecht',sex],
+    ['Geburtsjahr',document.getElementById('birth')?.value||'Nicht angegeben'],
+    ['Farbe',document.getElementById('color')?.value||'Nicht angegeben'],
+    ['Vater',father?.selectedOptions?.[0]?.textContent||'Nicht zugeordnet'],
+    ['Mutter',mother?.selectedOptions?.[0]?.textContent||'Nicht zugeordnet'],
+    ['Foto',photo?.name||'Kein Foto ausgewählt']
+  ];
+  host.innerHTML=rows.map(row=>'<div class="pigeon-summary-row"><span>'+esc(row[0])+'</span><strong>'+esc(row[1])+'</strong></div>').join('');
+}
+function resetPigeonWizard(){
+  ['ring','name','breed','color','birth','notes','newPigeonFather','newPigeonMother'].forEach(id=>{const field=document.getElementById(id);if(field)field.value='';});
+  const photo=document.getElementById('pigeonPhoto');if(photo)photo.value='';
+  const photoName=document.getElementById('pigeonPhotoName');if(photoName)photoName.textContent='Noch kein Foto ausgewählt.';
+  setPigeonWizardStep(1);
+}
+function openPigeonProfile(id){
+  const overlay=document.getElementById('pigeonProfileOverlay');
+  const bird=pigeons.find(p=>String(p.id)===String(id));
+  if(!overlay||!bird)return;
+  overlay.classList.remove('hidden');
+  document.body.classList.add('pigeon-profile-open');
+  renderPigeonProfileTab(bird,'overview');
+}
+function closePigeonProfile(){
+  document.getElementById('pigeonProfileOverlay')?.classList.add('hidden');
+  document.body.classList.remove('pigeon-profile-open');
+}
+async function renderPigeonProfileTab(bird,tab){
+  const host=document.getElementById('pigeonProfileContent');if(!host)return;
+  const title=document.getElementById('pigeonProfileTitle');
+  if(title)title.textContent=bird.name||bird.ring||'Taubenprofil';
+  const tabs=[['overview','Übersicht'],['pedigree','Abstammung'],['health','Gesundheit'],['performance','Flugleistung'],['images','Bilder']];
+  const sex=bird.sex==='male'?'Täuber':bird.sex==='female'?'Täubin':'Unbekannt';
+  const date=bird.birth?new Date(String(bird.birth).slice(0,10)+'T12:00:00').toLocaleDateString('de-DE',{month:'long',year:'numeric'}):'Nicht angegeben';
+  let body='';
+  if(tab==='overview'){
+    body='<div class="pigeon-profile-facts">'+[
+      ['Ringnummer',bird.ring||'–'],['Name',bird.name||'Ohne Namen'],['Geschlecht',sex],['Geburtsdatum',date],['Rasse',bird.breed||'Nicht angegeben'],['Farbe',bird.color||'Nicht angegeben']
+    ].map(row=>'<div><small>'+esc(row[0])+'</small><strong>'+esc(row[1])+'</strong></div>').join('')+'</div>'+
+    '<div class="pigeon-profile-notes"><h4>Notizen</h4><p>'+esc(bird.notes||'Keine Notizen hinterlegt.')+'</p></div>';
+  }else if(tab==='pedigree'){
+    const father=pigeons.find(p=>String(p.id)===String(bird.father));
+    const mother=pigeons.find(p=>String(p.id)===String(bird.mother));
+    const parentLabel=(p,id,kind)=>id?(p?esc(p.ring)+(p.name?' · '+esc(p.name):''):'Hinterlegt, nicht im eigenen Bestand'):'Noch nicht zugeordnet';
+    body='<div class="pigeon-profile-parents"><article><small>VATER</small><strong>'+(bird.father?parentLabel(father,bird.father,'Vater'):'Noch nicht zugeordnet')+'</strong></article><article><small>MUTTER</small><strong>'+(bird.mother?parentLabel(mother,bird.mother,'Mutter'):'Noch nicht zugeordnet')+'</strong></article></div>'+
+      '<button type="button" class="action" onclick="openPigeonPedigree(\\''+esc(bird.id)+'\\')">Vollständigen Stammbaum öffnen</button>';
+  }else if(tab==='health'||tab==='performance'){
+    const {data:authData,error:authError}=await supabaseClient.auth.getUser();
+    if(authError||!authData?.user){body='<p class="sub">Bitte melde dich erneut an.</p>';}
+    else if(tab==='health'){
+      const {data,error}=await supabaseClient.from('taba_pigeon_health').select('record_date,weight_grams,record_type,notes').eq('owner_id',authData.user.id).eq('pigeon_id',bird.id).order('record_date',{ascending:false}).limit(100);
+      body=error?'<p class="sub">Die Gesundheitsakte konnte nicht geladen werden.</p>':(data||[]).length?(data||[]).map(row=>'<div class="pigeon-profile-record"><strong>'+new Date(row.record_date+'T12:00:00').toLocaleDateString('de-DE')+' · '+esc(row.record_type||'Eintrag')+'</strong><span>'+(row.weight_grams?Number(row.weight_grams).toLocaleString('de-DE')+' g · ':'')+esc(row.notes||'')+'</span></div>').join(''):'<p class="sub">Noch keine Gesundheitseinträge vorhanden.</p>';
+    }else{
+      const {data,error}=await supabaseClient.from('taba_flight_results').select('flight_date,distance_km,duration_minutes,placement,notes').eq('owner_id',authData.user.id).eq('pigeon_id',bird.id).order('flight_date',{ascending:false}).limit(100);
+      body=error?'<p class="sub">Die Flugleistungen konnten nicht geladen werden.</p>':(data||[]).length?(data||[]).map(row=>'<div class="pigeon-profile-record"><strong>'+new Date(row.flight_date+'T12:00:00').toLocaleDateString('de-DE')+'</strong><span>'+esc(row.distance_km??'–')+' km · '+esc(row.duration_minutes??'–')+' Min. · Platz '+esc(row.placement??'–')+'<br>'+esc(row.notes||'')+'</span></div>').join(''):'<p class="sub">Noch keine Flugleistungen vorhanden.</p>';
+    }
+  }else if(tab==='images'){
+    body=bird.photo_url?'<img class="pigeon-profile-large-photo" src="'+esc(bird.photo_url)+'" alt="Foto '+esc(bird.ring)+'">':'<p class="sub">Für diese Taube ist noch kein Foto hinterlegt.</p>';
+    body+='<button type="button" class="action" onclick="changePigeonPhoto(\\''+esc(bird.id)+'\\')">📷 Foto hinzufügen oder ändern</button>';
+  }
+  host.innerHTML='<div class="pigeon-profile-tabs">'+tabs.map(item=>'<button type="button" class="'+(item[0]===tab?'active':'')+'" onclick="renderPigeonProfileTab(pigeons.find(p=>String(p.id)===\\''+esc(bird.id)+'\\'),\\''+item[0]+'\\')">'+item[1]+'</button>').join('')+'</div>'+
+    '<div class="pigeon-profile-tab-content">'+body+'</div>';
+}
+function openPigeonPedigree(id){
+  closePigeonProfile();
+  showById('pedigree');
+  const select=document.getElementById('selected');
+  if(select){select.value=String(id);if(typeof tree==='function')tree();}
 }
 
 async function removePigeon(id) {
