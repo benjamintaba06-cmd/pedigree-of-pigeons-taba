@@ -7479,30 +7479,17 @@ footer nav.footer-legal-nav button.footer-contact-link:focus-visible {
 </style>
 
 <style id="taba-gold-emboss-interaction">
-/* Deutlich sichtbare, metallisch geprägte Oberfläche – organisch wie die Reliefstruktur der Monster-Dose. */
+/* Vom Nutzer bereitgestelltes TABA-Goldmotiv als Seitenhintergrund. */
+html,body{min-height:100%}
 body{
-  background-color:#e8e4d8 !important;
-  background-image:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop stop-color='%23fffdf4' stop-opacity='.88'/%3E%3Cstop offset='.48' stop-color='%23c9b477' stop-opacity='.36'/%3E%3Cstop offset='1' stop-color='%238c7441' stop-opacity='.20'/%3E%3C/linearGradient%3E%3Cfilter id='s' x='-30%25' y='-30%25' width='160%25' height='160%25'%3E%3CfeGaussianBlur stdDeviation='1.3'/%3E%3C/filter%3E%3C/defs%3E%3Cg fill='none' stroke='url(%23g)' stroke-width='3'%3E%3Cpath d='M-20 110 C20 25 70 25 110 110 S200 195 240 110'/%3E%3Cpath d='M-20 110 C20 195 70 195 110 110 S200 25 240 110'/%3E%3Cpath d='M110 -20 C25 20 25 70 110 110 S195 200 110 240'/%3E%3Cpath d='M110 -20 C195 20 195 70 110 110 S25 200 110 240'/%3E%3C/g%3E%3Cg fill='none' stroke='%23fffdf3' stroke-opacity='.75' stroke-width='2'%3E%3Cpath d='M-20 108 C20 23 70 23 110 108 S200 193 240 108'/%3E%3Cpath d='M-20 112 C20 197 70 197 110 112 S200 27 240 112'/%3E%3C/g%3E%3C/svg%3E"),
-    radial-gradient(ellipse at 18% 20%,rgba(255,255,255,.92),transparent 48%),
-    radial-gradient(ellipse at 82% 78%,rgba(188,151,72,.25),transparent 52%),
-    linear-gradient(135deg,#f6f3e9 0%,#e6e1d3 50%,#f4f0e5 100%) !important;
-  background-size:220px 220px,cover,cover,cover !important;
+  background-color:#f5ead5 !important;
+  background-image:linear-gradient(rgba(255,250,238,.18),rgba(255,250,238,.18)),url('/assets/taba-gold-background.webp') !important;
+  background-position:center center !important;
+  background-size:cover !important;
+  background-repeat:no-repeat !important;
   background-attachment:fixed !important;
 }
-/* Zusätzliche Reliefkante: heller Glanz oben links, warmer Metallschatten unten rechts. */
-body::before{
-  content:"";
-  position:fixed;
-  inset:0;
-  z-index:0;
-  pointer-events:none;
-  opacity:.72;
-  background:
-    repeating-radial-gradient(ellipse at 50% 50%,transparent 0 34px,rgba(255,255,255,.30) 35px,rgba(150,119,57,.16) 37px,transparent 40px);
-  background-size:440px 340px;
-  mix-blend-mode:soft-light;
-}
+body::before{content:none !important;display:none !important}
 /* Kacheln: helle, gut erkennbare Tönung – erzwungen auch gegenüber allgemeinen Button-Regeln. */
 html body .dashboard-community-actions .dashboard-community-action{
   background-color:#dce8c5 !important;
@@ -7530,6 +7517,7 @@ html body .dashboard-community-actions .dashboard-community-action .dashboard-co
   background:rgba(255,255,255,.82) !important;
 }
 @media(prefers-reduced-motion:reduce){.dashboard-community-action{transition:none !important}}
+
 </style>
 
 </body>
