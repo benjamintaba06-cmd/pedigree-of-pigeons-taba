@@ -2064,6 +2064,14 @@ input:focus,select:focus,textarea:focus{border-color:var(--taba-sage);box-shadow
 .dashboard-collection-link:hover{transform:translateY(-2px);border-color:#c5aa70;box-shadow:0 12px 30px rgba(24,55,43,.10)}
 .dashboard-collection-link:focus-visible{outline:3px solid #c5aa70;outline-offset:3px}
 .dashboard-collection-link .dashboard-notifications-section{cursor:default}
+
+.dashboard-notifications-preview-link{cursor:pointer;transition:background .16s ease,border-color .16s ease;padding:14px;border-radius:13px}
+.dashboard-notifications-preview-link:hover{background:#f8faf7;border-color:#c5aa70}
+.dashboard-notifications-preview-link:focus-visible{outline:3px solid #c5aa70;outline-offset:3px}
+.dashboard-notification-preview-card{padding:11px 13px;border:1px solid var(--taba-line,#e7e8df);border-radius:12px;background:#fbfcfa;max-width:100%}
+.dashboard-notification-preview-card strong{display:block;color:var(--taba-forest,#173f34);font-size:13px;margin-bottom:4px}
+.dashboard-notification-preview-card p{margin:0;color:var(--taba-ink,#34443b);font-size:12px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.dashboard-notification-preview-card small{display:block;margin-top:6px;color:var(--taba-muted,#78857d);font-size:10px}
 .dashboard-notifications-section{margin-top:22px;padding-top:18px;border-top:1px solid var(--taba-line,#e7e8df)}
 .dashboard-notifications-section .dashboard-panel-head{margin-bottom:10px}
 
@@ -2611,9 +2619,9 @@ footer nav.footer-legal-nav .footer-contact-link:focus-visible{
     <div class="dashboard-panel dashboard-collection dashboard-collection-link" role="link" tabindex="0" aria-label="Meine Tauben öffnen" onclick="if(!event.target.closest('#dashboardNotificationsSection'))showById('pigeons')" onkeydown="if(event.target===this&&(event.key==='Enter'||event.key===' ')){event.preventDefault();showById('pigeons')}">
       <div class="dashboard-panel-head"><div><span class="dashboard-kicker">DEINE KOLLEKTION</span><h3>Zuletzt hinzugefügt</h3></div></div>
       <div class="dashboard-bird-grid" id="dashboardBirds"><div class="dashboard-empty">Deine Tauben erscheinen hier, sobald dein Bestand geladen ist.</div></div>
-      <div class="dashboard-notifications-section" id="dashboardNotificationsSection" onclick="event.stopPropagation()" onkeydown="event.stopPropagation()">
-        <div class="dashboard-panel-head"><div><span class="dashboard-kicker">GEMEINSCHAFT</span><h3>Benachrichtigungen</h3></div></div>
-        <div id="notificationList" class="notification-list"><p class="sub">Benachrichtigungen werden geladen …</p></div>
+      <div class="dashboard-notifications-section dashboard-notifications-preview-link" id="dashboardNotificationsSection" role="link" tabindex="0" aria-label="Alle Benachrichtigungen öffnen" onclick="event.stopPropagation();showById('notificationsPage')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();event.stopPropagation();showById('notificationsPage')}">
+        <div class="dashboard-panel-head"><div><span class="dashboard-kicker">GEMEINSCHAFT</span><h3>Benachrichtigungen</h3></div><small>Alle anzeigen ↗</small></div>
+        <div id="dashboardNotificationsPreview" class="dashboard-notification-preview"><p class="sub">Benachrichtigungen werden geladen …</p></div>
       </div>
     </div>
 
@@ -2989,6 +2997,13 @@ footer nav.footer-legal-nav .footer-contact-link:focus-visible{
 
   </div>
 </div>
+</section>
+
+<section id="notificationsPage" class="hidden">
+  <h2>🔔 Alle Benachrichtigungen</h2>
+  <p class="sub">Hier findest du deine vollständigen Hinweise und Mitteilungen.</p>
+  <button type="button" class="action" onclick="showById('dashboard')">← Zurück zur Übersicht</button>
+  <div id="notificationList" class="notification-list"><p class="sub">Benachrichtigungen werden geladen …</p></div>
 </section>
 
 <div id="pigeonProfileOverlay" class="login-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="pigeonProfileTitle" onclick="if(event.target===this)closePigeonProfile()">
@@ -6154,13 +6169,15 @@ async function sendAdminBroadcast() {
 
 async function loadNotifications() {
   const list = document.getElementById('notificationList');
+  const preview = document.getElementById('dashboardNotificationsPreview');
   const { data: sessionData } =
     await supabaseClient.auth.getSession();
 
   const user = sessionData.session?.user;
 
   if (!user) {
-    list.textContent = 'Bitte zuerst anmelden.';
+    if(list)list.textContent = 'Bitte zuerst anmelden.';
+    if(preview)preview.innerHTML = '<p class="sub">Bitte zuerst anmelden.</p>';
     document.getElementById('unreadCount').classList.add('hidden');
     return;
   }
@@ -6172,16 +6189,22 @@ async function loadNotifications() {
     .order('created_at', { ascending: false });
 
   if (error) {
-    list.textContent = 'Fehler beim Laden: ' + error.message;
+    if(list)list.textContent = 'Fehler beim Laden: ' + error.message;
+    if(preview)preview.innerHTML = '<p class="sub">Benachrichtigungen konnten nicht geladen werden.</p>';
     return;
   }
 
   const notifications = data || [];
 
   if (notifications.length === 0) {
-    list.innerHTML =
-      '<p class="sub">Du hast noch keine Nachrichten.</p>';
+    if(list)list.innerHTML = '<p class="sub">Du hast noch keine Nachrichten.</p>';
+    if(preview)preview.innerHTML = '<p class="sub">Noch keine Benachrichtigungen vorhanden.</p>';
     return;
+  }
+  if(preview){
+    const latest=notifications[0];
+    const previewText=(latest.message||'').replace(/\\s+/g,' ').trim();
+    preview.innerHTML='<article class="dashboard-notification-preview-card"><strong>'+esc(latest.title)+'</strong><p>'+esc(previewText||'Neue Benachrichtigung')+'</p><small>'+new Date(latest.created_at).toLocaleString('de-DE')+'</small></article>';
   }
 
   const isAdmin =
@@ -6206,6 +6229,7 @@ async function loadNotifications() {
     }
   }
 
+  if(!list)return;
   list.innerHTML = notifications.map(n => {
     const breederName = n.type === 'new_breeder' && n.related_user_id
       ? newBreederNames[n.related_user_id]
