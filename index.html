@@ -1513,11 +1513,13 @@ button.breeder-profile-back:focus-visible {
 .taba-market-nav button.active{background:var(--taba-forest);color:#fff}
 .dashboard-community-row{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(240px,.8fr);gap:16px;align-items:stretch;margin:22px 0 26px}
 .dashboard-community-row .dashboard-marketplace{margin:0;min-width:0}
-.dashboard-community-messages{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;text-align:left;gap:12px;min-width:0;cursor:pointer;transition:transform .16s ease,border-color .16s ease,box-shadow .16s ease}
-.dashboard-community-messages:hover{transform:translateY(-2px);border-color:#c5aa70;box-shadow:0 12px 30px rgba(24,55,43,.10)}
+.dashboard-community-actions{display:flex;flex-direction:column;gap:14px;min-width:0}
+.dashboard-community-action-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;flex:1}
+.dashboard-community-action{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:9px;min-width:0;padding:14px 12px;border:1px solid var(--taba-line,#e7e8df);border-radius:14px;background:#fbfcfa;text-align:left;cursor:pointer;transition:transform .16s ease,border-color .16s ease,box-shadow .16s ease}
+.dashboard-community-action:hover{transform:translateY(-2px);border-color:#c5aa70;box-shadow:0 10px 24px rgba(24,55,43,.09)}
 .dashboard-community-message-icon{display:grid;place-items:center;width:48px;height:48px;border-radius:14px;background:#eaf1eb;font-size:23px}
-.dashboard-community-messages h3{margin:0;color:var(--taba-forest,#173f34);font:600 24px 'Cormorant Garamond',Georgia,serif}
-.dashboard-community-message-link{color:#8b7447;font-size:12px;font-weight:650}
+.dashboard-community-action strong{color:var(--taba-forest,#173f34);font:600 20px 'Cormorant Garamond',Georgia,serif}
+.dashboard-community-action small{color:#8b7447;font-size:11px;font-weight:650;line-height:1.35}
 @media(max-width:850px){.dashboard-community-row{grid-template-columns:minmax(0,1fr)}}
 .dashboard-marketplace{margin:22px 0 26px;padding:22px;background:#fff;border:1px solid var(--taba-line);border-radius:20px;box-shadow:var(--taba-shadow)}
 .dashboard-marketplace .dashboard-panel-head{align-items:flex-start;gap:14px}
@@ -2646,9 +2648,17 @@ footer nav.footer-legal-nav .footer-contact-link:focus-visible{
       <div class="dashboard-panel-head"><div><span class="dashboard-kicker">GEMEINSCHAFT</span><h3 id="dashboardMarketplaceTitle">Aktuelle Taubenangebote</h3><p class="sub">Entdecke Angebote aus der TABA-Züchtergemeinschaft.</p></div><button class="dashboard-text-link" type="button" onclick="showMarketplace()">Alle Angebote ansehen ↗</button></div>
       <div id="dashboardMarketListings" class="dashboard-market-grid"><p class="dashboard-empty">Aktuelle Angebote werden geladen …</p></div>
     </section>
-    <button type="button" class="dashboard-panel dashboard-community-messages" onclick="showCommunityMessages()" aria-label="Nachrichten öffnen">
-      <span class="dashboard-kicker">GEMEINSCHAFT</span><span class="dashboard-community-message-icon">✉️</span><h3>Nachrichten</h3><span class="dashboard-community-message-link">Unterhaltungen öffnen ↗</span>
-    </button>
+    <div class="dashboard-panel dashboard-community-actions">
+      <span class="dashboard-kicker">GEMEINSCHAFT</span>
+      <div class="dashboard-community-action-grid">
+        <button type="button" class="dashboard-community-action" onclick="showCommunityMessages()" aria-label="Unterhaltungen öffnen">
+          <span class="dashboard-community-message-icon">✉️</span><strong>Unterhaltungen</strong><small>Nachrichten öffnen ↗</small>
+        </button>
+        <button type="button" class="dashboard-community-action" onclick="showMarketplace()" aria-label="Taubenmarktplatz öffnen">
+          <span class="dashboard-community-message-icon">🕊️</span><strong>Marktplatz</strong><small>Taubenangebote ansehen ↗</small>
+        </button>
+      </div>
+    </div>
   </div>
 </section>
 
