@@ -4487,7 +4487,17 @@ function downloadPedigreePDF(){
  // Generationen, Abstände, Farben und Verbindungslinien wie die Website nutzt.
  const headAssets=[...document.head.querySelectorAll('style,link[rel="stylesheet"]')]
    .map(node=>node.outerHTML).join('\n');
+ const collapsedRows=[...treeElement.querySelectorAll('.pedigree-generation-collapsed')];
+ const previousZoom=pedigreeZoom;
+ collapsedRows.forEach(row=>row.classList.remove('pedigree-generation-collapsed'));
+ const diagram=treeElement.querySelector('.pedigree-diagram');
+ if(diagram)diagram.style.zoom='1';
+ drawPedigreeConnectors();
  const treeMarkup=treeElement.innerHTML;
+ collapsedRows.forEach(row=>row.classList.add('pedigree-generation-collapsed'));
+ pedigreeZoom=previousZoom;
+ applyPedigreeZoom();
+ drawPedigreeConnectors();
  const pairMarkup=document.getElementById('pedigreePairResult')?.innerHTML||'';
  const pairSelection=[document.getElementById('pedigreeSire')?.selectedOptions?.[0]?.textContent,document.getElementById('pedigreeDam')?.selectedOptions?.[0]?.textContent].filter(Boolean).join(' × ');
 
