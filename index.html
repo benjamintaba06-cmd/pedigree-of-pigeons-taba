@@ -2058,7 +2058,10 @@ input:focus,select:focus,textarea:focus{border-color:var(--taba-sage);box-shadow
 .dashboard-stat{min-height:82px;padding:13px 15px;border-radius:14px;background:#fff;box-shadow:none}
 .dashboard-stat strong{font-family:inherit;font-size:25px;font-weight:750}
 .stat-icon{background:#EDF2EC;color:var(--taba-forest)}
-.dashboard-main-grid.dashboard-overview-grid{grid-template-columns:minmax(0,1.05fr) minmax(320px,.95fr);gap:14px;margin-top:14px}
+.dashboard-main-grid
+.dashboard-notifications-section{margin-top:22px;padding-top:18px;border-top:1px solid var(--taba-line,#e7e8df)}
+.dashboard-notifications-section .dashboard-panel-head{margin-bottom:10px}
+.dashboard-overview-grid{grid-template-columns:minmax(0,1.05fr) minmax(320px,.95fr);gap:14px;margin-top:14px}
 .dashboard-panel{padding:17px;border-radius:16px;background:#fff;box-shadow:none}
 .dashboard-panel-head{margin-bottom:12px}
 .dashboard-panel h3{font-size:17px}
@@ -2579,6 +2582,10 @@ footer nav.footer-legal-nav .footer-contact-link:focus-visible{
     <div class="dashboard-panel dashboard-collection">
       <div class="dashboard-panel-head"><div><span class="dashboard-kicker">DEINE KOLLEKTION</span><h3>Zuletzt hinzugefügt</h3></div><button class="dashboard-text-link" onclick="showById('pigeons')" type="button">Alle Tauben ansehen ↗</button></div>
       <div class="dashboard-bird-grid" id="dashboardBirds"><div class="dashboard-empty">Deine Tauben erscheinen hier, sobald dein Bestand geladen ist.</div></div>
+      <div class="dashboard-notifications-section" id="dashboardNotificationsSection">
+        <div class="dashboard-panel-head"><div><span class="dashboard-kicker">GEMEINSCHAFT</span><h3>Benachrichtigungen</h3></div></div>
+        <div id="notificationList" class="notification-list"><p class="sub">Benachrichtigungen werden geladen …</p></div>
+      </div>
     </div>
 
   </div>
@@ -2914,7 +2921,6 @@ footer nav.footer-legal-nav .footer-contact-link:focus-visible{
   <p class="sub">Deine privaten Unterhaltungen und Hinweise aus der TABA-Züchtergemeinschaft.</p>
   <div class="inbox-subnav">
     <button type="button" class="action active" data-inbox-panel="conversations" onclick="showInboxPanel('conversations',this)">💬 Nachrichten</button>
-    <button type="button" class="action" data-inbox-panel="notifications" onclick="showInboxPanel('notifications',this)">🔔 Benachrichtigungen</button>
   </div>
 <div id="inboxPanel-conversations" class="inbox-panel">
   <button id="newConversationStartButton" type="button" class="action" onclick="toggleNewConversationPanel()">＋ Unterhaltung beginnen</button>
@@ -2953,9 +2959,6 @@ footer nav.footer-legal-nav .footer-contact-link:focus-visible{
   </div>
 
   </div>
-</div>
-<div id="inboxPanel-notifications" class="inbox-panel hidden">
-  <div id="notificationList" class="notification-list"><p class="sub">Benachrichtigungen werden geladen …</p></div>
 </div>
 </section>
 
@@ -3783,6 +3786,7 @@ function show(id, btn) {
   if (id === 'dashboard') {
     loadPigeonListings();
     loadTabaDashboardDetails();
+    loadNotifications();
   }
   if (id === 'breeding') {
     showBreedingPanel('pairs');
@@ -3835,10 +3839,8 @@ function showCommunityMessages(){
 }
 
 function showCommunityNotifications(){
-  const navButton=document.querySelector("nav button[onclick=\"show('breeders',this)\"]");
-  show('inbox',navButton);
-  const tab=document.querySelector('[data-inbox-panel="notifications"]');
-  showInboxPanel('notifications',tab);
+  showById('dashboard');
+  window.setTimeout(()=>document.getElementById('dashboardNotificationsSection')?.scrollIntoView({behavior:'smooth',block:'center'}),80);
 }
 
 function showInboxPanel(name, button){
