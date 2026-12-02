@@ -2495,9 +2495,10 @@ footer nav.footer-legal-nav .footer-contact-link:focus-visible{
       <div class="dashboard-bird-grid" id="dashboardBirds"><div class="dashboard-empty">Deine Tauben erscheinen hier, sobald dein Bestand geladen ist.</div></div>
     </div>
     <div class="dashboard-panel dashboard-activity-panel">
-      <div class="dashboard-panel-head"><div><span class="dashboard-kicker">ZUCHT & PLANUNG</span><h3>Aktuelle Zuchtaktivitäten</h3></div><button class="dashboard-text-link" type="button" onclick="showById('breeding')">Zucht öffnen ↗</button></div>
-      <div id="dashboardBreedingActivity" class="dashboard-list"><p class="dashboard-empty">Zuchtaktivitäten werden geladen …</p></div>
-      <div class="dashboard-subsection-head"><div><span class="dashboard-kicker">TERMINE</span><h3>Anstehende Termine</h3></div><button class="dashboard-text-link" type="button" onclick="showById('eventsCalendar')">Kalender ↗</button></div>
+      <div class="dashboard-panel-head dashboard-duplicate-breeding-head"><div><span class="dashboard-kicker">ZUCHT & PLANUNG</span><h3>Aktuelle Zuchtaktivitäten</h3></div><button class="dashboard-text-link" type="button" onclick="showById('breeding')">Zucht öffnen ↗</button></div>
+      <div id="dashboardBreedingActivity" class="dashboard-list dashboard-duplicate-breeding-list"><p class="dashboard-empty">Zuchtaktivitäten werden geladen …</p></div>
+      <div class="dashboard-panel-head dashboard-calendar-head"><div><span class="dashboard-kicker">PLANUNG</span><h3>Termine & Erinnerungen</h3><p class="sub">Alles Wichtige, das als Nächstes ansteht.</p></div><button class="dashboard-text-link" type="button" onclick="showById('eventsCalendar')">Kalender ↗</button></div>
+      <div class="dashboard-subsection-head dashboard-upcoming-subhead"><div><span class="dashboard-kicker">TERMINE</span><h3>Anstehende Termine</h3></div></div>
       <div id="dashboardUpcomingEvents" class="dashboard-list"><p class="dashboard-empty">Termine werden geladen …</p></div>
       <div class="dashboard-subsection-head"><div><span class="dashboard-kicker">ERINNERUNGEN</span><h3>Offene Erinnerungen</h3></div></div>
       <div id="dashboardOpenReminders" class="dashboard-list"><p class="dashboard-empty">Erinnerungen werden geladen …</p></div>
@@ -7047,5 +7048,17 @@ footer nav.footer-legal-nav button.footer-contact-link:focus-visible {
 }
 </style>
 
+
+<style id="dashboard-remove-duplicate-breeding">
+/* Die Anzahl aktiver Zuchtpaare steht bereits in der Kennzahlenzeile. */
+.dashboard-activity-panel > .dashboard-duplicate-breeding-head,
+.dashboard-activity-panel > .dashboard-duplicate-breeding-list,
+.dashboard-activity-panel > .dashboard-upcoming-subhead {
+  display:none!important;
+}
+.dashboard-activity-panel > .dashboard-calendar-head {
+  margin-top:0!important;
+}
+</style>
 </body>
 </html>
