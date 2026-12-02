@@ -4414,7 +4414,7 @@ function tree(){
  const el=document.getElementById('treeview');
  if(!el) return;
  if(!p){
-   el.innerHTML=`<div class="centerbird"><div>🕊️</div><strong>Noch keine Taube</strong><div>Ausgangspunkt</div><button type="button" class="tree-node-button" onclick="createTreeRoot()">＋ Erste Taube hinzufügen</button></div>`;
+   el.innerHTML=`<div class="centerbird"><div>🕊️</div><strong>Dein Stammbaum beginnt hier</strong><div>Wähle oben eine Taube aus oder füge deine erste hinzu.</div><button type="button" class="tree-node-button" onclick="createTreeRoot()">＋ Erste Taube hinzufügen</button></div>`;
    return;
  }
  const levels=[[{bird:p,root:true}]];
