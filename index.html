@@ -1960,6 +1960,118 @@ footer a[href*="contact"],
  border-color:#b89a5b!important;background:#fbf7ed!important;
 }
 </style>
+<style id="taba-premium-design-system">
+:root{
+ --taba-forest:#173D30;--taba-deep:#173D30;--taba-green:#789783;--taba-sage:#789783;
+ --taba-paper:#F3F4EF;--taba-mint:#E7EEE8;--taba-gold:#D6B77A;--taba-ink:#26332C;
+ --taba-muted:#6E7B72;--taba-line:#E1E6DE;--taba-shadow:0 10px 28px rgba(38,51,44,.07);
+}
+html{scroll-behavior:smooth}
+body{background:var(--taba-paper)!important;color:var(--taba-ink)!important}
+header{background:linear-gradient(115deg,#173D30,#244E3D)!important}
+main{max-width:1320px;padding:clamp(16px,2.4vw,32px)!important}
+main section:not(#dashboard){scroll-margin-top:90px}
+.card,.taba-module-card,.dashboard-panel{border:1px solid var(--taba-line);box-shadow:var(--taba-shadow)}
+button,.action,input,select,textarea{font-family:inherit}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible,[role="button"]:focus-visible{outline:3px solid rgba(120,151,131,.55);outline-offset:2px}
+.action{background:var(--taba-forest);border-radius:11px;min-height:44px}
+.action:hover{background:#245440}
+input,select,textarea{border-color:#D7DED6;border-radius:10px;color:var(--taba-ink)}
+input:focus,select:focus,textarea:focus{border-color:var(--taba-sage);box-shadow:0 0 0 3px rgba(120,151,131,.13);outline:0}
+.taba-main-nav{position:sticky;top:0;z-index:90;display:flex;align-items:center;justify-content:center;gap:12px;padding:10px clamp(14px,3vw,34px);background:rgba(255,255,255,.96);border-bottom:1px solid var(--taba-line);box-shadow:0 4px 18px rgba(38,51,44,.045);backdrop-filter:blur(12px)}
+.taba-main-nav .nav-group{flex:1;max-width:1120px;min-width:0;border:0;padding:0}
+.taba-main-nav .nav-group-links{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
+.taba-main-nav .nav-group-links button{display:flex;align-items:center;justify-content:center;gap:9px;min-width:0;min-height:46px;padding:10px 12px;border:1px solid transparent;border-radius:12px;background:transparent;color:#526258;font-size:13px;font-weight:650;white-space:nowrap}
+.taba-main-nav .nav-group-links button:hover{background:#EEF2EC;color:var(--taba-forest)}
+.taba-main-nav .nav-group-links button.active{background:var(--taba-forest);color:#fff}
+.nav-icon{font-size:17px;line-height:1}.nav-label{overflow:hidden;text-overflow:ellipsis}
+.nav-more{position:relative;flex:0 0 auto}
+.nav-more summary{display:grid;place-items:center;width:42px;height:42px;list-style:none;border:1px solid var(--taba-line);border-radius:12px;background:#fff;color:var(--taba-forest);font-weight:800;letter-spacing:1px;cursor:pointer}
+.nav-more summary::-webkit-details-marker{display:none}
+.nav-more-menu{position:absolute;right:0;top:calc(100% + 9px);z-index:120;display:grid;gap:4px;min-width:220px;padding:8px;background:#fff;border:1px solid var(--taba-line);border-radius:14px;box-shadow:0 16px 38px rgba(20,40,30,.16)}
+.nav-more-menu button{padding:12px;border:0;border-radius:9px;background:transparent;color:var(--taba-ink);text-align:left;font-size:13px}
+.nav-more-menu button:hover{background:var(--taba-paper)}
+.dashboard-hero.dashboard-hero-compact{min-height:190px;grid-template-columns:minmax(0,1.4fr) minmax(150px,.6fr);padding:clamp(22px,3vw,34px);border-radius:20px;box-shadow:var(--taba-shadow)}
+.dashboard-hero-compact .dashboard-hero-copy h2{font-size:clamp(30px,3.2vw,43px);line-height:1.04}
+.dashboard-hero-compact .dashboard-hero-copy p{margin:8px 0;max-width:600px;font-size:13px;line-height:1.55}
+.dashboard-hero-compact .dashboard-hero-actions{margin-top:14px}
+.dashboard-hero-compact .dashboard-hero-art{min-height:120px}
+.dashboard-hero-compact .dashboard-dove{font-size:clamp(70px,8vw,100px)}
+.dashboard-hero-compact .dashboard-orbit{width:150px;height:150px}
+.dashboard-hero-compact .orbit-two{width:190px;height:190px}
+.dashboard-hero-compact .dashboard-art-caption{display:none}
+.dashboard-heading-row{margin:18px 0 10px}
+.dashboard-heading-row h3,.dashboard-panel h3{font-family:inherit;font-weight:700;font-size:18px}
+.dashboard-stats{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.dashboard-stat{min-height:82px;padding:13px 15px;border-radius:14px;background:#fff;box-shadow:none}
+.dashboard-stat strong{font-family:inherit;font-size:25px;font-weight:750}
+.stat-icon{background:#EDF2EC;color:var(--taba-forest)}
+.dashboard-main-grid.dashboard-overview-grid{grid-template-columns:minmax(0,1.05fr) minmax(320px,.95fr);gap:14px;margin-top:14px}
+.dashboard-panel{padding:17px;border-radius:16px;background:#fff;box-shadow:none}
+.dashboard-panel-head{margin-bottom:12px}
+.dashboard-panel h3{font-size:17px}
+.dashboard-bird-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.dashboard-bird{cursor:pointer;transition:border-color .15s ease}
+.dashboard-bird:hover{border-color:var(--taba-sage)}
+.dashboard-bird-photo{height:104px}
+.dashboard-bird-copy{padding:10px}
+.dashboard-bird-copy strong{font-size:12px}
+.dashboard-bird-copy small{font-size:10px}
+.dashboard-list{display:grid;gap:3px}
+.dashboard-list-row{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid #EEF1EC;min-width:0}
+.dashboard-list-row:last-child{border-bottom:0}
+.dashboard-list-row>span:last-child{display:grid;gap:3px;min-width:0}
+.dashboard-list-row strong{font-size:12px;color:var(--taba-ink);overflow-wrap:anywhere}
+.dashboard-list-row small{font-size:10px;color:var(--taba-muted)}
+.dashboard-list-icon{display:grid;place-items:center;flex:0 0 32px;width:32px;height:32px;border-radius:10px;background:#EDF2EC}
+.dashboard-subsection-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:17px 0 6px;padding-top:13px;border-top:1px solid var(--taba-line)}
+.dashboard-subsection-head h3{margin:3px 0 0;font-size:15px}
+.dashboard-subsection-head .dashboard-kicker{font-size:8px}
+.dashboard-marketplace{margin:16px 0 26px;padding:18px;background:#fff;border:1px solid var(--taba-line);border-radius:16px;box-shadow:none}
+.dashboard-marketplace .dashboard-panel-head h3{font-family:inherit;font-size:18px}
+.dashboard-market-grid{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.dashboard-market-card{border-color:var(--taba-line);border-radius:13px;background:#FAFBF8}
+.breeder-subnav{background:#EDF1EB;border:1px solid var(--taba-line);border-radius:13px}
+.breeder-subnav button:not(.active){background:#fff;color:var(--taba-forest)}
+.inbox-subnav{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0;padding:10px;background:#EDF1EB;border-radius:12px}
+.inbox-subnav button:not(.active){background:#fff;color:var(--taba-forest)}
+@media(max-width:900px){
+ .taba-main-nav .nav-group-links button{gap:6px;padding:9px 7px;font-size:12px}
+ .taba-main-nav .nav-group-links{gap:4px}
+ .dashboard-main-grid.dashboard-overview-grid{grid-template-columns:1fr}
+}
+@media(max-width:620px){
+ body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+ main{padding:14px 12px calc(92px + env(safe-area-inset-bottom))!important}
+ .taba-main-nav{position:fixed;left:0;right:0;bottom:0;top:auto;z-index:200;gap:5px;padding:7px 6px calc(7px + env(safe-area-inset-bottom));border-top:1px solid var(--taba-line);border-bottom:0;box-shadow:0 -6px 22px rgba(38,51,44,.09);backdrop-filter:blur(16px)}
+ .taba-main-nav .nav-group{flex:1;max-width:none}
+ .taba-main-nav .nav-group-links{grid-template-columns:repeat(5,minmax(0,1fr));gap:2px}
+ .taba-main-nav .nav-group-links button{display:flex;flex-direction:column;justify-content:center;gap:3px;min-height:52px;padding:5px 1px;border-radius:9px;font-size:9px;line-height:1.1;white-space:normal}
+ .nav-icon{font-size:17px}.nav-label{text-align:center;max-width:100%;font-size:9px}
+ .nav-more summary{width:34px;height:42px;border-radius:10px;font-size:12px}
+ .nav-more-menu{position:fixed;right:8px;bottom:calc(70px + env(safe-area-inset-bottom));top:auto}
+ .dashboard-hero.dashboard-hero-compact{grid-template-columns:1fr;min-height:0;padding:22px 18px;border-radius:16px}
+ .dashboard-hero-compact .dashboard-hero-copy h2{font-size:clamp(29px,8vw,38px)}
+ .dashboard-hero-compact .dashboard-hero-art{display:none}
+ .dashboard-hero-compact .dashboard-hero-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+ .dashboard-hero-compact .dashboard-hero-actions button{min-height:48px;padding:10px 8px;font-size:12px}
+ .dashboard-heading-row{margin:16px 0 9px}
+ .dashboard-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .dashboard-stat{min-height:76px;padding:11px;grid-template-columns:32px minmax(0,1fr);column-gap:8px}
+ .dashboard-stat strong{font-size:22px}.stat-icon{width:31px;height:31px;font-size:14px}
+ .dashboard-bird-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .dashboard-bird:nth-child(3){display:none}
+ .dashboard-bird-photo{height:95px}
+ .dashboard-panel{padding:14px}
+ .dashboard-panel-head{align-items:flex-start}
+ .dashboard-marketplace{padding:14px;margin:14px 0}
+ .dashboard-marketplace .dashboard-panel-head{flex-direction:column}
+ .dashboard-market-grid{grid-template-columns:1fr}
+ .breeder-subnav button{flex:1 1 130px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ .taba-main-nav *, .dashboard-bird{transition:none!important}
+}
 </head>
 <body>
 
@@ -2096,58 +2208,64 @@ footer a[href*="contact"],
   </div>
 </div>
 
-<nav class="taba-market-nav" aria-label="Hauptnavigation">
+<nav class="taba-main-nav" aria-label="Hauptnavigation">
   <div class="nav-group"><div class="nav-group-links">
-    <button class="active" onclick="show('dashboard',this)">⌂ Start</button>
-    <button onclick="show('pigeons',this)">🕊 Meine Tauben</button>
-    <button onclick="showMarketplace(this)">🐦 Marktplatz</button>
-    <button onclick="show('breeders',this)">👥 Züchterkreis</button>
-    <button onclick="show('inbox',this)">💬 Nachrichten <span id="unreadCount" class="unread-dot hidden"></span></button>
+    <button class="active" onclick="show('dashboard',this)" aria-label="Übersicht"><span class="nav-icon">⌂</span><span class="nav-label">Übersicht</span></button>
+    <button onclick="show('pigeons',this)" aria-label="Meine Tauben"><span class="nav-icon">🕊</span><span class="nav-label">Meine Tauben</span></button>
+    <button onclick="show('pedigree',this)" aria-label="Stammbäume"><span class="nav-icon">🌳</span><span class="nav-label">Stammbäume</span></button>
+    <button onclick="show('breeding',this)" aria-label="Zucht und Gesundheit"><span class="nav-icon">🧬</span><span class="nav-label">Zucht & Gesundheit</span></button>
+    <button onclick="show('breeders',this)" aria-label="Gemeinschaft"><span class="nav-icon">👥</span><span class="nav-label">Gemeinschaft</span></button>
   </div></div>
+  <details class="nav-more">
+    <summary aria-label="Weitere Funktionen" title="Weitere Funktionen">•••</summary>
+    <div class="nav-more-menu">
+      <button type="button" onclick="showById('eventsCalendar');document.querySelector('.nav-more')?.removeAttribute('open')">📅 Kalender</button>
+      <button type="button" onclick="showCommunityNotifications();document.querySelector('.nav-more')?.removeAttribute('open')">🔔 Benachrichtigungen</button>
+      <button type="button" onclick="openContactModal();document.querySelector('.nav-more')?.removeAttribute('open')">✉️ Kontakt</button>
+    </div>
+  </details>
 </nav>
 
 <main>
 
 <section class="hidden" id="dashboard">
-  <div class="dashboard-hero">
+  <div class="dashboard-hero dashboard-hero-compact">
     <div class="dashboard-hero-copy">
-      <span class="dashboard-eyebrow">TABA · DEIN ZÜCHTERBEREICH</span>
-      <h2>Dein Bestand. Deine Leidenschaft.</h2>
-      <p>Alle wichtigen Einblicke in deine Tauben, deine Zucht und deinen Züchterkreis – an einem Ort.</p>
+      <span class="dashboard-eyebrow">PEDIGREE OF PIGEONS · DEIN ZÜCHTERBEREICH</span>
+      <h2>Deine Zucht. Dein Überblick.</h2>
+      <p>Alle wichtigen Informationen zu deinem Bestand und deinen Zuchtaktivitäten – klar und an einem Ort.</p>
       <div class="dashboard-hero-actions">
-        <button class="action" type="button" onclick="showById('pigeons')">＋ Taube eintragen</button>
-        <button class="dashboard-ghost" type="button" onclick="showById('pedigree')">Stammbaum öffnen ↗</button>
+        <button class="action" type="button" onclick="showById('pigeons');document.getElementById('ring')?.focus()">＋ Taube hinzufügen</button>
+        <button class="dashboard-ghost" type="button" onclick="showById('pedigree')">🌳 Stammbaum öffnen</button>
       </div>
     </div>
-    <div class="dashboard-hero-art" aria-hidden="true"><div class="dashboard-orbit orbit-one"></div><div class="dashboard-orbit orbit-two"></div><div class="dashboard-dove">🕊</div><span class="dashboard-art-caption">EVERY PIGEON HAS A STORY</span></div>
+    <div class="dashboard-hero-art" aria-hidden="true"><div class="dashboard-orbit orbit-one"></div><div class="dashboard-orbit orbit-two"></div><div class="dashboard-dove">🕊</div></div>
   </div>
   <div class="dashboard-heading-row"><div><span class="dashboard-kicker">DEIN ÜBERBLICK</span><h3>Auf einen Blick</h3></div><span class="dashboard-date" id="dashboardDate"></span></div>
   <div class="dashboard-stats" id="dashboardStats">
-    <article class="dashboard-stat"><span class="stat-icon">🕊</span><span class="stat-label">Tauben im Bestand</span><strong>–</strong><small>Deine persönliche Kollektion</small></article>
-    <article class="dashboard-stat"><span class="stat-icon">♂</span><span class="stat-label">Täuber</span><strong>–</strong><small>Männliche Tiere</small></article>
-    <article class="dashboard-stat"><span class="stat-icon">♀</span><span class="stat-label">Täubinnen</span><strong>–</strong><small>Weibliche Tiere</small></article>
-    <article class="dashboard-stat"><span class="stat-icon">🌱</span><span class="stat-label">Jungtiere · aktuelles Jahr</span><strong>–</strong><small>Nach Geburtsdatum erfasst</small></article>
+    <article class="dashboard-stat"><span class="stat-icon">🕊</span><span class="stat-label">Tauben im Bestand</span><strong>–</strong><small>Deine Tauben</small></article>
+    <article class="dashboard-stat"><span class="stat-icon">🧬</span><span class="stat-label">Aktive Zuchtpaare</span><strong>–</strong><small>Aktuell zusammengeführt</small></article>
+    <article class="dashboard-stat"><span class="stat-icon">🌱</span><span class="stat-label">Jungtiere dieses Jahr</span><strong>–</strong><small>Nach Geburtsdatum</small></article>
+    <article class="dashboard-stat"><span class="stat-icon">🔔</span><span class="stat-label">Offene Erinnerungen</span><strong>–</strong><small>Für kommende Termine</small></article>
   </div>
-  <div class="dashboard-main-grid">
-    <div class="dashboard-panel dashboard-collection"><div class="dashboard-panel-head"><div><span class="dashboard-kicker">DEINE KOLLEKTION</span><h3>Zuletzt hinzugefügt</h3></div><button class="dashboard-text-link" onclick="showById('pigeons')" type="button">Alle Tauben ansehen ↗</button></div><div class="dashboard-bird-grid" id="dashboardBirds"><div class="dashboard-empty">Deine Tauben erscheinen hier, sobald dein Bestand geladen ist.</div></div></div>
-    <div class="dashboard-panel dashboard-shortcuts"><div class="dashboard-panel-head"><div><span class="dashboard-kicker">SCHNELLZUGRIFF</span><h3>Was möchtest du tun?</h3></div></div>
-      <button class="dashboard-shortcut" type="button" onclick="showById('pigeons')"><span>🕊️</span><span><strong>Meine Tauben</strong><small>Bestand ansehen und Tauben verwalten</small></span><b>↗</b></button>
-      <button class="dashboard-shortcut" type="button" onclick="showById('pedigree')"><span>🌳</span><span><strong>Stammbaum</strong><small>Abstammung entdecken und teilen</small></span><b>↗</b></button>
-      <button class="dashboard-shortcut" type="button" onclick="showById('breeding')"><span>🧬</span><span><strong>Zucht & Gesundheit</strong><small>Paare, Jungtiere und Akten verwalten</small></span><b>↗</b></button>
-      <button class="dashboard-shortcut" type="button" onclick="showById('pigeonData')"><span>▦</span><span><strong>Daten einsehen</strong><small>Taubenakte per QR-Code: Gewicht, Impfstatus und Partner</small></span><b>↗</b></button>
+  <div class="dashboard-main-grid dashboard-overview-grid">
+    <div class="dashboard-panel dashboard-collection">
+      <div class="dashboard-panel-head"><div><span class="dashboard-kicker">DEINE KOLLEKTION</span><h3>Zuletzt hinzugefügt</h3></div><button class="dashboard-text-link" onclick="showById('pigeons')" type="button">Alle Tauben ansehen ↗</button></div>
+      <div class="dashboard-bird-grid" id="dashboardBirds"><div class="dashboard-empty">Deine Tauben erscheinen hier, sobald dein Bestand geladen ist.</div></div>
+    </div>
+    <div class="dashboard-panel dashboard-activity-panel">
+      <div class="dashboard-panel-head"><div><span class="dashboard-kicker">ZUCHT & PLANUNG</span><h3>Aktuelle Zuchtaktivitäten</h3></div><button class="dashboard-text-link" type="button" onclick="showById('breeding')">Zucht öffnen ↗</button></div>
+      <div id="dashboardBreedingActivity" class="dashboard-list"><p class="dashboard-empty">Zuchtaktivitäten werden geladen …</p></div>
+      <div class="dashboard-subsection-head"><div><span class="dashboard-kicker">TERMINE</span><h3>Anstehende Termine</h3></div><button class="dashboard-text-link" type="button" onclick="showById('eventsCalendar')">Kalender ↗</button></div>
+      <div id="dashboardUpcomingEvents" class="dashboard-list"><p class="dashboard-empty">Termine werden geladen …</p></div>
+      <div class="dashboard-subsection-head"><div><span class="dashboard-kicker">ERINNERUNGEN</span><h3>Offene Erinnerungen</h3></div></div>
+      <div id="dashboardOpenReminders" class="dashboard-list"><p class="dashboard-empty">Erinnerungen werden geladen …</p></div>
     </div>
   </div>
-
   <section class="dashboard-marketplace" aria-labelledby="dashboardMarketplaceTitle">
-    <div class="dashboard-panel-head"><div><span class="dashboard-kicker">ENTDECKEN & VERBINDEN</span><h3 id="dashboardMarketplaceTitle">Aktuelle Taubenangebote</h3><p class="sub">Finde besondere Tauben aus der TABA-Züchtergemeinschaft.</p></div><button class="dashboard-text-link" type="button" onclick="showMarketplace()">Alle Angebote ansehen ↗</button></div>
+    <div class="dashboard-panel-head"><div><span class="dashboard-kicker">GEMEINSCHAFT</span><h3 id="dashboardMarketplaceTitle">Aktuelle Taubenangebote</h3><p class="sub">Entdecke Angebote aus der TABA-Züchtergemeinschaft.</p></div><button class="dashboard-text-link" type="button" onclick="showMarketplace()">Alle Angebote ansehen ↗</button></div>
     <div id="dashboardMarketListings" class="dashboard-market-grid"><p class="dashboard-empty">Aktuelle Angebote werden geladen …</p></div>
   </section>
-
-  <div class="dashboard-bottom-grid">
-    <article class="dashboard-feature" role="button" tabindex="0" aria-label="Zuchtzentrum öffnen" onclick="showById('breeding')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();showById('breeding')}"><div class="dashboard-feature-icon">🌿</div><div><span class="dashboard-kicker">ZUCHT & PLANUNG</span><h3>Deine nächste Zuchtsaison beginnt mit Überblick.</h3><p>Verwalte Zuchtpaare, dokumentiere Jungtiere und behalte wichtige Ereignisse im Blick.</p></div></article>
-    <article class="dashboard-feature dashboard-feature-gold" role="button" tabindex="0" aria-label="Züchterkreis öffnen" onclick="showById('breeders')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();showById('breeders')}"><div class="dashboard-feature-icon">🏡</div><div><span class="dashboard-kicker">GEMEINSCHAFT</span><h3>Wissen und Leidenschaft verbinden.</h3><p>Entdecke andere Züchter, teile Erfahrungen und finde besondere Tauben.</p></div></article>
-    <article class="dashboard-feature" role="button" tabindex="0" aria-label="TABA-Kalender öffnen" onclick="showById('eventsCalendar')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();showById('eventsCalendar')}"><div class="dashboard-feature-icon">📅</div><div><span class="dashboard-kicker">TERMINE & EVENTS</span><h3>Was bei TABA ansteht.</h3><p>Behalte kommende Treffen, Veranstaltungen und wichtige Termine der Community im Blick.</p></div></article>
-  </div>
 </section>
 
 <section id="pigeonData" class="hidden">
@@ -2385,8 +2503,9 @@ footer a[href*="contact"],
 
   <div class="breeder-subnav">
     <button type="button" class="action active" data-breeder-panel="community" onclick="showBreederPanel('community',this)">📝 Beiträge</button>
-    <button type="button" class="action" data-breeder-panel="sales" onclick="showBreederPanel('sales',this)">🐦 Tauben im Angebot</button>
+    <button type="button" class="action" data-breeder-panel="sales" onclick="showBreederPanel('sales',this)">🐦 Taubenangebote</button>
     <button type="button" class="action" data-breeder-panel="directory" onclick="showBreederPanel('directory',this)">👥 Züchterverzeichnis</button>
+    <button type="button" class="action" onclick="showCommunityMessages()">💬 Nachrichten <span id="communityUnreadCount" class="unread-dot hidden"></span></button>
   </div>
 
   <div id="breederPanel-community" class="breeder-panel">
@@ -2423,12 +2542,12 @@ footer a[href*="contact"],
 </section>
 
   <section id="inbox" class="hidden">
-  <h2>📬 Mein Posteingang</h2>
-  <p class="sub">
-    Deine persönlichen Nachrichten aus der TABA-Züchtergemeinschaft.
-  </p>
-
-
+  <h2>Nachrichten & Benachrichtigungen</h2>
+  <p class="sub">Deine privaten Unterhaltungen und Hinweise aus der TABA-Züchtergemeinschaft.</p>
+  <div class="inbox-subnav">
+    <button type="button" class="action active" data-inbox-panel="conversations" onclick="showInboxPanel('conversations',this)">💬 Nachrichten</button>
+    <button type="button" class="action" data-inbox-panel="notifications" onclick="showInboxPanel('notifications',this)">🔔 Benachrichtigungen</button>
+  </div>
 <div id="inboxPanel-conversations" class="inbox-panel">
   <button id="newConversationStartButton" type="button" class="action" onclick="toggleNewConversationPanel()">＋ Unterhaltung beginnen</button>
   <div id="newConversationPanel" class="card hidden" style="margin-top:12px">
@@ -2466,6 +2585,9 @@ footer a[href*="contact"],
   </div>
 
   </div>
+</div>
+<div id="inboxPanel-notifications" class="inbox-panel hidden">
+  <div id="notificationList" class="notification-list"><p class="sub">Benachrichtigungen werden geladen …</p></div>
 </div>
 </section>
 
@@ -3206,6 +3328,7 @@ function show(id, btn) {
   }
   if (id === 'dashboard') {
     loadPigeonListings();
+    loadTabaDashboardDetails();
   }
   if (id === 'eventsCalendar') {
     loadTabaPublicEvents();
@@ -3236,18 +3359,32 @@ function show(id, btn) {
 }
 
 function showById(id){
- const button = document.querySelector(`nav button[onclick="show('${id}',this)"]`);
+ const button = document.querySelector("nav button[onclick=\"show('" + id + "',this)\"]");
  show(id, button || null);
  if (id === 'breeding') loadBreedingHub();
 }
 
 function showMarketplace(button){
-  const navButton = button || document.querySelector('nav button[onclick="showMarketplace(this)"]');
+  const navButton = button || document.querySelector("nav button[onclick=\"show('breeders',this)\"]");
   show('breeders', navButton);
   document.querySelectorAll('.breeder-panel').forEach(panel => panel.classList.add('hidden'));
   document.getElementById('breederPanel-sales')?.classList.remove('hidden');
   document.querySelectorAll('.breeder-subnav button').forEach(tab => tab.classList.remove('active'));
   document.querySelector('[data-breeder-panel="sales"]')?.classList.add('active');
+}
+
+function showCommunityMessages(){
+  const navButton=document.querySelector("nav button[onclick=\"show('breeders',this)\"]");
+  show('inbox',navButton);
+  const tab=document.querySelector('[data-inbox-panel="conversations"]');
+  showInboxPanel('conversations',tab);
+}
+
+function showCommunityNotifications(){
+  const navButton=document.querySelector("nav button[onclick=\"show('breeders',this)\"]");
+  show('inbox',navButton);
+  const tab=document.querySelector('[data-inbox-panel="notifications"]');
+  showInboxPanel('notifications',tab);
 }
 
 function showInboxPanel(name, button){
@@ -6153,20 +6290,81 @@ function updateTabaDashboard(){
   const stats=document.getElementById('dashboardStats'), birds=document.getElementById('dashboardBirds');
   if(!stats||!birds)return;
   const all=Array.isArray(pigeons)?pigeons:[];
-  const males=all.filter(p=>p.sex==='male').length, females=all.filter(p=>p.sex==='female').length;
-  const year=new Date().getFullYear(), young=all.filter(p=>p.birth&&String(p.birth).slice(0,4)===String(year)).length;
-  stats.innerHTML=`
-    <article class="dashboard-stat"><span class="stat-icon">🕊</span><span class="stat-label">Tauben im Bestand</span><strong>${all.length}</strong><small>Deine persönliche Kollektion</small></article>
-    <article class="dashboard-stat"><span class="stat-icon">♂</span><span class="stat-label">Täuber</span><strong>${males}</strong><small>Männliche Tiere</small></article>
-    <article class="dashboard-stat"><span class="stat-icon">♀</span><span class="stat-label">Täubinnen</span><strong>${females}</strong><small>Weibliche Tiere</small></article>
-    <article class="dashboard-stat"><span class="stat-icon">🌱</span><span class="stat-label">Jungtiere · ${year}</span><strong>${young}</strong><small>Nach Geburtsdatum erfasst</small></article>`;
+  const year=new Date().getFullYear();
+  const young=all.filter(p=>p.birth&&String(p.birth).slice(0,4)===String(year)).length;
+  stats.innerHTML=
+    '<article class="dashboard-stat"><span class="stat-icon">🕊</span><span class="stat-label">Tauben im Bestand</span><strong>'+all.length+'</strong><small>Deine Tauben</small></article>'+
+    '<article class="dashboard-stat"><span class="stat-icon">🧬</span><span class="stat-label">Aktive Zuchtpaare</span><strong id="dashboardPairsCount">–</strong><small>Aktuell zusammengeführt</small></article>'+
+    '<article class="dashboard-stat"><span class="stat-icon">🌱</span><span class="stat-label">Jungtiere dieses Jahr</span><strong>'+young+'</strong><small>Nach Geburtsdatum</small></article>'+
+    '<article class="dashboard-stat"><span class="stat-icon">🔔</span><span class="stat-label">Offene Erinnerungen</span><strong id="dashboardRemindersCount">–</strong><small>Für kommende Termine</small></article>';
   const recent=all.slice(0,3);
-  birds.innerHTML=recent.length?recent.map(p=>`
-    <article class="dashboard-bird"><div class="dashboard-bird-photo">${p.photo_url?`<img src="${p.photo_url}" alt="Taube ${esc(p.ring)}">`:'🕊️'}</div>
-    <div class="dashboard-bird-copy"><strong>${esc(p.name||p.ring||'Taube')}</strong><small>${esc(p.ring||'Ohne Ringnummer')} · ${esc(p.breed||'Rasse offen')}</small></div></article>`).join(''):
-    '<div class="dashboard-empty">Noch keine Tauben eingetragen. Lege deine erste Taube an und baue deine digitale Zuchtkartei auf.</div>';
+  birds.innerHTML=recent.length?recent.map(p=>{
+    const photo=p.photo_url?'<img src="'+esc(p.photo_url)+'" alt="Taube '+esc(p.ring)+'">':'🕊️';
+    return '<article class="dashboard-bird" role="button" tabindex="0" onclick="showById(\\'pigeons\\')" onkeydown="if(event.key===\\'Enter\\'||event.key===\\' \\'){event.preventDefault();showById(\\'pigeons\\')}">'+
+      '<div class="dashboard-bird-photo">'+photo+'</div>'+
+      '<div class="dashboard-bird-copy"><strong>'+esc(p.name||p.ring||'Taube')+'</strong><small>'+esc(p.ring||'Ohne Ringnummer')+' · '+esc(p.breed||'Rasse offen')+'</small></div></article>';
+  }).join(''):'<div class="dashboard-empty">Noch keine Tauben eingetragen. Füge deine erste Taube hinzu, um deine Zuchtkartei aufzubauen.</div>';
   const date=document.getElementById('dashboardDate');
   if(date)date.textContent=new Intl.DateTimeFormat('de-DE',{weekday:'long',day:'2-digit',month:'long',year:'numeric'}).format(new Date());
+}
+
+let dashboardDetailsRequest=0;
+async function loadTabaDashboardDetails(){
+  const requestId=++dashboardDetailsRequest;
+  const activity=document.getElementById('dashboardBreedingActivity');
+  const eventsHost=document.getElementById('dashboardUpcomingEvents');
+  const remindersHost=document.getElementById('dashboardOpenReminders');
+  if(!activity||!eventsHost||!remindersHost)return;
+  const {data:authData,error:authError}=await supabaseClient.auth.getUser();
+  if(requestId!==dashboardDetailsRequest)return;
+  const user=authData?.user;
+  if(authError||!user){
+    activity.innerHTML='<p class="sub">Bitte anmelden, um deine Zuchtaktivitäten zu sehen.</p>';
+    eventsHost.innerHTML='<p class="sub">Bitte anmelden, um deine Termine zu sehen.</p>';
+    remindersHost.innerHTML='<p class="sub">Bitte anmelden, um deine Erinnerungen zu sehen.</p>';
+    return;
+  }
+  const now=new Date(), nowIso=now.toISOString(), today=now.toISOString().slice(0,10);
+  const [pairsResult,calendarResult,breedingEventsResult]=await Promise.all([
+    supabaseClient.from('taba_breeding_pairs').select('id,status,male_id,female_id,pair_date,created_at',{count:'exact'}).eq('owner_id',user.id).eq('status','active').order('created_at',{ascending:false}).limit(4),
+    supabaseClient.from('taba_calendar_events').select('id,title,starts_at,reminder_at,pigeon_id,pair_id').eq('owner_id',user.id).gte('starts_at',nowIso).order('starts_at',{ascending:true}).limit(20),
+    supabaseClient.from('taba_breeding_events').select('id,title,event_date,pair_id').eq('owner_id',user.id).gte('event_date',today).order('event_date',{ascending:true}).limit(10)
+  ]);
+  if(requestId!==dashboardDetailsRequest)return;
+  const pairCount=pairsResult.count??(pairsResult.data||[]).length;
+  const pairCountNode=document.getElementById('dashboardPairsCount');
+  if(pairCountNode)pairCountNode.textContent=String(pairCount);
+  const pairs=pairsResult.data||[];
+  activity.innerHTML=pairsResult.error
+    ?'<p class="sub">Zuchtaktivitäten konnten gerade nicht geladen werden.</p>'
+    :pairs.length?pairs.map(pair=>{
+      const male=pigeons.find(p=>String(p.id)===String(pair.male_id));
+      const female=pigeons.find(p=>String(p.id)===String(pair.female_id));
+      const label=(male?.ring||'Täuber offen')+' × '+(female?.ring||'Täubin offen');
+      const since=pair.pair_date?' · seit '+new Date(pair.pair_date+'T12:00:00').toLocaleDateString('de-DE'):'';
+      return '<div class="dashboard-list-row"><span class="dashboard-list-icon">🧬</span><span><strong>'+esc(label)+'</strong><small>Aktives Zuchtpaar'+since+'</small></span></div>';
+    }).join('')
+    :'<p class="sub">Noch keine aktiven Zuchtpaare. Lege im Bereich „Zucht & Gesundheit“ dein erstes Paar an.</p>';
+
+  const calendarEvents=(calendarResult.data||[]).map(item=>({id:'c-'+item.id,title:item.title,date:item.starts_at,reminder_at:item.reminder_at,kind:'Termin'}));
+  const breedingEvents=(breedingEventsResult.data||[]).map(item=>({id:'b-'+item.id,title:item.title,date:item.event_date,reminder_at:null,kind:'Zuchtereignis'}));
+  const upcoming=[...calendarEvents,...breedingEvents].filter(item=>item.date).sort((a,b)=>new Date(a.date)-new Date(b.date)).slice(0,4);
+  eventsHost.innerHTML=(calendarResult.error&&breedingEventsResult.error)
+    ?'<p class="sub">Termine konnten gerade nicht geladen werden.</p>'
+    :upcoming.length?upcoming.map(item=>{
+      const date=new Date(item.date);
+      return '<div class="dashboard-list-row"><span class="dashboard-list-icon">📅</span><span><strong>'+esc(item.title)+'</strong><small>'+date.toLocaleDateString('de-DE',{day:'2-digit',month:'short',year:'numeric'})+' · '+item.kind+'</small></span></div>';
+    }).join('')
+    :'<p class="sub">Keine anstehenden Termine eingetragen.</p>';
+
+  const reminders=calendarEvents.filter(item=>item.reminder_at&&new Date(item.reminder_at)>=now).sort((a,b)=>new Date(a.reminder_at)-new Date(b.reminder_at));
+  const reminderCountNode=document.getElementById('dashboardRemindersCount');
+  if(reminderCountNode)reminderCountNode.textContent=String(reminders.length);
+  remindersHost.innerHTML=reminders.length?reminders.slice(0,3).map(item=>{
+    const date=new Date(item.reminder_at);
+    return '<div class="dashboard-list-row"><span class="dashboard-list-icon">🔔</span><span><strong>'+esc(item.title)+'</strong><small>Erinnerung am '+date.toLocaleDateString('de-DE')+' · '+date.toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'})+' Uhr</small></span></div>';
+  }).join('')
+  :'<p class="sub">Keine offenen Erinnerungen hinterlegt.</p>';
 }
 
 </script>
