@@ -2229,6 +2229,58 @@ body.pigeon-profile-open{overflow:hidden}
   .taba-main-nav .nav-more summary{width:28px!important}
 }
 </style>
+<style id="taba-mobile-more-menu-overlay-fix">
+@media(max-width:900px){
+  .taba-main-nav{
+    overflow:visible!important;
+    -webkit-backdrop-filter:none!important;
+    backdrop-filter:none!important;
+    isolation:isolate;
+  }
+  .taba-main-nav .nav-more{
+    position:static!important;
+    overflow:visible!important;
+  }
+  .taba-main-nav .nav-more-menu{
+    position:fixed!important;
+    display:none;
+    right:10px!important;
+    left:auto!important;
+    top:auto!important;
+    bottom:calc(82px + env(safe-area-inset-bottom))!important;
+    z-index:9999!important;
+    width:min(280px,calc(100vw - 20px))!important;
+    min-width:0!important;
+    max-height:calc(100dvh - 110px - env(safe-area-inset-bottom))!important;
+    overflow-y:auto!important;
+    overscroll-behavior:contain;
+    padding:9px!important;
+    border:1px solid #DCE4DA!important;
+    border-radius:16px!important;
+    background:#fff!important;
+    box-shadow:0 16px 48px rgba(14,39,29,.28)!important;
+  }
+  .taba-main-nav .nav-more[open] .nav-more-menu{
+    display:grid!important;
+  }
+  .taba-main-nav .nav-more-menu button{
+    display:flex!important;
+    align-items:center!important;
+    min-height:50px!important;
+    width:100%!important;
+    padding:13px 14px!important;
+    border-radius:10px!important;
+    background:#fff!important;
+    color:#26332C!important;
+    text-align:left!important;
+    font-size:14px!important;
+  }
+  .taba-main-nav .nav-more-menu button:active,
+  .taba-main-nav .nav-more-menu button:focus-visible{
+    background:#F3F4EF!important;
+  }
+}
+</style>
 </head>
 <body>
 
