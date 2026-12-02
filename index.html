@@ -2065,6 +2065,13 @@ input:focus,select:focus,textarea:focus{border-color:var(--taba-sage);box-shadow
 .dashboard-collection-link:focus-visible{outline:3px solid #c5aa70;outline-offset:3px}
 .dashboard-collection-link .dashboard-notifications-section{cursor:default}
 
+
+.dashboard-overview-grid{grid-template-columns:minmax(0,1.5fr) minmax(290px,.8fr);align-items:start}
+.dashboard-collection{grid-column:1}
+.dashboard-notifications-panel{grid-column:2;align-self:start;min-width:0;padding:20px}
+.dashboard-notifications-panel .dashboard-panel-head{align-items:flex-start;gap:8px}
+.dashboard-notifications-panel .dashboard-panel-head small{color:var(--taba-muted,#78857d);font-size:10px;white-space:nowrap}
+@media(max-width:1050px){.dashboard-overview-grid{grid-template-columns:1fr}.dashboard-collection,.dashboard-notifications-panel{grid-column:1}}
 .dashboard-notifications-preview-link{cursor:pointer;transition:background .16s ease,border-color .16s ease;padding:14px;border-radius:13px}
 .dashboard-notifications-preview-link:hover{background:#f8faf7;border-color:#c5aa70}
 .dashboard-notifications-preview-link:focus-visible{outline:3px solid #c5aa70;outline-offset:3px}
@@ -2619,10 +2626,10 @@ footer nav.footer-legal-nav .footer-contact-link:focus-visible{
     <div class="dashboard-panel dashboard-collection dashboard-collection-link" role="link" tabindex="0" aria-label="Meine Tauben öffnen" onclick="if(!event.target.closest('#dashboardNotificationsSection'))showById('pigeons')" onkeydown="if(event.target===this&&(event.key==='Enter'||event.key===' ')){event.preventDefault();showById('pigeons')}">
       <div class="dashboard-panel-head"><div><span class="dashboard-kicker">DEINE KOLLEKTION</span><h3>Zuletzt hinzugefügt</h3></div></div>
       <div class="dashboard-bird-grid" id="dashboardBirds"><div class="dashboard-empty">Deine Tauben erscheinen hier, sobald dein Bestand geladen ist.</div></div>
-      <div class="dashboard-notifications-section dashboard-notifications-preview-link" id="dashboardNotificationsSection" role="link" tabindex="0" aria-label="Alle Benachrichtigungen öffnen" onclick="event.stopPropagation();showById('notificationsPage')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();event.stopPropagation();showById('notificationsPage')}">
-        <div class="dashboard-panel-head"><div><span class="dashboard-kicker">GEMEINSCHAFT</span><h3>Benachrichtigungen</h3></div><small>Alle anzeigen ↗</small></div>
-        <div id="dashboardNotificationsPreview" class="dashboard-notification-preview"><p class="sub">Benachrichtigungen werden geladen …</p></div>
-      </div>
+    </div>
+    <div class="dashboard-panel dashboard-notifications-panel dashboard-notifications-preview-link" id="dashboardNotificationsSection" role="link" tabindex="0" aria-label="Alle Benachrichtigungen öffnen" onclick="showById('notificationsPage')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();showById('notificationsPage')}">
+      <div class="dashboard-panel-head"><div><span class="dashboard-kicker">GEMEINSCHAFT</span><h3>Benachrichtigungen</h3></div><small>Alle anzeigen ↗</small></div>
+      <div id="dashboardNotificationsPreview" class="dashboard-notification-preview"><p class="sub">Benachrichtigungen werden geladen …</p></div>
     </div>
 
   </div>
