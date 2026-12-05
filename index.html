@@ -556,8 +556,10 @@
     <button type="button" class="action" onclick="showById('notificationsPage')">🔔 Zu Beiträgen & Benachrichtigungen</button>
   </div> 
   <div id="breederPanel-sales" class="breeder-panel hidden">
-    <h2>🐦 Tauben verkaufen</h2>
-    <p class="sub">Entdecke aktuelle Verkaufsanzeigen aus der TABA-Züchtergemeinschaft.</p>
+    <div class="marketplace-heading-row">
+      <div><h2>🐦 Tauben verkaufen</h2><p class="sub">Entdecke aktuelle Verkaufsanzeigen aus der TABA-Züchtergemeinschaft.</p></div>
+      <button type="button" class="action marketplace-create-button" onclick="show('sellPigeon',null)">＋ Anzeige aufgeben</button>
+    </div>
     <div id="pigeonListings"><p class="sub">Verkaufsanzeigen werden geladen ...</p></div>
   </div>
   <div id="breederPanel-directory" class="breeder-panel hidden">
