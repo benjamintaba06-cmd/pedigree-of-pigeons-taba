@@ -444,9 +444,9 @@
   <button type="button" class="action" data-breeding-nav="calendar" onclick="showBreedingPanel('calendar',this)">📅 Zuchtkalender</button>
  </div>
  <div class="card taba-performance-overview hidden" data-breeding-panel="flight">
-  <div class="taba-performance-heading"><div><h3>📊 Leistungsübersicht im Vergleich</h3><p class="sub">Gewicht, Impfungen und Flugleistung deiner Tauben in einem gemeinsamen Diagramm.</p></div><button type="button" class="action" onclick="loadBreedingHub()">↻ Aktualisieren</button></div>
-  <div class="taba-chart-legend"><span><i class="taba-legend-weight"></i> Gewicht</span><span><i class="taba-legend-vaccine"></i> Impfungen</span><span><i class="taba-legend-flight"></i> Flugleistung</span></div>
-  <p class="taba-chart-note">Die Balken zeigen den relativen Vergleich je Kennzahl (0–100 %). Die tatsächlichen Messwerte stehen direkt daneben. So bleiben Gramm, Impftermine und Fluggeschwindigkeit fair vergleichbar.</p>
+  <div class="taba-performance-heading"><div><h3>📊 Leistungsübersicht im Vergleich</h3><p class="sub">Gewicht und Flugleistung deiner Tauben in einem gemeinsamen Diagramm.</p></div><button type="button" class="action" onclick="loadBreedingHub()">↻ Aktualisieren</button></div>
+  <div class="taba-chart-legend"><span><i class="taba-legend-weight"></i> Gewicht</span><span><i class="taba-legend-flight"></i> Flugleistung</span></div>
+  <p class="taba-chart-note">Die Balken zeigen den relativen Vergleich je Kennzahl (0–100 %). Die tatsächlichen Messwerte stehen direkt daneben. </p>
   <div id="tabaPerformanceChart" class="taba-performance-chart"><p class="sub">Diagramm wird geladen …</p></div>
  </div>
  <div class="taba-module-grid breeding-panels">
@@ -4536,23 +4536,20 @@ function renderTabaPerformanceChart(birds,health,flights){
  const rows=birds.map(bird=>{
   const h=health.filter(x=>String(x.pigeon_id)===String(bird.id));
   const weights=h.filter(x=>x.weight_grams!==null&&Number(x.weight_grams)>0).sort((a,b)=>String(b.record_date).localeCompare(String(a.record_date)));
-  const vaccines=h.filter(x=>/impf/i.test(String(x.record_type||''))).length;
   const f=flights.filter(x=>String(x.pigeon_id)===String(bird.id)).map(x=>{
    const d=Number(x.distance_km),t=Number(x.duration_minutes);
    return d>0&&t>0?d*1000/t:null;
   }).filter(x=>x!==null);
   const avgFlight=f.length?f.reduce((a,b)=>a+b,0)/f.length:null;
-  return {bird,weight:weights.length?Number(weights[0].weight_grams):null,vaccines,flight:avgFlight,weightDate:weights[0]?.record_date||''};
+  return {bird,weight:weights.length?Number(weights[0].weight_grams):null,flight:avgFlight,weightDate:weights[0]?.record_date||''};
  });
  const maxWeight=Math.max(0,...rows.map(x=>x.weight||0));
- const maxVaccine=Math.max(0,...rows.map(x=>x.vaccines));
  const maxFlight=Math.max(0,...rows.map(x=>x.flight||0));
  const fmt=(n,d=0)=>Number(n).toLocaleString('de-DE',{maximumFractionDigits:d});
  host.innerHTML=rows.map(x=>{
   const label=esc((x.bird.ring||'Ohne Ringnummer')+(x.bird.name?' · '+x.bird.name:''));
   const metrics=[
    {name:'Gewicht',value:x.weight,max:maxWeight,display:x.weight===null?'Keine Daten':fmt(x.weight)+' g'+(x.weightDate?' · '+x.weightDate:''),cls:'weight'},
-   {name:'Impfungen',value:x.vaccines,max:maxVaccine,display:x.vaccines+' dokumentiert',cls:'vaccine'},
    {name:'Flugleistung',value:x.flight,max:maxFlight,display:x.flight===null?'Keine Daten':fmt(x.flight,1)+' m/min Ø',cls:'flight'}
   ];
   return '<article class="taba-performance-row"><div class="taba-performance-name">'+label+'</div><div class="taba-performance-metrics">'+metrics.map(m=>{
