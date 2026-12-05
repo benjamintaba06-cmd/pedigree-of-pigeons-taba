@@ -220,7 +220,6 @@
   <div class="dashboard-stats" id="dashboardStats">
     <article class="dashboard-stat"><span class="stat-icon">🕊</span><span class="stat-label">Tauben im Bestand</span><strong>–</strong><small>Deine Tauben</small></article>
     <article class="dashboard-stat"><span class="stat-icon">🧬</span><span class="stat-label">Gesundheit</span><strong>–</strong><small>Aktuell zusammengeführt</small></article>
-    <article class="dashboard-stat"><span class="stat-icon">🌱</span><span class="stat-label">Jungtiere dieses Jahr</span><strong>–</strong><small>Nach Geburtsdatum</small></article>
     <article class="dashboard-stat"><span class="stat-icon">🔔</span><span class="stat-label">Offene Erinnerungen</span><strong>–</strong><small>Für kommende Termine</small></article>
   </div>
   <section class="dashboard-quick-access" aria-label="Alle Bereiche">
@@ -4771,12 +4770,9 @@ function updateTabaDashboard(){
   const stats=document.getElementById('dashboardStats'), birds=document.getElementById('dashboardBirds');
   if(!stats||!birds)return;
   const all=Array.isArray(pigeons)?pigeons:[];
-  const year=new Date().getFullYear();
-  const young=all.filter(p=>p.birth&&String(p.birth).slice(0,4)===String(year)).length;
   stats.innerHTML=
     '<article class="dashboard-stat dashboard-stat-link" role="link" tabindex="0" aria-label="Meine Tauben öffnen" onclick="showById(\'pigeons\')" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();showById(\'pigeons\')}"><span class="stat-icon">🕊</span><span class="stat-label">Tauben im Bestand</span><strong>'+all.length+'</strong><small>Meine Tauben öffnen ↗</small></article>'+
     '<article class="dashboard-stat dashboard-stat-link" role="link" tabindex="0" aria-label="Zucht und Gesundheit öffnen" onclick="showById(\'breeding\')" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();showById(\'breeding\')}"><span class="stat-icon">🧬</span><span class="stat-label">Gesundheit</span><strong id="dashboardPairsCount">–</strong><small>Zucht öffnen ↗</small></article>'+
-    '<article class="dashboard-stat dashboard-stat-link" role="link" tabindex="0" aria-label="Jungtiere in Meine Tauben ansehen" onclick="showById(\'pigeons\')" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();showById(\'pigeons\')}"><span class="stat-icon">🌱</span><span class="stat-label">Jungtiere dieses Jahr</span><strong>'+young+'</strong><small>Meine Tauben öffnen ↗</small></article>'+
     '<article class="dashboard-stat dashboard-stat-link" role="link" tabindex="0" aria-label="Termine öffnen" onclick="showById(\'eventsCalendar\')" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();showById(\'eventsCalendar\')}"><span class="stat-icon">🔔</span><span class="stat-label">Offene Erinnerungen</span><strong id="dashboardRemindersCount">–</strong><small>Termine öffnen ↗</small></article>'+
     '';
   const recent=all.slice(0,3);
