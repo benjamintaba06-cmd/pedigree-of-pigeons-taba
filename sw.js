@@ -17,11 +17,6 @@ self.addEventListener("fetch", event => {
   const request = event.request;
   const url = new URL(request.url);
   if (request.method !== "GET" || url.origin !== self.location.origin) return;
-
-  if (url.pathname.startsWith("/assets/taba-bg-part-")) {
-    event.respondWith(caches.match(request).then(cached => cached || fetch(request)));
-    return;
-  }
   if (url.pathname.startsWith("/functions/") || url.pathname.startsWith("/rest/")) return;
   if (request.mode === "navigate") {
     event.respondWith(fetch(request).then(response => {
