@@ -1518,8 +1518,6 @@ button.breeder-profile-back:focus-visible {
  .dashboard-market-grid{grid-template-columns:1fr}
 }
 
-
-
 /* Generationslabel: senkrecht links innerhalb der farbigen Generationsfläche */
 .pedigree-level{
   position:relative !important;
@@ -1603,8 +1601,6 @@ button.breeder-profile-back:focus-visible {
   font-size:15px !important;
   line-height:1.2 !important;
 }
-
-
 
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Cormorant+Garamond:wght@500;600;700&display=swap');
 :root{
@@ -1773,8 +1769,6 @@ hr{border-color:var(--taba-line)!important}
   *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}
 }
 
-
-
 .dashboard-hero{position:relative;overflow:hidden;display:grid;grid-template-columns:1.3fr .7fr;min-height:280px;padding:clamp(26px,4vw,48px);border-radius:24px;background:radial-gradient(circle at 84% 44%,rgba(190,164,103,.22),transparent 28%),linear-gradient(120deg,#102e27,#1b4a3b 68%,#285744);color:#fff;box-shadow:0 18px 45px rgba(18,53,41,.17)}
 .dashboard-hero-copy{position:relative;z-index:2;align-self:center;max-width:650px}.dashboard-eyebrow,.dashboard-kicker{font-size:9px;font-weight:700;letter-spacing:.19em;color:#bca36c}
 .dashboard-hero h2{margin:13px 0 10px;color:#fff;font:600 clamp(34px,4.4vw,56px)/.98 'Cormorant Garamond',Georgia,serif;max-width:570px}
@@ -1919,8 +1913,6 @@ footer a[href*="contact"],
 .taba-value-note{margin:13px 0 0;padding:11px 13px;border-left:3px solid #c6a96b;background:#f5f1e6;border-radius:0 9px 9px 0;color:#59675d;font-size:10px;line-height:1.55}
 @media(max-width:720px){.taba-value-grid{grid-template-columns:1fr}.taba-value-card{padding:13px}.taba-value-head h3{font-size:24px}}
 
-
-
 /* Fünf-Tage-Kacheln: klarer Kontrast, mehr Luft und ruhige Gold-Hervorhebung */
 #publicEventsList.calendar-five-grid{
   display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;
@@ -1952,8 +1944,6 @@ footer a[href*="contact"],
 @media(max-width:760px){#publicEventsList.calendar-five-grid{gap:7px!important;padding:3px 0!important}#publicEventsList .calendar-mini-day{padding:11px 7px!important;min-height:116px!important;gap:8px!important}#publicEventsList .calendar-mini-day>strong{font-size:10px!important}}
 @media(max-width:420px){#publicEventsList.calendar-five-grid{gap:5px!important}#publicEventsList .calendar-mini-day{padding:9px 5px!important;min-height:108px!important;border-radius:11px!important}#publicEventsList .calendar-mini-day>strong{font-size:9px!important}#publicEventsList .calendar-mini-day .calendar-mini-count{font-size:10px!important}}
 
-
-
 /* Persönliche Termine direkt über ihren Text bearbeiten */
 #publicEventsList .calendar-mini-entry.is-personal{display:block!important;min-width:0!important}
 #publicEventsList .calendar-mini-entry .calendar-personal-event{
@@ -1967,8 +1957,6 @@ footer a[href*="contact"],
  background:#f3e6c5!important;color:#173f34!important;outline:none!important;
 }
 #publicEventsList .calendar-mini-entry button{display:none!important}
-
-
 
 /* Termine als gut lesbare, flache chronologische Zeilen */
 #publicEventsList.calendar-five-grid{align-items:start!important;gap:10px!important}
@@ -1985,8 +1973,6 @@ footer a[href*="contact"],
 @media(max-width:760px){#publicEventsList .calendar-mini-day{padding:9px 6px!important}#publicEventsList .calendar-mini-entry .calendar-personal-event,#publicEventsList .calendar-mini-entry.is-community{font-size:10px!important}}
 @media(max-width:420px){#publicEventsList.calendar-five-grid{gap:6px!important}#publicEventsList .calendar-mini-day{padding:8px 5px!important}#publicEventsList .calendar-mini-entry time{min-width:30px!important;font-size:9px!important}#publicEventsList .calendar-mini-entry .calendar-personal-event,#publicEventsList .calendar-mini-entry.is-community{font-size:9px!important}}
 
-
-
 /* Heutiger Tag: dezenter goldener Rahmen */
 #publicEventsList .calendar-mini-day.is-today{
  border:1.5px solid #c9ad70!important;
@@ -1997,8 +1983,6 @@ footer a[href*="contact"],
 #publicEventsList .calendar-mini-day.is-today:focus-visible{
  border-color:#b89a5b!important;background:#fbf7ed!important;
 }
-
-
 
 :root{
  --taba-forest:#173D30;--taba-deep:#173D30;--taba-green:#789783;--taba-sage:#789783;
@@ -2152,8 +2136,6 @@ input:focus,select:focus,textarea:focus{border-color:var(--taba-sage);box-shadow
  .taba-main-nav *, .dashboard-bird{transition:none!important}
 }
 
-
-
 #pigeons{max-width:1180px;margin:0 auto}
 #pigeons>.pigeon-filter-toolbar,#pigeons>.pigeon-results-heading,#pigeons>#list{grid-column:2}
 #pigeons>.pigeon-filter-toolbar{min-width:0}
@@ -2217,8 +2199,6 @@ body.pigeon-profile-open{overflow:hidden}
 @media(max-width:760px){.pigeon-profile-grid{grid-template-columns:1fr}.pigeon-filter-selects{grid-template-columns:1fr 1fr}.pigeon-profile-card{grid-template-columns:76px minmax(0,1fr)}.pigeon-profile-card .bird{width:76px;height:88px}}
 @media(max-width:480px){.pigeon-wizard-step-indicators span{font-size:8px}.pigeon-wizard-actions button{min-width:0;flex:1}.pigeon-wizard-summary,.pigeon-profile-facts,.pigeon-profile-parents{grid-template-columns:1fr 1fr}.pigeon-profile-modal{padding:16px;border-radius:16px}.pigeon-profile-tabs button{padding:9px 10px}}
 
-
-
 .pedigree-view-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:10px 0 12px;padding:10px 12px;border:1px solid var(--taba-line);border-radius:12px;background:#fff}
 .pedigree-zoom-controls{display:flex;align-items:center;gap:6px}
 .pedigree-zoom-controls button,.pedigree-level-controls button{min-width:36px;min-height:36px;padding:7px 10px;border:1px solid var(--taba-line);border-radius:9px;background:#F0F3EF;color:var(--taba-forest);font-weight:700}
@@ -2238,8 +2218,6 @@ body.pigeon-profile-open{overflow:hidden}
  .pedigree-zoom-controls button{min-height:42px}
 }
 
-
-
 .breeding-subnav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;margin:16px 0;padding:9px;background:#E9EEE7;border:1px solid var(--taba-line);border-radius:14px}
 .breeding-subnav button{min-width:0;min-height:44px;padding:9px 10px;border-radius:10px;font-size:12px}
 .breeding-subnav button:not(.active){background:#fff;color:var(--taba-forest);border:1px solid #E1E7DF}
@@ -2248,9 +2226,6 @@ body.pigeon-profile-open{overflow:hidden}
 .breeding-panels>.taba-module-card{max-width:900px;width:100%;margin:0 auto 14px;padding:clamp(16px,2.4vw,25px);border:1px solid var(--taba-line);border-radius:16px;background:#fff}
 .breeding-panels>.taba-module-card h3{margin-top:0;color:var(--taba-forest)}
 @media(max-width:700px){.breeding-subnav{grid-template-columns:repeat(2,minmax(0,1fr))}.breeding-subnav button{font-size:11px}}
-
-
-
 
 #breeders>h2,#inbox>h2{font-size:clamp(25px,3vw,34px);color:var(--taba-forest)}
 #breeders>.sub{max-width:760px;line-height:1.55}
@@ -2283,9 +2258,6 @@ body.pigeon-profile-open{overflow:hidden}
  .marketplace-listing-card .bird{width:76px;height:86px;font-size:34px}
 }
 
-
-
-
 @media(max-width:900px){
   .taba-main-nav{gap:4px;padding-left:5px!important;padding-right:5px!important}
   .taba-main-nav .nav-group{flex:1 1 0;min-width:0}
@@ -2312,8 +2284,6 @@ body.pigeon-profile-open{overflow:hidden}
   .taba-main-nav .nav-more{flex-basis:28px}
   .taba-main-nav .nav-more summary{width:28px!important}
 }
-
-
 
 @media(max-width:900px){
   .taba-main-nav{
@@ -2365,8 +2335,6 @@ body.pigeon-profile-open{overflow:hidden}
     background:#F3F4EF!important;
   }
 }
-
-
 
 /* Auch auf breiten Tablets bleiben Zusatzfunktionen hinter dem Drei-Punkte-Menü. */
 @media(min-width:901px){
@@ -2420,8 +2388,6 @@ body.pigeon-profile-open{overflow:hidden}
   .taba-main-nav .nav-more-menu button:hover{background:var(--taba-paper)!important}
 }
 
-
-
 footer nav.footer-legal-nav .footer-contact-link,
 footer nav.footer-legal-nav .footer-contact-link:hover,
 footer nav.footer-legal-nav .footer-contact-link:active,
@@ -2435,13 +2401,9 @@ footer nav.footer-legal-nav .footer-contact-link:focus-visible{
   font:500 11px/1.3 inherit!important;text-decoration:none!important;
 }
 
-
-
-  /* Verhindert die auffällige blaue Browser-Markierung bei versehentlicher Textauswahl. */
+/* Verhindert die auffällige blaue Browser-Markierung bei versehentlicher Textauswahl. */
   ::selection { background: transparent !important; color: inherit !important; }
   ::-moz-selection { background: transparent !important; color: inherit !important; }
-
-
 
 .qr-input-row{display:flex;align-items:stretch;gap:8px;width:100%;margin:6px 0 12px}
 .qr-input-row>input,.qr-input-row>select{flex:1;min-width:0;margin:0}
@@ -2456,8 +2418,6 @@ footer nav.footer-legal-nav .footer-contact-link:focus-visible{
 #qrScannerStatus{min-height:24px}
 @media(max-width:520px){.qr-input-row{flex-wrap:wrap}.qr-scan-button{width:100%}}
 
-
-
 .pigeon-qr-card{position:fixed;inset:0;z-index:100000;background:rgba(10,25,20,.78);display:none;align-items:center;justify-content:center;padding:16px}
 .pigeon-qr-card.open{display:flex}
 .pigeon-qr-sheet{width:min(420px,100%);background:#fff;color:#203d34;border-radius:18px;padding:22px;text-align:center;box-shadow:0 18px 55px rgba(0,0,0,.25)}
@@ -2467,217 +2427,3 @@ footer nav.footer-legal-nav .footer-contact-link:focus-visible{
 .pigeon-qr-actions{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px}
 .pigeon-qr-actions button{padding:10px 14px;border:0;border-radius:9px;cursor:pointer}
 @media print{body.qr-printing>*:not(#pigeonQrOverlay){display:none!important}#pigeonQrOverlay{display:flex!important;position:static;background:#fff;padding:0}.pigeon-qr-sheet{box-shadow:none;margin:0 auto}}
-
-
-
-/* Nur die Kachel-Hintergründe ändern: Schrift, Schriftfarben und Typografie bleiben unangetastet. */
-html body .dashboard-community-actions button.dashboard-community-action{
-  background-color:#dce8c5 !important;
-  background-image:
-    radial-gradient(ellipse at 18% 18%,rgba(255,255,255,.52) 0%,rgba(255,255,255,0) 48%),
-    radial-gradient(ellipse at 82% 86%,rgba(239,195,103,.30) 0%,rgba(239,195,103,0) 52%),
-    linear-gradient(108deg,#bce8c9 0%,#cde5b5 25%,#dce1a5 50%,#e9d18c 76%,#f0ca7d 100%) !important;
-  background-size:100% 100% !important;
-  transition:background-image .3s ease,background-color .3s ease,box-shadow .3s ease,transform .18s ease !important;
-}
-html body .dashboard-community-actions button.dashboard-community-action:hover,
-html body .dashboard-community-actions button.dashboard-community-action:focus-visible{
-  background-image:
-    radial-gradient(ellipse at 22% 25%,rgba(255,255,255,.72) 0%,rgba(255,255,255,0) 58%),
-    radial-gradient(ellipse at 78% 78%,rgba(239,190,83,.48) 0%,rgba(239,190,83,0) 62%),
-    linear-gradient(108deg,#a8dfb8 0%,#c4e1aa 24%,#d8dc9a 50%,#e8c879 76%,#efbd68 100%) !important;
-  box-shadow:inset 0 2px 3px rgba(255,255,255,.78),inset 0 -3px 8px rgba(130,100,42,.13),0 9px 22px rgba(116,88,34,.18) !important;
-}
-html body .dashboard-community-actions button.dashboard-community-action:active{
-  background-image:
-    radial-gradient(ellipse at 24% 22%,rgba(255,255,255,.64) 0%,transparent 56%),
-    radial-gradient(ellipse at 80% 80%,rgba(238,181,64,.55) 0%,transparent 64%),
-    linear-gradient(108deg,#94d5a6 0%,#bed68f 26%,#d7d28a 52%,#e4bb68 78%,#eab65d 100%) !important;
-}
-
-
-
-/* Der Kontakt-Button ist bewusst ein neutraler Textlink, kein Aktionsbutton. */
-footer nav.footer-legal-nav button.footer-contact-link,
-footer nav.footer-legal-nav button.footer-contact-link:hover,
-footer nav.footer-legal-nav button.footer-contact-link:active,
-footer nav.footer-legal-nav button.footer-contact-link:focus,
-footer nav.footer-legal-nav button.footer-contact-link:focus-visible {
-  appearance:none!important;
-  -webkit-appearance:none!important;
-  display:inline-flex!important;
-  align-items:center!important;
-  justify-content:center!important;
-  min-height:0!important;
-  width:auto!important;
-  margin:0!important;
-  padding:2px 9px!important;
-  border:0!important;
-  border-radius:0!important;
-  background:transparent!important;
-  background-color:transparent!important;
-  color:var(--taba-muted,#6d7b72)!important;
-  font:500 11px/1.3 "DM Sans","Segoe UI",Arial,sans-serif!important;
-  box-shadow:none!important;
-  text-decoration:none!important;
-  text-transform:none!important;
-  transform:none!important;
-  filter:none!important;
-}
-footer nav.footer-legal-nav button.footer-contact-link:hover,
-footer nav.footer-legal-nav button.footer-contact-link:active,
-footer nav.footer-legal-nav button.footer-contact-link:focus-visible {
-  background:transparent!important;
-  background-color:transparent!important;
-  color:var(--taba-muted,#6d7b72)!important;
-  box-shadow:none!important;
-}
-
-
-
-/* Admin-Verwaltung: gleiche Pillenform und Typografie wie die Admin-Kontomarkierung, in Gold. */
-#tabaAdminShortcut {
-  max-width:1180px!important;
-  margin:8px auto!important;
-  padding:0 18px!important;
-  text-align:left!important;
-}
-#tabaAdminShortcut a,
-#tabaAdminShortcut a:visited,
-#tabaAdminShortcut a:hover,
-#tabaAdminShortcut a:focus,
-#tabaAdminShortcut a:focus-visible,
-#tabaAdminShortcut a:active {
-  appearance:none!important;
-  -webkit-appearance:none!important;
-  display:inline-flex!important;
-  align-items:center!important;
-  justify-content:center!important;
-  box-sizing:border-box!important;
-  height:38px!important;
-  min-height:38px!important;
-  margin:0!important;
-  padding:6px 11px!important;
-  border:1px solid #D6B77A!important;
-  border-radius:20px!important;
-  background:#D6B77A!important;
-  background-color:#D6B77A!important;
-  color:#173D30!important;
-  font-family:"DM Sans","Segoe UI",Arial,sans-serif!important;
-  font-size:12px!important;
-  font-weight:700!important;
-  letter-spacing:.4px!important;
-  line-height:1.2!important;
-  text-decoration:none!important;
-  text-transform:none!important;
-  box-shadow:none!important;
-  text-shadow:none!important;
-  transform:none!important;
-}
-#tabaAdminShortcut a:hover,
-#tabaAdminShortcut a:focus-visible {
-  background:#E2C991!important;
-  background-color:#E2C991!important;
-  border-color:#E2C991!important;
-  color:#173D30!important;
-  outline:2px solid rgba(214,183,122,.35)!important;
-  outline-offset:2px!important;
-}
-
-
-
-/* Die Anzahl aktiver Zuchtpaare steht bereits in der Kennzahlenzeile. */
-.dashboard-activity-panel > .dashboard-duplicate-breeding-head,
-.dashboard-activity-panel > .dashboard-duplicate-breeding-list,
-.dashboard-activity-panel > .dashboard-upcoming-subhead {
-  display:none!important;
-}
-.dashboard-activity-panel > .dashboard-calendar-head {
-  margin-top:0!important;
-}
-
-
-
-/* Der obere Auswahlbereich übernimmt die hochwertige grüne Gestaltung des bisherigen Leerzustands. */
-#pedigree > .card:first-of-type{
-  padding:clamp(18px,2.5vw,28px)!important;
-  border:1px solid #b99a59!important;
-  border-radius:20px!important;
-  background:linear-gradient(125deg,#153b32 0%,#1d4b3b 58%,#285b49 100%)!important;
-  color:#fff!important;
-  box-shadow:0 12px 30px rgba(21,59,50,.12)!important;
-}
-#pedigree > .card:first-of-type > label,
-#pedigree > .card:first-of-type .pedigree-toolbar > label{
-  color:#e4d3a8!important;
-  font-weight:750!important;
-  letter-spacing:.07em!important;
-  text-transform:uppercase!important;
-}
-#pedigree > .card:first-of-type .sub,
-#pedigree > .card:first-of-type .pedigree-view-toolbar .sub{
-  color:rgba(255,255,255,.78)!important;
-}
-#pedigree > .card:first-of-type .qr-input-row{
-  display:flex!important;
-  flex-wrap:wrap!important;
-  gap:10px!important;
-  align-items:stretch!important;
-}
-#pedigree > .card:first-of-type #selected{
-  flex:1 1 260px!important;
-  min-width:0!important;
-  min-height:48px!important;
-  border:1px solid rgba(214,183,122,.65)!important;
-  border-radius:12px!important;
-  background:#fff!important;
-  color:#26332c!important;
-}
-#pedigree > .card:first-of-type .qr-scan-button,
-#pedigree > .card:first-of-type .pedigree-start-add{
-  min-height:48px!important;
-  padding:11px 16px!important;
-  border:1px solid #d6b77a!important;
-  border-radius:12px!important;
-  background:#d6b77a!important;
-  color:#173d30!important;
-  font-weight:750!important;
-  white-space:nowrap!important;
-  box-shadow:none!important;
-}
-#pedigree > .card:first-of-type .pedigree-toolbar,
-#pedigree > .card:first-of-type .pedigree-view-toolbar{
-  margin-top:14px!important;
-  padding:13px 15px!important;
-  border:1px solid rgba(255,255,255,.16)!important;
-  border-radius:14px!important;
-  background:rgba(255,255,255,.09)!important;
-}
-#pedigree > .card:first-of-type .pedigree-toolbar select{
-  min-height:42px!important;
-  border:1px solid rgba(214,183,122,.5)!important;
-  border-radius:10px!important;
-  background:#fff!important;
-  color:#26332c!important;
-}
-#pedigree > .card:first-of-type .pedigree-zoom-controls button{
-  min-height:42px!important;
-  border:1px solid #d6b77a!important;
-  border-radius:10px!important;
-  background:#d6b77a!important;
-  color:#173d30!important;
-}
-#pedigree > .card:first-of-type .pedigree-zoom-controls span{
-  color:#fff!important;
-}
-#pedigree > .card:first-of-type > #treeview:empty{display:none!important}
-#pedigree > .card:first-of-type .pedigree-analysis-card,
-#pedigree > .card:first-of-type > .card{
-  background:#fff!important;
-  color:#26332c!important;
-  border-color:#e7e4d9!important;
-}
-@media(max-width:600px){
-  #pedigree > .card:first-of-type .pedigree-start-row>*{flex:1 1 100%!important;width:100%!important}
-  #pedigree > .card:first-of-type .pedigree-view-toolbar{display:flex;flex-direction:column;align-items:flex-start;gap:10px}
-}
