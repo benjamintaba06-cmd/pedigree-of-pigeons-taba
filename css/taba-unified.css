@@ -34,10 +34,10 @@ footer nav.footer-legal-nav button.footer-contact-link:focus-visible {
   display:inline-flex!important;
   align-items:center!important;
   justify-content:center!important;
-  min-height:0!important;
+  min-height:44px!important;
   width:auto!important;
   margin:0!important;
-  padding:2px 9px!important;
+  padding:12px 9px!important;
   border:0!important;
   border-radius:0!important;
   background:transparent!important;
