@@ -2490,7 +2490,7 @@ footer nav.footer-legal-nav .footer-contact-link:focus-visible{
       tabindex="0" aria-label="Mitgliederstatistik anzeigen" aria-expanded="false"
       title="Mitgliederstatistik anzeigen" onclick="toggleMemberStats()"
       onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleMemberStats();}"></span>
-    <img src="hinterlaender-hof-logo.jpg_1.jpg"
+    <img src="hinterlaender-hof-logo.jpg_1.jpg" alt="TABA-Logo"
          alt="Benjamin TABA – Hinterländer Hof">
   </div>
 </header>
@@ -4073,7 +4073,7 @@ async function addPigeon(){
 }
 
 function esc(s){
- return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 }
 
 async function refreshLoggedInXp(){
