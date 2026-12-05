@@ -2391,3 +2391,13 @@ footer nav.footer-legal-nav .footer-contact-link:focus-visible{
 .pigeon-qr-actions{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px}
 .pigeon-qr-actions button{padding:10px 14px;border:0;border-radius:9px;cursor:pointer}
 @media print{body.qr-printing>*:not(#pigeonQrOverlay){display:none!important}#pigeonQrOverlay{display:flex!important;position:static;background:#fff;padding:0}.pigeon-qr-sheet{box-shadow:none;margin:0 auto}}
+
+
+/* Taubenprofil: alle Informationen in einer durchgehenden, scrollbareren Akte statt Reitern. */
+.pigeon-profile-modal{max-height:90vh;overflow-y:auto;overscroll-behavior:contain}
+.pigeon-profile-section{margin:18px 0 0;padding:16px 0 0;border-top:1px solid var(--taba-line)}
+.pigeon-profile-section>h3{margin:0 0 12px;color:var(--taba-forest);font-size:17px}
+.pigeon-profile-section>h4{margin:14px 0 6px;color:var(--taba-forest);font-size:13px}
+.pigeon-profile-section>.action{margin-top:12px}
+.pigeon-profile-section .pigeon-profile-large-photo{max-height:280px}
+@media(max-width:480px){.pigeon-profile-modal{max-height:92vh}.pigeon-profile-section{margin-top:14px;padding-top:13px}.pigeon-profile-section>h3{font-size:16px}}

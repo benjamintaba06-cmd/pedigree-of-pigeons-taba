@@ -2018,67 +2018,69 @@ function openPigeonProfile(id){
   if(!overlay||!bird)return;
   overlay.classList.remove('hidden');
   document.body.classList.add('pigeon-profile-open');
-  renderPigeonProfileTab(bird,'overview');
+  renderPigeonProfileTab(bird,'all');
 }
 function closePigeonProfile(){
   document.getElementById('pigeonProfileOverlay')?.classList.add('hidden');
   document.body.classList.remove('pigeon-profile-open');
 }
-function switchPigeonProfileTab(id,tab){
-  const bird=pigeons.find(p=>String(p.id)===String(id));
-  if(bird)renderPigeonProfileTab(bird,tab);
-}
 let pigeonProfileRequestId=0;
-async function renderPigeonProfileTab(bird,tab){
+async function renderPigeonProfileTab(bird){
   const profileRequest=++pigeonProfileRequestId;
   const host=document.getElementById('pigeonProfileContent');if(!host)return;
   const title=document.getElementById('pigeonProfileTitle');
   if(title)title.textContent=bird.name||bird.ring||'Taubenprofil';
-  const tabs=[['overview','Übersicht'],['pedigree','Abstammung'],['breeding','Zucht'],['health','Gesundheit'],['performance','Flugleistung'],['images','Bilder']];
+  host.innerHTML='<p class="sub">Alle Informationen werden geladen …</p>';
   const sex=bird.sex==='male'?'Täuber':bird.sex==='female'?'Täubin':'Unbekannt';
-  const date=bird.birth?new Date(String(bird.birth).slice(0,10)+'T12:00:00').toLocaleDateString('de-DE',{month:'long',year:'numeric'}):'Nicht angegeben';
-  let body='';
-  if(tab==='overview'){
-    body='<div class="pigeon-profile-facts">'+[
-      ['Ringnummer',bird.ring||'–'],['Name',bird.name||'Ohne Namen'],['Geschlecht',sex],['Geburtsdatum',date],['Rasse',bird.breed||'Nicht angegeben'],['Farbe',bird.color||'Nicht angegeben']
-    ].map(row=>'<div><small>'+esc(row[0])+'</small><strong>'+esc(row[1])+'</strong></div>').join('')+'</div>'+
-    '<div class="pigeon-profile-notes"><h4>Notizen</h4><p>'+esc(bird.notes||'Keine Notizen hinterlegt.')+'</p></div>';
-  }else if(tab==='pedigree'){
-    const father=pigeons.find(p=>String(p.id)===String(bird.father));
-    const mother=pigeons.find(p=>String(p.id)===String(bird.mother));
-    const parentLabel=(p,id,kind)=>id?(p?esc(p.ring)+(p.name?' · '+esc(p.name):''):'Hinterlegt, nicht im eigenen Bestand'):'Noch nicht zugeordnet';
-    const descendants=pigeons.filter(p=>String(p.father)===String(bird.id)||String(p.mother)===String(bird.id));
-    body='<div class="pigeon-profile-parents"><article><small>VATER</small><strong>'+(bird.father?parentLabel(father,bird.father,'Vater'):'Noch nicht zugeordnet')+'</strong></article><article><small>MUTTER</small><strong>'+(bird.mother?parentLabel(mother,bird.mother,'Mutter'):'Noch nicht zugeordnet')+'</strong></article></div>'+
-      '<h4>Nachkommen</h4>'+(descendants.length?descendants.map(p=>'<div class="pigeon-profile-record"><strong>'+esc(p.ring)+'</strong><span>'+esc(p.name||'Ohne Namen')+'</span></div>').join(''):'<p class="sub">Für diese Taube sind noch keine Nachkommen im eigenen Bestand verknüpft.</p>')+
-      '<button type="button" class="action" onclick="openPigeonPedigree(&#39;'+esc(bird.id)+'&#39;)">Vollständigen Stammbaum öffnen</button>';
-  }else if(tab==='health'||tab==='performance'){
-    const {data:authData,error:authError}=await supabaseClient.auth.getUser();
-    if(authError||!authData?.user){body='<p class="sub">Bitte melde dich erneut an.</p>';}
-    else if(tab==='health'){
-      const {data,error}=await supabaseClient.from('taba_pigeon_health').select('record_date,weight_grams,record_type,notes').eq('owner_id',authData.user.id).eq('pigeon_id',bird.id).order('record_date',{ascending:false}).limit(100);
-      body=error?'<p class="sub">Die Gesundheitsakte konnte nicht geladen werden.</p>':(data||[]).length?(data||[]).map(row=>'<div class="pigeon-profile-record"><strong>'+new Date(row.record_date+'T12:00:00').toLocaleDateString('de-DE')+' · '+esc(row.record_type||'Eintrag')+'</strong><span>'+(row.weight_grams?Number(row.weight_grams).toLocaleString('de-DE')+' g · ':'')+esc(row.notes||'')+'</span></div>').join(''):'<p class="sub">Noch keine Gesundheitseinträge vorhanden.</p>';
-    }else{
-      const {data,error}=await supabaseClient.from('taba_flight_results').select('flight_date,distance_km,duration_minutes,placement,notes').eq('owner_id',authData.user.id).eq('pigeon_id',bird.id).order('flight_date',{ascending:false}).limit(100);
-      body=error?'<p class="sub">Die Flugleistungen konnten nicht geladen werden.</p>':(data||[]).length?(data||[]).map(row=>'<div class="pigeon-profile-record"><strong>'+new Date(row.flight_date+'T12:00:00').toLocaleDateString('de-DE')+'</strong><span>'+esc(row.distance_km??'–')+' km · '+esc(row.duration_minutes??'–')+' Min. · Platz '+esc(row.placement??'–')+'<br>'+esc(row.notes||'')+'</span></div>').join(''):'<p class="sub">Noch keine Flugleistungen vorhanden.</p>';
-    }
-  }else if(tab==='breeding'){
-    const {data:authData,error:authError}=await supabaseClient.auth.getUser();
-    if(authError||!authData?.user){body='<p class="sub">Bitte melde dich erneut an.</p>';}
-    else{
-      const {data,error}=await supabaseClient.from('taba_breeding_pairs').select('male_id,female_id,pair_date,status,note').eq('owner_id',authData.user.id).or('male_id.eq.'+bird.id+',female_id.eq.'+bird.id).order('pair_date',{ascending:false}).limit(30);
-      body=error?'<p class="sub">Die Zuchtinformationen konnten nicht geladen werden.</p>':(data||[]).length?(data||[]).map(pair=>{
-        const partnerId=String(pair.male_id)===String(bird.id)?pair.female_id:pair.male_id;
-        const partner=pigeons.find(p=>String(p.id)===String(partnerId));
-        return '<div class="pigeon-profile-record"><strong>'+(partner?esc(partner.ring)+(partner.name?' · '+esc(partner.name):''):'Zuchtpartner nicht im eigenen Bestand')+'</strong><span>'+(pair.status==='active'?'Aktives Zuchtpaar':'Zuchtpaar')+(pair.pair_date?' · '+new Date(pair.pair_date+'T12:00:00').toLocaleDateString('de-DE'):'')+(pair.note?' · '+esc(pair.note):'')+'</span></div>';
-      }).join(''):'<p class="sub">Für diese Taube ist noch kein Zuchtpaar dokumentiert.</p>';
-    }
-  }else if(tab==='images'){
-    body=bird.photo_url?'<img class="pigeon-profile-large-photo" src="'+esc(bird.photo_url)+'" alt="Foto '+esc(bird.ring)+'">':'<p class="sub">Für diese Taube ist noch kein Foto hinterlegt.</p>';
-    body+='<button type="button" class="action" onclick="changePigeonPhoto(&#39;'+esc(bird.id)+'&#39;)">📷 Foto hinzufügen oder ändern</button>';
+  const date=bird.birth?new Date(String(bird.birth).slice(0,10)+'T12:00:00').toLocaleDateString('de-DE'):'Nicht angegeben';
+  const father=pigeons.find(p=>String(p.id)===String(bird.father));
+  const mother=pigeons.find(p=>String(p.id)===String(bird.mother));
+  const parentLabel=(parent,id)=>id?(parent?esc(parent.ring)+(parent.name?' · '+esc(parent.name):''):'Hinterlegt, nicht im eigenen Bestand'):'Noch nicht zugeordnet';
+  const descendants=pigeons.filter(p=>String(p.father)===String(bird.id)||String(p.mother)===String(bird.id));
+  let health=[],flights=[],pairs=[],loadError='';
+  const {data:authData,error:authError}=await supabaseClient.auth.getUser();
+  if(authError||!authData?.user){
+    loadError='Bitte melde dich erneut an, um Gesundheits-, Zucht- und Leistungsdaten zu sehen.';
+  }else{
+    const owner=authData.user.id;
+    const results=await Promise.all([
+      supabaseClient.from('taba_pigeon_health').select('record_date,weight_grams,record_type,notes').eq('owner_id',owner).eq('pigeon_id',bird.id).order('record_date',{ascending:false}).limit(100),
+      supabaseClient.from('taba_flight_results').select('flight_date,distance_km,duration_minutes,placement,notes').eq('owner_id',owner).eq('pigeon_id',bird.id).order('flight_date',{ascending:false}).limit(100),
+      supabaseClient.from('taba_breeding_pairs').select('male_id,female_id,pair_date,status,note').eq('owner_id',owner).or('male_id.eq.'+bird.id+',female_id.eq.'+bird.id).order('pair_date',{ascending:false}).limit(30)
+    ]);
+    if(results[0].error||results[1].error||results[2].error)loadError='Einige Zusatzdaten konnten nicht geladen werden. Bitte versuche es später erneut.';
+    health=results[0].data||[];
+    flights=results[1].data||[];
+    pairs=results[2].data||[];
   }
   if(profileRequest!==pigeonProfileRequestId)return;
-  host.innerHTML='<div class="pigeon-profile-tabs">'+tabs.map(item=>'<button type="button" class="'+(item[0]===tab?'active':'')+'" onclick="switchPigeonProfileTab(&#39;'+esc(bird.id)+'&#39;,&#39;'+item[0]+'&#39;)">'+item[1]+'</button>').join('')+'</div>'+
-    '<div class="pigeon-profile-tab-content">'+body+'</div>';
+  const fact=(label,value)=>'<div><small>'+esc(label)+'</small><strong>'+esc(String(value??'Nicht angegeben'))+'</strong></div>';
+  const record=(heading,detail)=>'<div class="pigeon-profile-record"><strong>'+heading+'</strong><span>'+detail+'</span></div>';
+  const healthHtml=health.length?health.map(row=>record(
+    new Date(row.record_date+'T12:00:00').toLocaleDateString('de-DE')+' · '+esc(row.record_type||'Gesundheitseintrag'),
+    (row.weight_grams?Number(row.weight_grams).toLocaleString('de-DE')+' g · ':'')+esc(row.notes||'Keine Notiz')
+  )).join(''):'<p class="sub">Noch keine Gesundheits- oder Gewichtseinträge vorhanden.</p>';
+  const flightHtml=flights.length?flights.map(row=>record(
+    new Date(row.flight_date+'T12:00:00').toLocaleDateString('de-DE'),
+    esc(row.distance_km??'–')+' km · '+esc(row.duration_minutes??'–')+' Min. · Platz '+esc(row.placement??'–')+(row.notes?' · '+esc(row.notes):'')
+  )).join(''):'<p class="sub">Noch keine Flugleistungen dokumentiert.</p>';
+  const breedingHtml=pairs.length?pairs.map(pair=>{
+    const partnerId=String(pair.male_id)===String(bird.id)?pair.female_id:pair.male_id;
+    const partner=pigeons.find(p=>String(p.id)===String(partnerId));
+    const partnerName=partner?esc(partner.ring)+(partner.name?' · '+esc(partner.name):''):'Zuchtpartner nicht im eigenen Bestand';
+    return record(partnerName,(pair.status==='active'?'Aktives Zuchtpaar':'Zuchtpaar')+(pair.pair_date?' · '+new Date(pair.pair_date+'T12:00:00').toLocaleDateString('de-DE'):'')+(pair.note?' · '+esc(pair.note):''));
+  }).join(''):'<p class="sub">Für diese Taube ist noch kein Zuchtpaar dokumentiert.</p>';
+  const descendantsHtml=descendants.length?descendants.map(p=>record(esc(p.ring),esc(p.name||'Ohne Namen')+' · '+(p.sex==='male'?'Täuber':p.sex==='female'?'Täubin':'Geschlecht unbekannt'))).join(''):'<p class="sub">Keine Nachkommen im eigenen Bestand verknüpft.</p>';
+  host.innerHTML=
+    (bird.photo_url?'<img class="pigeon-profile-large-photo" src="'+esc(bird.photo_url)+'" alt="Foto '+esc(bird.ring)+'">':'')+
+    '<section class="pigeon-profile-section"><h3>Stammdaten</h3><div class="pigeon-profile-facts">'+[
+      fact('Ringnummer',bird.ring||'–'),fact('Name',bird.name||'Ohne Namen'),fact('Geschlecht',sex),fact('Geburtsdatum',date),fact('Rasse',bird.breed||'Nicht angegeben'),fact('Farbe',bird.color||'Nicht angegeben')
+    ].join('')+'</div><div class="pigeon-profile-notes"><h4>Notizen</h4><p>'+esc(bird.notes||'Keine Notizen hinterlegt.')+'</p></div><button type="button" class="action" onclick="changePigeonPhoto(&#39;'+esc(bird.id)+'&#39;)">📷 Foto hinzufügen oder ändern</button></section>'+
+    '<section class="pigeon-profile-section"><h3>Abstammung</h3><div class="pigeon-profile-parents"><article><small>VATER</small><strong>'+parentLabel(father,bird.father)+'</strong></article><article><small>MUTTER</small><strong>'+parentLabel(mother,bird.mother)+'</strong></article></div><h4>Nachkommen</h4>'+descendantsHtml+'<button type="button" class="action" onclick="openPigeonPedigree(&#39;'+esc(bird.id)+'&#39;)">🌳 Vollständigen Stammbaum öffnen</button></section>'+
+    '<section class="pigeon-profile-section"><h3>Zuchtpartner und Paarungen</h3>'+breedingHtml+'</section>'+
+    '<section class="pigeon-profile-section"><h3>Gesundheit und Gewicht</h3>'+healthHtml+'</section>'+
+    '<section class="pigeon-profile-section"><h3>Flugleistungen</h3>'+flightHtml+'</section>'+
+    (loadError?'<p class="sub" role="status">'+esc(loadError)+'</p>':'');
 }
 function openPigeonPedigree(id){
   closePigeonProfile();
