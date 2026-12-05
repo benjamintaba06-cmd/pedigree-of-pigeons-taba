@@ -535,3 +535,29 @@ html body footer nav.footer-legal-nav button:focus-visible{
   html body footer nav.footer-legal-nav a,
   html body footer nav.footer-legal-nav button{padding:6px 9px !important;font-size:11px !important}
 }
+
+
+/* Dashboard: nur drei Kennzahlen; Sammlung und Benachrichtigungen auf gleicher Höhe. */
+html body #dashboardStats.dashboard-stats{
+  grid-template-columns:repeat(3,minmax(0,1fr)) !important;
+}
+html body .dashboard-main-grid.dashboard-overview-grid{
+  align-items:stretch !important;
+}
+html body .dashboard-main-grid.dashboard-overview-grid > .dashboard-panel{
+  align-self:stretch !important;
+  height:100% !important;
+  box-sizing:border-box !important;
+}
+html body .dashboard-main-grid.dashboard-overview-grid > .dashboard-notifications-panel{
+  display:flex !important;
+  flex-direction:column !important;
+}
+html body .dashboard-main-grid.dashboard-overview-grid > .dashboard-notifications-panel > .dashboard-notification-preview{
+  flex:1 1 auto !important;
+}
+@media(max-width:620px){
+  html body #dashboardStats.dashboard-stats{
+    grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+  }
+}
