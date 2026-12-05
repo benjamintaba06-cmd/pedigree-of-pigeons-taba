@@ -1,5 +1,5 @@
-const CACHE_NAME = "taba-shell-v7";
-const APP_SHELL = ["/", "/manifest.webmanifest", "/icons/icon.svg", "/icons/icon-192.png", "/assets/taba-bg-part-01.bin", "/assets/taba-bg-part-02.bin", "/assets/taba-bg-part-03.bin", "/assets/taba-bg-part-04.bin"];
+const CACHE_NAME = "taba-shell-v8";
+const APP_SHELL = ["/", "/manifest.webmanifest", "/icons/icon.svg", "/icons/icon-192.png"];
 
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(APP_SHELL)));
