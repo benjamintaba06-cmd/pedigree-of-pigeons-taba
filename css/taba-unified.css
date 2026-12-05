@@ -1,0 +1,169 @@
+/* Vom Nutzer bereitgestelltes TABA-Goldmotiv als Seitenhintergrund. */
+html,body{min-height:100%}
+body{
+  background-color:#f5ead5 !important;
+  background-image:linear-gradient(rgba(255,250,238,.18),rgba(255,250,238,.18)) !important;
+  background-position:center center !important;
+  background-size:cover !important;
+  background-repeat:no-repeat !important;
+  background-attachment:fixed !important;
+}
+body::before{content:none !important;display:none !important}
+/* Kacheln: helle, gut erkennbare Tönung – erzwungen auch gegenüber allgemeinen Button-Regeln. */
+html body .dashboard-community-actions .dashboard-community-action{
+  background-color:#dce8c5 !important;
+  background-image:linear-gradient(112deg,#c7ebd1 0%,#dce8b9 42%,#ead08b 76%,#f0c978 100%) !important;
+  color:#173d30 !important;
+  border:1px solid #b39451 !important;
+  box-shadow:inset 0 2px 2px rgba(255,255,255,.92),inset 0 -3px 7px rgba(130,100,42,.16),0 5px 15px rgba(80,91,55,.12) !important;
+  transition:background .28s ease,transform .18s ease,box-shadow .22s ease,border-color .22s ease !important;
+}
+html body .dashboard-community-actions .dashboard-community-action strong{color:#173d30 !important}
+html body .dashboard-community-actions .dashboard-community-action small{color:#59451d !important}
+html body .dashboard-community-actions .dashboard-community-action:hover,
+html body .dashboard-community-actions .dashboard-community-action:focus-visible{
+  background-image:linear-gradient(112deg,#a8dfb8 0%,#d2df9e 42%,#e5c36f 76%,#edbb5f 100%) !important;
+  border-color:#967637 !important;
+  box-shadow:inset 0 2px 2px rgba(255,255,255,.85),inset 0 -3px 7px rgba(130,100,42,.20),0 10px 24px rgba(116,88,34,.22) !important;
+}
+html body .dashboard-community-actions .dashboard-community-action:active{
+  background-image:linear-gradient(112deg,#83d39d 0%,#c6d786 42%,#dcb65c 76%,#e4ad43 100%) !important;
+  transform:translateY(1px) scale(.985) !important;
+  box-shadow:inset 0 4px 10px rgba(73,78,43,.22),0 1px 3px rgba(73,78,43,.12) !important;
+  border-color:#876525 !important;
+}
+html body .dashboard-community-actions .dashboard-community-action .dashboard-community-message-icon{
+  background:rgba(255,255,255,.82) !important;
+}
+@media(prefers-reduced-motion:reduce){.dashboard-community-action{transition:none !important}}
+
+
+/* TABA Lesbarkeit: Navigation, Gemeinschaft und zuletzt hinzugefügte Tauben */
+html body nav,
+html body .taba-main-nav,
+html body .taba-main-nav .nav-group,
+html body .taba-main-nav .nav-group-links,
+html body .taba-main-nav .nav-more-menu {
+  background:#fff !important;
+}
+html body .taba-main-nav .nav-group-links button,
+html body .taba-main-nav .nav-more-menu button {
+  background:#fff !important;
+  color:#263a32 !important;
+  border:1px solid #e2e8e3 !important;
+}
+html body .taba-main-nav .nav-group-links button:hover,
+html body .taba-main-nav .nav-more-menu button:hover,
+html body .taba-main-nav .nav-more-menu button:focus-visible {
+  background:#f4f7f4 !important;
+  color:#173f34 !important;
+}
+html body .taba-main-nav .nav-group-links button.active {
+  background:#fff !important;
+  color:#173f34 !important;
+  border-color:#c6a96b !important;
+  box-shadow:inset 0 -2px 0 #c6a96b !important;
+}
+html body .nav-more-menu {
+  background:#fff !important;
+  border-color:#dfe6e0 !important;
+}
+html body #notificationsPage .community-feed,
+html body #notificationsPage #communityPosts,
+html body #notificationsPage #notificationList,
+html body #breeders .breeder-panel,
+html body #inbox .inbox-panel {
+  color:#20332e !important;
+}
+html body .community-post,
+html body .community-composer,
+html body .breeder-card,
+html body #notificationsPage .notification-card,
+html body #notificationsPage .notification-item,
+html body #notificationsPage .community-feed > div,
+html body #breeders .breeder-panel .card,
+html body #inbox .card {
+  background:#fff !important;
+  color:#20332e !important;
+  border-color:#dce5de !important;
+}
+html body .community-post :is(h1,h2,h3,h4,strong,b,p,small,span,label),
+html body .community-composer :is(h1,h2,h3,h4,strong,b,p,small,span,label),
+html body .breeder-card :is(h1,h2,h3,h4,strong,b,p,small,span,label),
+html body #notificationsPage .community-feed :is(h1,h2,h3,h4,strong,b,p,small,span,label),
+html body #breeders .breeder-panel :is(h1,h2,h3,h4,strong,b,p,small,span,label),
+html body #inbox .card :is(h1,h2,h3,h4,strong,b,p,small,span,label) {
+  color:#20332e !important;
+}
+html body #notificationsPage input,
+html body #notificationsPage textarea,
+html body #notificationsPage select,
+html body #breeders input,
+html body #breeders textarea,
+html body #breeders select,
+html body #inbox input,
+html body #inbox textarea,
+html body #inbox select,
+html body .community-composer input,
+html body .community-composer textarea,
+html body .community-composer select {
+  background:#fff !important;
+  color:#20332e !important;
+  border:1px solid #b9c8bd !important;
+}
+html body #notificationsPage input::placeholder,
+html body #notificationsPage textarea::placeholder,
+html body #breeders input::placeholder,
+html body #inbox input::placeholder,
+html body #inbox textarea::placeholder {
+  color:#66766d !important;
+  opacity:1 !important;
+}
+html body .dashboard-bird-copy {
+  background:#fff !important;
+}
+html body .dashboard-bird-copy strong {
+  color:#173f34 !important;
+  font-size:13px !important;
+  font-weight:700 !important;
+}
+html body .dashboard-bird-copy small {
+  color:#53645a !important;
+  font-size:11px !important;
+}
+
+
+/* Navigation: hellweisse ovale Leiste, aktiver Uebersicht-Button bleibt gruen */
+html body nav.taba-main-nav {
+  background:#fff !important;
+  border:1px solid #edf0ec !important;
+  border-radius:999px !important;
+  padding:8px 12px !important;
+  box-shadow:0 5px 20px rgba(20,50,40,.07) !important;
+}
+html body nav.taba-main-nav .nav-group {
+  background:transparent !important;
+  border:0 !important;
+}
+html body nav.taba-main-nav .nav-group-links button {
+  background:transparent !important;
+  color:#263a32 !important;
+  border:1px solid transparent !important;
+  border-radius:999px !important;
+}
+html body nav.taba-main-nav .nav-group-links button.active {
+  background:var(--taba-forest,#123b32) !important;
+  color:#fff !important;
+  border-color:var(--taba-forest,#123b32) !important;
+  box-shadow:none !important;
+}
+html body nav.taba-main-nav .nav-more summary {
+  background:#fff !important;
+  color:#263a32 !important;
+  border:1px solid #e7ebe7 !important;
+  border-radius:999px !important;
+}
+html body nav.taba-main-nav .nav-more-menu {
+  background:#fff !important;
+  border:1px solid #e7ebe7 !important;
+}
