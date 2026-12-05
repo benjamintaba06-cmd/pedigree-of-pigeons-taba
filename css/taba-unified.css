@@ -373,3 +373,12 @@ html body nav.taba-main-nav .nav-more-menu {
 }
 
 @media (max-width: 720px) { body { background-attachment: scroll !important; } }
+
+/* Accessible touch targets: interactive controls are at least 44px high. */
+button,
+[role="button"],
+input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]),
+select,
+textarea {
+  min-height: 44px !important;
+}
