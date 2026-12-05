@@ -561,3 +561,23 @@ html body .dashboard-main-grid.dashboard-overview-grid > .dashboard-notification
     grid-template-columns:repeat(2,minmax(0,1fr)) !important;
   }
 }
+
+
+/* Verkaufsbereich: CTA auf Höhe der Überschrift, im TABA-Buttonstil. */
+html body .marketplace-heading-row{
+  display:flex;align-items:center;justify-content:space-between;gap:18px;margin:0 0 16px;
+}
+html body .marketplace-heading-row h2{margin:0 0 5px}
+html body .marketplace-heading-row .sub{margin:0}
+html body .marketplace-heading-row .marketplace-create-button{
+  flex:0 0 auto;min-height:44px;white-space:nowrap;border-radius:11px!important;
+  background:linear-gradient(135deg,var(--taba-forest),#2b624e)!important;
+  color:#fff!important;box-shadow:0 5px 13px rgba(21,59,50,.14)!important;
+}
+html body .marketplace-heading-row .marketplace-create-button:hover{
+  background:var(--taba-forest-2)!important;transform:translateY(-1px);
+}
+@media(max-width:520px){
+  html body .marketplace-heading-row{align-items:flex-start;gap:10px}
+  html body .marketplace-heading-row .marketplace-create-button{padding:10px 12px!important;font-size:12px}
+}
