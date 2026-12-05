@@ -1,0 +1,20 @@
+:root {
+  --taba-forest: #173f34;
+  --taba-deep: #102f28;
+  --taba-green: #789783;
+  --taba-mint: #E7EEE8;
+  --taba-gold: #b8943f;
+  --taba-ink: #26332c;
+  --taba-muted: #6e7b72;
+  --taba-line: #e1e6de;
+  --taba-paper: #fffefa;
+  --taba-shadow: 0 10px 28px rgba(38,51,44,.07);
+  --taba-ivory: #f5f3ec;
+  --taba-forest-deep: #102f28;
+  --taba-forest-soft: #285a49;
+  --taba-gold-pale: #e7d8b2;
+  --taba-danger: #b83232;
+  --taba-forest-2: #214f40;
+  --taba-gold-soft: #e9dfc7;
+  --taba-sage: #789783;
+}
