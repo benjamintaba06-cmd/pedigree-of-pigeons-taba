@@ -1791,7 +1791,7 @@ async function respondToSale(saleId, response) {
   let price = null;
   if (rawPrice.trim() !== '') {
     price = Number(rawPrice.replace(',', '.'));
-    if (!Number.isFinite(price) || price < 0) { showToast('Bitte gib einen gültigen Preis ab 0 € ein oder lasse das Feld leer.'); return; }
+    if (!Number.isFinite(price) || price <= 0) { showToast('Bitte gib einen gültigen Preis größer 0 € ein oder lasse das Feld leer.'); return; }
   }
   const priceLabel = price === null ? 'VB' : price.toLocaleString('de-DE', { style: 'currency', currency: 'EUR' });
   if (!await confirmDialog('Möchtest du ' + pigeon.ring + ' für ' + priceLabel + ' als Verkaufsanzeige im Züchterkreis veröffentlichen?')) return;
