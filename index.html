@@ -2707,7 +2707,7 @@ async function updateUnreadCount() {
   const { data: sessionData } = await supabaseClient.auth.getSession();
   const user = sessionData.session?.user;
   const badge = document.getElementById('unreadCount');
-  if (!user) { badge.classList.add('hidden'); return; }
+  if (!user) { badge?.classList.add('hidden'); return; }
   const { data: conversations, error } = await supabaseClient
     .from('conversations')
     .select('id')
@@ -3781,9 +3781,16 @@ async function sendAdminBroadcast() {
     showToast('Diese Funktion ist nur für den Admin verfügbar.');
     return;
   }
-  const title = document.getElementById('broadcastTitle').value.trim();
-  const message = document.getElementById('broadcastMessage').value.trim();
-  const audience = document.getElementById('broadcastAudience').value;
+  const titleField = document.getElementById('broadcastTitle');
+  const messageField = document.getElementById('broadcastMessage');
+  const audienceField = document.getElementById('broadcastAudience');
+  if (!titleField || !messageField || !audienceField) {
+    showToast('Der Admin-Broadcast-Bereich ist in dieser Ansicht nicht verfügbar.');
+    return;
+  }
+  const title = titleField.value.trim();
+  const message = messageField.value.trim();
+  const audience = audienceField.value;
   if (!title || !message) { showToast('Bitte Betreff und Nachricht ausfüllen.'); return; }
   let recipientIds = [];
   if (audience === 'all') {
@@ -3822,7 +3829,7 @@ async function loadNotifications() {
   if (!user) {
     if(list)list.textContent = 'Bitte zuerst anmelden.';
     if(preview)preview.innerHTML = '<p class="sub">Bitte zuerst anmelden.</p>';
-    document.getElementById('unreadCount').classList.add('hidden');
+    document.getElementById('unreadCount')?.classList.add('hidden');
     return;
   }
 
