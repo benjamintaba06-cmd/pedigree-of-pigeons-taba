@@ -3503,15 +3503,38 @@ async function loadConversations() {
 
   const { data: hiddenRows, error: hiddenError } = await supabaseClient
     .from('conversation_hidden')
-    .select('conversation_id')
+    .select('conversation_id, hidden_at')
     .eq('user_id', user.id);
   if (hiddenError) {
     console.error('Ausgeblendete Unterhaltungen konnten nicht geladen werden:', hiddenError);
     list.innerHTML = '<p class="sub">Deine DM-Liste konnte nicht geladen werden. Bitte Datenbankeinrichtung prüfen.</p>';
     return;
   }
-  const hiddenIds = new Set((hiddenRows || []).map(row => row.conversation_id));
-  const visibleConversations = data.filter(conversation => !hiddenIds.has(conversation.id));
+
+  // Ausgeblendete Chats bleiben verborgen, bis danach wieder eine Nachricht
+  // gesendet oder empfangen wird. Eine neue Aktivität holt den Chat zurück.
+  const hiddenAtByConversation = new Map(
+    (hiddenRows || []).map(row => [row.conversation_id, new Date(row.hidden_at).getTime()])
+  );
+  const { data: activityRows, error: activityError } = await supabaseClient
+    .from('messages')
+    .select('conversation_id, created_at')
+    .in('conversation_id', data.map(conversation => conversation.id));
+  if (activityError) {
+    console.error('Nachrichtenaktivität konnte nicht geladen werden:', activityError);
+    list.innerHTML = '<p class="sub">Deine Unterhaltungen konnten nicht vollständig geladen werden.</p>';
+    return;
+  }
+  const latestMessageAt = new Map();
+  (activityRows || []).forEach(message => {
+    const timestamp = new Date(message.created_at).getTime();
+    const previous = latestMessageAt.get(message.conversation_id) || 0;
+    if (timestamp > previous) latestMessageAt.set(message.conversation_id, timestamp);
+  });
+  const visibleConversations = data.filter(conversation => {
+    if (!hiddenAtByConversation.has(conversation.id)) return true;
+    return (latestMessageAt.get(conversation.id) || 0) > hiddenAtByConversation.get(conversation.id);
+  });
   if (visibleConversations.length === 0) {
     list.innerHTML = '<p class="sub">Du hast keine privaten Unterhaltungen in deiner Liste.</p>';
     await updateMessageUnreadBadge(user, []);
