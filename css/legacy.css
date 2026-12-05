@@ -605,7 +605,6 @@ a{color:var(--taba-green)}
 
 
 /* TABA PREMIUM VISUAL UPDATE — preserves existing application logic */
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
 :root{
  --taba-forest:#153b32;--taba-deep:#102e28;--taba-green:#285b49;
  --taba-gold:#b99a59;--taba-ivory:#f6f4ed;--taba-paper:#fffefa;
@@ -1601,8 +1600,6 @@ button.breeder-profile-back:focus-visible {
   font-size:15px !important;
   line-height:1.2 !important;
 }
-
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Cormorant+Garamond:wght@500;600;700&display=swap');
 :root{
   --taba-forest:#173f34;--taba-forest-2:#214f40;--taba-deep:#102e27;
   --taba-gold:#b89a5b;--taba-gold-soft:#e9dfc7;--taba-mint:#eaf1eb;
