@@ -531,7 +531,7 @@
   </select>
 
   <label>Verkaufspreis in Euro (optional)</label>
-  <input id="sellPrice" type="number" min="0" step="0.01" placeholder="Leer lassen für VB">
+  <input id="sellPrice" type="number" min="0.01" step="0.01" placeholder="Leer lassen für VB">
   <p class="sub">Ohne Preisangabe wird die Anzeige automatisch mit „VB“ gekennzeichnet.</p>
 
   <button class="action" onclick="submitPigeonSale()">
@@ -779,8 +779,8 @@ function pigeonDeepLink(pigeonId) {
 
 function showPigeonQr(pigeonId) {
   const bird = pigeons.find(p => String(p.id) === String(pigeonId));
-  if (!bird) { alert('Diese Taube wurde in deinem Bestand nicht gefunden.'); return; }
-  if (typeof QRCode === 'undefined') { alert('Der QR-Code-Generator konnte nicht geladen werden. Bitte prüfe deine Internetverbindung.'); return; }
+  if (!bird) { showToast('Diese Taube wurde in deinem Bestand nicht gefunden.'); return; }
+  if (typeof QRCode === 'undefined') { showToast('Der QR-Code-Generator konnte nicht geladen werden. Bitte prüfe deine Internetverbindung.'); return; }
 
   activePigeonQrId = String(bird.id);
   document.getElementById('pigeonQrTitle').textContent = 'Persönliche Tauben-Ringkarte';
@@ -805,7 +805,7 @@ function downloadPigeonQr() {
   const canvas = box?.querySelector('canvas');
   const img = box?.querySelector('img');
   const source = canvas?.toDataURL('image/png') || img?.src;
-  if (!source) { alert('Der QR-Code ist noch nicht fertig.'); return; }
+  if (!source) { showToast('Der QR-Code ist noch nicht fertig.'); return; }
   const bird = pigeons.find(p => String(p.id) === String(activePigeonQrId));
   const a = document.createElement('a');
   a.href = source;
@@ -959,7 +959,7 @@ function applyScannedQrValue(rawValue) {
     } else if (qrScanTarget === 'ring' && bird) {
       document.getElementById('ring').value = bird.ring || '';
     } else if (!bird) {
-      alert('Der QR-Code verweist auf eine Taube, die nicht in deinem eigenen Bestand gefunden wurde.');
+      showToast('Der QR-Code verweist auf eine Taube, die nicht in deinem eigenen Bestand gefunden wurde.');
     }
     return;
   }
@@ -980,7 +980,7 @@ function applyScannedQrValue(rawValue) {
       select.value = String(match.id);
       tree();
     } else {
-      alert('Zur gescannten Ringnummer „' + value + '“ wurde in deinem Bestand keine Taube gefunden.');
+      showToast('Zur gescannten Ringnummer „' + value + '“ wurde in deinem Bestand keine Taube gefunden.');
     }
   }
 }
@@ -1115,7 +1115,7 @@ async function closeContactRequest(id) {
   const { data: authData } = await supabaseClient.auth.getUser();
   if (authData?.user?.app_metadata?.role !== 'admin') return;
   const { error } = await supabaseClient.from('contact_requests').update({ status: 'closed' }).eq('id', id);
-  if (error) { alert('Die Anfrage konnte nicht aktualisiert werden.'); console.error(error); return; }
+  if (error) { showToast('Die Anfrage konnte nicht aktualisiert werden.'); console.error(error); return; }
   loadAdminContactRequests();
 }
 
@@ -1353,7 +1353,7 @@ async function editPersonalCalendarReminder(id){
   if(!authData?.user)return;
   const {data,error}=await supabaseClient.from('taba_calendar_events')
     .select('id,title,starts_at,reminder_at').eq('id',id).eq('owner_id',authData.user.id).single();
-  if(error||!data){alert('Der Termin konnte nicht geladen werden.');return;}
+  if(error||!data){showToast('Der Termin konnte nicht geladen werden.');return;}
   editingPersonalCalendarReminderId=id;
   const starts=new Date(data.starts_at);
   const localDate=new Date(starts.getTime()-starts.getTimezoneOffset()*60000);
@@ -1400,11 +1400,11 @@ async function savePersonalCalendarReminder(){
 }
 
 async function deletePersonalCalendarReminder(id){
-  if(!confirm('Möchtest du diese persönliche Erinnerung löschen?'))return;
+  if(!await confirmDialog('Möchtest du diese persönliche Erinnerung löschen?'))return;
   const {data:authData}=await supabaseClient.auth.getUser();
   if(!authData?.user)return;
   const {error}=await supabaseClient.from('taba_calendar_events').delete().eq('id',id).eq('owner_id',authData.user.id);
-  if(error){alert('Die Erinnerung konnte nicht gelöscht werden.');return;}
+  if(error){showToast('Die Erinnerung konnte nicht gelöscht werden.');return;}
   await loadTabaPublicEvents();
 }
 
@@ -1551,29 +1551,29 @@ async function addPigeon(){
   const { data: authData, error: authError } = await supabaseClient.auth.getUser();
   const user = authData?.user;
   if (authError || !user) {
-    alert('Deine Anmeldung ist nicht mehr gültig. Bitte melde dich erneut an.');
+    showToast('Deine Anmeldung ist nicht mehr gültig. Bitte melde dich erneut an.');
     return;
   }
 
   const ring = document.getElementById('ring').value.trim();
   const breed = document.getElementById('breed').value.trim();
   if (!ring) {
-    alert('Bitte eine Ringnummer eintragen.');
+    showToast('Bitte eine Ringnummer eintragen.');
     return;
   }
   if (!breed) {
-    alert('Bitte die Rasse der Taube eintragen.');
+    showToast('Bitte die Rasse der Taube eintragen.');
     document.getElementById('breed').focus();
     return;
   }
 
   const { data: approved, error: approvalError } = await supabaseClient.rpc('is_taba_approved');
   if (approvalError) {
-    alert('Freigabe konnte nicht geprüft werden: ' + approvalError.message);
+    showToast('Freigabe konnte nicht geprüft werden: ' + approvalError.message);
     return;
   }
   if (approved !== true) {
-    alert('Supabase erkennt deine Anmeldung nicht als freigeschalteten Züchter. Bitte einmal abmelden und erneut anmelden. Es wurden keine Daten gespeichert.');
+    showToast('Supabase erkennt deine Anmeldung nicht als freigeschalteten Züchter. Bitte einmal abmelden und erneut anmelden. Es wurden keine Daten gespeichert.');
     return;
   }
 
@@ -1595,7 +1595,7 @@ async function addPigeon(){
     .eq('owner_id', user.id).eq('ring_number', ring).maybeSingle();
 
   if (lookupError) {
-    alert('Vorhandene Taube konnte nicht geprüft werden: ' + lookupError.message);
+    showToast('Vorhandene Taube konnte nicht geprüft werden: ' + lookupError.message);
     return;
   }
 
@@ -1604,12 +1604,12 @@ async function addPigeon(){
   if (!pigeon.mother_id && existing?.mother_id) pigeon.mother_id = existing.mother_id;
   // ID clientseitig vergeben, damit INSERT keine RETURNING/SELECT-Berechtigung benötigt.
   const newPigeonId = existing?.id || crypto.randomUUID();
-  if (pigeon.father_id === newPigeonId || pigeon.mother_id === newPigeonId) { alert('Eine Taube kann nicht ihr eigener Elternteil sein.'); return; }
-  if (pigeon.father_id && pigeon.father_id === pigeon.mother_id) { alert('Vater und Mutter müssen unterschiedliche Tauben sein.'); return; }
+  if (pigeon.father_id === newPigeonId || pigeon.mother_id === newPigeonId) { showToast('Eine Taube kann nicht ihr eigener Elternteil sein.'); return; }
+  if (pigeon.father_id && pigeon.father_id === pigeon.mother_id) { showToast('Vater und Mutter müssen unterschiedliche Tauben sein.'); return; }
   const selectedFather=pigeons.find(p=>String(p.id)===String(pigeon.father_id));
   const selectedMother=pigeons.find(p=>String(p.id)===String(pigeon.mother_id));
-  if(selectedFather?.sex==='female'){alert('Bitte wähle für den Vater einen Täuber aus.');return;}
-  if(selectedMother?.sex==='male'){alert('Bitte wähle für die Mutter eine Täubin aus.');return;}
+  if(selectedFather?.sex==='female'){showToast('Bitte wähle für den Vater einen Täuber aus.');return;}
+  if(selectedMother?.sex==='male'){showToast('Bitte wähle für die Mutter eine Täubin aus.');return;}
   if (!existing) pigeon.id = newPigeonId;
 
   const saveResult = existing
@@ -1620,19 +1620,19 @@ async function addPigeon(){
     : await supabaseClient.from('pigeons').insert(pigeon);
 
   if (saveResult.error) {
-    alert('Fehler beim Speichern: ' + saveResult.error.message);
+    showToast('Fehler beim Speichern: ' + saveResult.error.message);
     return;
   }
 
   const photoFile = document.getElementById('pigeonPhoto')?.files?.[0];
   if (photoFile) {
-    if (!photoFile.type.startsWith('image/') || photoFile.size > 8*1024*1024) { alert('Bitte ein Bild bis maximal 8 MB auswählen.'); return; }
+    if (!photoFile.type.startsWith('image/') || photoFile.size > 8*1024*1024) { showToast('Bitte ein Bild bis maximal 8 MB auswählen.'); return; }
     const pigeonId = newPigeonId;
     const path = `${user.id}/${pigeonId}/${Date.now()}-${photoFile.name.replace(/[^a-zA-Z0-9._-]/g,'_')}`;
     const { error: uploadError } = await supabaseClient.storage.from('pigeon-photos').upload(path, photoFile, { contentType: photoFile.type });
-    if (uploadError) { alert('Taube gespeichert, aber Foto-Upload fehlgeschlagen: ' + uploadError.message); return; }
+    if (uploadError) { showToast('Taube gespeichert, aber Foto-Upload fehlgeschlagen: ' + uploadError.message); return; }
     const { error: photoDbError } = await supabaseClient.from('pigeons').update({ photo_path: path }).eq('id', pigeonId).eq('owner_id', user.id);
-    if (photoDbError) { alert('Foto hochgeladen, aber Zuordnung fehlgeschlagen: ' + photoDbError.message); return; }
+    if (photoDbError) { showToast('Foto hochgeladen, aber Zuordnung fehlgeschlagen: ' + photoDbError.message); return; }
   }
 
   ['ring','name','breed','color','birth','notes'].forEach(id => {
@@ -1642,12 +1642,113 @@ async function addPigeon(){
   resetPigeonWizard();
   await loadPigeons();
   if (!existing) await refreshLoggedInXp();
-  alert(existing ? 'Taube wurde aktualisiert!' : 'Taube wurde gespeichert!');
+  showToast(existing ? 'Taube wurde aktualisiert!' : 'Taube wurde gespeichert!');
 }
 
 function esc(s){
  return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 }
+
+let tabaDialogResolve = null;
+let tabaDialogKeyHandler = null;
+let tabaDialogPreviousFocus = null;
+
+function showToast(message, type = 'info') {
+  const region = document.getElementById('tabaToastRegion');
+  if (!region) {
+    console.warn(String(message ?? ''));
+    return;
+  }
+  const toast = document.createElement('div');
+  toast.className = 'taba-toast taba-toast-' + (['success','error','info'].includes(type) ? type : 'info');
+  toast.setAttribute('role', 'status');
+  toast.setAttribute('aria-live', 'polite');
+  const text = document.createElement('span');
+  text.textContent = String(message ?? '');
+  const close = document.createElement('button');
+  close.type = 'button';
+  close.className = 'taba-toast-close';
+  close.setAttribute('aria-label', 'Hinweis schließen');
+  close.textContent = '×';
+  close.addEventListener('click', () => toast.remove());
+  toast.append(text, close);
+  region.appendChild(toast);
+  window.setTimeout(() => toast.remove(), 5000);
+}
+
+function finishTabaDialog(value) {
+  const overlay = document.getElementById('tabaDialogOverlay');
+  if (tabaDialogResolve) {
+    const resolve = tabaDialogResolve;
+    tabaDialogResolve = null;
+    resolve(value);
+  }
+  if (tabaDialogKeyHandler) {
+    document.removeEventListener('keydown', tabaDialogKeyHandler);
+    tabaDialogKeyHandler = null;
+  }
+  if (overlay) {
+    overlay.classList.add('hidden');
+    overlay.onclick = null;
+  }
+  if (tabaDialogPreviousFocus && typeof tabaDialogPreviousFocus.focus === 'function') {
+    tabaDialogPreviousFocus.focus();
+  }
+}
+
+function openTabaDialog(message, mode, defaultValue = '') {
+  const overlay = document.getElementById('tabaDialogOverlay');
+  const title = document.getElementById('tabaDialogTitle');
+  const messageNode = document.getElementById('tabaDialogMessage');
+  const inputWrap = document.getElementById('tabaDialogInputWrap');
+  const input = document.getElementById('tabaDialogInput');
+  const inputLabel = document.getElementById('tabaDialogInputLabel');
+  const cancel = document.getElementById('tabaDialogCancel');
+  const accept = document.getElementById('tabaDialogConfirm');
+  if (!overlay || !title || !messageNode || !inputWrap || !input || !inputLabel || !cancel || !accept) {
+    return Promise.resolve(mode === 'prompt' ? null : false);
+  }
+  if (tabaDialogResolve) finishTabaDialog(mode === 'prompt' ? null : false);
+  tabaDialogPreviousFocus = document.activeElement;
+  title.textContent = mode === 'prompt' ? 'Eingabe' : 'Bitte bestätigen';
+  messageNode.textContent = String(message ?? '');
+  inputWrap.classList.toggle('hidden', mode !== 'prompt');
+  inputLabel.textContent = 'Deine Eingabe';
+  input.value = String(defaultValue ?? '');
+  cancel.textContent = 'Abbrechen';
+  accept.textContent = mode === 'prompt' ? 'Übernehmen' : 'Bestätigen';
+  overlay.classList.remove('hidden');
+
+  return new Promise(resolve => {
+    tabaDialogResolve = resolve;
+    cancel.onclick = () => finishTabaDialog(mode === 'prompt' ? null : false);
+    accept.onclick = () => finishTabaDialog(mode === 'prompt' ? input.value : true);
+    overlay.onclick = event => {
+      if (event.target === overlay) finishTabaDialog(mode === 'prompt' ? null : false);
+    };
+    tabaDialogKeyHandler = event => {
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        finishTabaDialog(mode === 'prompt' ? null : false);
+      } else if (event.key === 'Enter' && (mode !== 'prompt' || event.target === input)) {
+        event.preventDefault();
+        finishTabaDialog(mode === 'prompt' ? input.value : true);
+      }
+    };
+    document.addEventListener('keydown', tabaDialogKeyHandler);
+    (mode === 'prompt' ? input : accept).focus();
+    if (mode === 'prompt') input.select();
+  });
+}
+
+function confirmDialog(message) {
+  return openTabaDialog(message, 'confirm');
+}
+
+function promptDialog(message, defaultValue = '') {
+  return openTabaDialog(message, 'prompt', defaultValue);
+}
+
 
 async function refreshLoggedInXp(){
   const badge=document.getElementById('loggedInUser');
@@ -1676,13 +1777,13 @@ async function submitPigeonSale() {
   const message = document.getElementById('sellPigeonMessage');
 
   if (!pigeonId) {
-    alert('Bitte wähle eine Taube aus.');
+    showToast('Bitte wähle eine Taube aus.');
     return;
   }
 
   const pigeon = pigeons.find(p => String(p.id) === String(pigeonId));
   if (!pigeon || pigeon.pigeon_status !== 'in_loft') {
-    alert('Diese Taube ist nicht mehr verfügbar.');
+    showToast('Diese Taube ist nicht mehr verfügbar.');
     await loadPigeons();
     return;
   }
@@ -1690,14 +1791,14 @@ async function submitPigeonSale() {
   let price = null;
   if (priceInput !== '') {
     price = Number(priceInput);
-    if (!Number.isFinite(price) || price < 0) {
-      alert('Bitte gib einen gültigen Preis ab 0 € ein oder lasse das Feld leer.');
+    if (!Number.isFinite(price) || price <= 0) {
+      showToast('Bitte gib einen gültigen Preis größer 0 € ein oder lasse das Feld leer.');
       return;
     }
   }
 
   const priceLabel = price === null ? 'VB' : price.toLocaleString('de-DE', { style: 'currency', currency: 'EUR' });
-  if (!confirm('Möchtest du ' + pigeon.ring + ' für ' + priceLabel + ' als Verkaufsanzeige im Züchterkreis veröffentlichen?')) return;
+  if (!await confirmDialog('Möchtest du ' + pigeon.ring + ' für ' + priceLabel + ' als Verkaufsanzeige im Züchterkreis veröffentlichen?')) return;
 
   message.textContent = 'Verkaufsanzeige wird veröffentlicht ...';
 
@@ -1705,7 +1806,7 @@ async function submitPigeonSale() {
   const user = authData?.user;
   if (authError || !user) {
     message.textContent = '';
-    alert('Bitte melde dich erneut an.');
+    showToast('Bitte melde dich erneut an.');
     return;
   }
 
@@ -1720,7 +1821,7 @@ async function submitPigeonSale() {
 
   if (error) {
     message.textContent = '';
-    alert('Die Verkaufsanzeige konnte nicht veröffentlicht werden: ' + error.message);
+    showToast('Die Verkaufsanzeige konnte nicht veröffentlicht werden: ' + error.message);
     return;
   }
 
@@ -1728,14 +1829,14 @@ async function submitPigeonSale() {
   document.getElementById('sellPigeonSelect').value = '';
   document.getElementById('sellPrice').value = '';
   await loadPigeons();
-  alert('Deine Taube ist jetzt im Züchterkreis zu sehen.');
+  showToast('Deine Taube ist jetzt im Züchterkreis zu sehen.');
 }
 
 async function respondToSale(saleId, response) {
   const actionText =
     response === 'confirmed' ? 'bestätigen' : 'ablehnen';
 
-  if (!confirm(
+  if (!await confirmDialog(
     'Möchtest du diesen Verkauf wirklich ' + actionText + '?'
   )) {
     return;
@@ -1750,7 +1851,7 @@ async function respondToSale(saleId, response) {
   );
 
   if (error) {
-    alert('Fehler: ' + error.message);
+    showToast('Fehler: ' + error.message);
     return;
   }
 
@@ -1769,40 +1870,40 @@ async function respondToSale(saleId, response) {
     .eq('type', 'sale_confirmation');
 
   if (updateError) {
-    alert('Antwort gespeichert, aber Nachricht konnte nicht aktualisiert werden: ' + updateError.message);
+    showToast('Antwort gespeichert, aber Nachricht konnte nicht aktualisiert werden: ' + updateError.message);
     return;
   }
 
-  alert('Deine Antwort wurde gespeichert!');
+  showToast('Deine Antwort wurde gespeichert!');
 
   await loadNotifications();
 }
 
   async function sellPigeonFromInventory(pigeonId) {
   const pigeon = pigeons.find(p => String(p.id) === String(pigeonId));
-  if (!pigeon || pigeon.pigeon_status !== 'in_loft') { alert('Diese Taube ist nicht mehr verfügbar.'); return; }
+  if (!pigeon || pigeon.pigeon_status !== 'in_loft') { showToast('Diese Taube ist nicht mehr verfügbar.'); return; }
   const { data: existing, error: lookupError } = await supabaseClient.from('sales_listings').select('id').eq('pigeon_id', pigeonId).eq('status', 'active').limit(1);
-  if (lookupError) { alert('Vorhandene Verkaufsanzeige konnte nicht geprüft werden: ' + lookupError.message); return; }
-  if (existing && existing.length) { alert('Diese Taube ist bereits im Züchterkreis zum Verkauf angeboten.'); return; }
-  const rawPrice = prompt('Verkaufspreis in Euro (leer lassen für VB):', '');
+  if (lookupError) { showToast('Vorhandene Verkaufsanzeige konnte nicht geprüft werden: ' + lookupError.message); return; }
+  if (existing && existing.length) { showToast('Diese Taube ist bereits im Züchterkreis zum Verkauf angeboten.'); return; }
+  const rawPrice = await promptDialog('Verkaufspreis in Euro (leer lassen für VB):', '');
   if (rawPrice === null) return;
   let price = null;
   if (rawPrice.trim() !== '') {
     price = Number(rawPrice.replace(',', '.'));
-    if (!Number.isFinite(price) || price < 0) { alert('Bitte gib einen gültigen Preis ab 0 € ein oder lasse das Feld leer.'); return; }
+    if (!Number.isFinite(price) || price < 0) { showToast('Bitte gib einen gültigen Preis ab 0 € ein oder lasse das Feld leer.'); return; }
   }
   const priceLabel = price === null ? 'VB' : price.toLocaleString('de-DE', { style: 'currency', currency: 'EUR' });
-  if (!confirm('Möchtest du ' + pigeon.ring + ' für ' + priceLabel + ' als Verkaufsanzeige im Züchterkreis veröffentlichen?')) return;
+  if (!await confirmDialog('Möchtest du ' + pigeon.ring + ' für ' + priceLabel + ' als Verkaufsanzeige im Züchterkreis veröffentlichen?')) return;
   const { data: authData, error: authError } = await supabaseClient.auth.getUser();
   const user = authData?.user;
-  if (authError || !user) { alert('Bitte melde dich erneut an.'); return; }
+  if (authError || !user) { showToast('Bitte melde dich erneut an.'); return; }
   const { error } = await supabaseClient.from('sales_listings').insert({
     owner_id: user.id, pigeon_id: pigeonId,
     price_type: price === null ? 'negotiable' : 'fixed',
     price, pedigree_public: false, status: 'active'
   });
-  if (error) { alert('Die Verkaufsanzeige konnte nicht veröffentlicht werden: ' + error.message); return; }
-  alert(pigeon.ring + ' wurde für ' + priceLabel + ' im Züchterkreis angeboten.');
+  if (error) { showToast('Die Verkaufsanzeige konnte nicht veröffentlicht werden: ' + error.message); return; }
+  showToast(pigeon.ring + ' wurde für ' + priceLabel + ' im Züchterkreis angeboten.');
   await loadPigeons();
 }
 
@@ -1825,7 +1926,7 @@ const { data, error } = await supabaseClient
   .order('created_at', { ascending: false });
 
 if (error) {
-  alert('Fehler beim Laden der Tauben: ' + error.message);
+  showToast('Fehler beim Laden der Tauben: ' + error.message);
   return;
 }
 
@@ -1969,15 +2070,15 @@ function setPigeonWizardStep(step){
 }
 function movePigeonWizard(direction){
   if(direction>0&&currentPigeonWizardStep===1&&!document.getElementById('ring')?.value.trim()){
-    alert('Bitte trage zuerst die Ringnummer ein.');document.getElementById('ring')?.focus();return;
+    showToast('Bitte trage zuerst die Ringnummer ein.');document.getElementById('ring')?.focus();return;
   }
   if(direction>0&&currentPigeonWizardStep===2&&!document.getElementById('breed')?.value.trim()){
-    alert('Bitte trage die Rasse ein.');document.getElementById('breed')?.focus();return;
+    showToast('Bitte trage die Rasse ein.');document.getElementById('breed')?.focus();return;
   }
   if(direction>0&&currentPigeonWizardStep===3){
     const father=document.getElementById('newPigeonFather')?.value||'';
     const mother=document.getElementById('newPigeonMother')?.value||'';
-    if(father&&mother&&father===mother){alert('Vater und Mutter müssen unterschiedliche Tauben sein.');return;}
+    if(father&&mother&&father===mother){showToast('Vater und Mutter müssen unterschiedliche Tauben sein.');return;}
   }
   setPigeonWizardStep(currentPigeonWizardStep+direction);
 }
@@ -2086,7 +2187,7 @@ function openPigeonPedigree(id){
 }
 
 async function removePigeon(id) {
-  if (!confirm('Diese Taube wirklich löschen?')) {
+  if (!await confirmDialog('Diese Taube wirklich löschen?')) {
     return;
   }
 
@@ -2094,7 +2195,7 @@ async function removePigeon(id) {
   const user = sessionData.session?.user;
 
   if (!user) {
-    alert('Bitte zuerst anmelden.');
+    showToast('Bitte zuerst anmelden.');
     return;
   }
 
@@ -2105,13 +2206,13 @@ async function removePigeon(id) {
     .eq('owner_id', user.id);
 
   if (error) {
-    alert('Fehler beim Löschen: ' + error.message);
+    showToast('Fehler beim Löschen: ' + error.message);
     return;
   }
 
   await loadPigeons();
 
-  alert('Taube wurde gelöscht.');
+  showToast('Taube wurde gelöscht.');
 }
 
 async function changePigeonPhoto(id){
@@ -2119,14 +2220,14 @@ async function changePigeonPhoto(id){
  const picker=document.createElement('input'); picker.type='file'; picker.accept='image/*';
  picker.onchange=async()=>{
   const file=picker.files?.[0]; if(!file)return;
-  if(!file.type.startsWith('image/')||file.size>8*1024*1024){alert('Bitte ein Bild bis maximal 8 MB auswählen.');return;}
-  const {data:{user}}=await supabaseClient.auth.getUser(); if(!user){alert('Bitte erneut anmelden.');return;}
+  if(!file.type.startsWith('image/')||file.size>8*1024*1024){showToast('Bitte ein Bild bis maximal 8 MB auswählen.');return;}
+  const {data:{user}}=await supabaseClient.auth.getUser(); if(!user){showToast('Bitte erneut anmelden.');return;}
   const path=`${user.id}/${p.id}/${Date.now()}-${file.name.replace(/[^a-zA-Z0-9._-]/g,'_')}`;
   const {error:upErr}=await supabaseClient.storage.from('pigeon-photos').upload(path,file,{contentType:file.type});
-  if(upErr){alert('Foto-Upload fehlgeschlagen: '+upErr.message);return;}
+  if(upErr){showToast('Foto-Upload fehlgeschlagen: '+upErr.message);return;}
   const {error:dbErr}=await supabaseClient.from('pigeons').update({photo_path:path}).eq('id',p.id).eq('owner_id',user.id);
-  if(dbErr){alert('Foto konnte nicht zugeordnet werden: '+dbErr.message);return;}
-  await loadPigeons(); alert('Taubenfoto aktualisiert.');
+  if(dbErr){showToast('Foto konnte nicht zugeordnet werden: '+dbErr.message);return;}
+  await loadPigeons(); showToast('Taubenfoto aktualisiert.');
  };
  picker.click();
 }
@@ -2134,39 +2235,39 @@ async function changePigeonPhoto(id){
 async function editPigeon(id) {
   const p = pigeons.find(x => String(x.id) === String(id));
   if (!p) {
-    alert('Taube nicht gefunden.');
+    showToast('Taube nicht gefunden.');
     return;
   }
 
-  const ring = prompt('Ringnummer:', p.ring || '');
+  const ring = await promptDialog('Ringnummer:', p.ring || '');
   if (ring === null) return;
   if (!ring.trim()) {
-    alert('Die Ringnummer darf nicht leer sein.');
+    showToast('Die Ringnummer darf nicht leer sein.');
     return;
   }
-  const name = prompt('Name:', p.name || '');
+  const name = await promptDialog('Name:', p.name || '');
   if (name === null) return;
-  const breed = prompt('Rasse (Pflichtfeld):', p.breed || '');
+  const breed = await promptDialog('Rasse (Pflichtfeld):', p.breed || '');
   if (breed === null) return;
-  if (!breed.trim()) { alert('Die Rasse ist ein Pflichtfeld.'); return; }
-  const color = prompt('Farbe / Zeichnung:', p.color || '');
+  if (!breed.trim()) { showToast('Die Rasse ist ein Pflichtfeld.'); return; }
+  const color = await promptDialog('Farbe / Zeichnung:', p.color || '');
   if (color === null) return;
-  const birth = prompt('Geburtsdatum (JJJJ-MM-TT, leer lassen wenn unbekannt):', p.birth || '');
+  const birth = await promptDialog('Geburtsdatum (JJJJ-MM-TT, leer lassen wenn unbekannt):', p.birth || '');
   if (birth === null) return;
-  const notes = prompt('Notizen:', p.notes || '');
+  const notes = await promptDialog('Notizen:', p.notes || '');
   if (notes === null) return;
-  const sexChoice = prompt('Geschlecht eingeben: male = Täuber, female = Täubin, unknown = Unbekannt', p.sex || 'unknown');
+  const sexChoice = await promptDialog('Geschlecht eingeben: male = Täuber, female = Täubin, unknown = Unbekannt', p.sex || 'unknown');
   if (sexChoice === null) return;
   const sex = sexChoice.trim().toLowerCase();
   if (!['male', 'female', 'unknown'].includes(sex)) {
-    alert('Bitte male, female oder unknown eingeben.');
+    showToast('Bitte male, female oder unknown eingeben.');
     return;
   }
 
   const { data: sessionData } = await supabaseClient.auth.getSession();
   const user = sessionData.session?.user;
   if (!user) {
-    alert('Deine Anmeldung ist abgelaufen. Bitte erneut anmelden.');
+    showToast('Deine Anmeldung ist abgelaufen. Bitte erneut anmelden.');
     return;
   }
 
@@ -2185,12 +2286,12 @@ async function editPigeon(id) {
     .eq('owner_id', user.id);
 
   if (error) {
-    alert('Fehler beim Bearbeiten: ' + error.message);
+    showToast('Fehler beim Bearbeiten: ' + error.message);
     return;
   }
 
   await loadPigeons();
-  alert('Taube wurde aktualisiert.');
+  showToast('Taube wurde aktualisiert.');
 }
 
 function drawPedigreeConnectors(container=document.getElementById('treeview')){
@@ -2414,7 +2515,7 @@ function filterPedigreeBreeders(){
 function pedigreeTextReport(selectedId){
  const id=selectedId || document.getElementById('selected')?.value;
  const root=pigeons.find(x=>String(x.id)===String(id));
- if(!root){alert('Bitte zuerst eine Taube als Ausgangspunkt auswählen.');return null;}
+ if(!root){showToast('Bitte zuerst eine Taube als Ausgangspunkt auswählen.');return null;}
  const lines=[`STAMMBAUM – ${root.ring_number||root.ring||''}`,`Name: ${root.name||'—'}`,''];
  let level=[root];
  for(let gen=1;gen<=4;gen++){
@@ -2464,11 +2565,11 @@ async function sharePedigreeWithBreeder(){
 function downloadPedigreePDF(){
  const id=document.getElementById('selected')?.value;
  const root=pigeons.find(x=>String(x.id)===String(id));
- if(!root){alert('Bitte zuerst eine Taube als Ausgangspunkt auswählen.');return;}
+ if(!root){showToast('Bitte zuerst eine Taube als Ausgangspunkt auswählen.');return;}
 
  const treeElement=document.getElementById('treeview');
  if(!treeElement || !treeElement.querySelector('.pedigree-diagram')){
-   alert('Der Stammbaum ist noch nicht aufgebaut. Bitte kurz warten und erneut versuchen.');
+   showToast('Der Stammbaum ist noch nicht aufgebaut. Bitte kurz warten und erneut versuchen.');
    return;
  }
 
@@ -2476,7 +2577,7 @@ function downloadPedigreePDF(){
  if(typeof drawPedigreeConnectors==='function') drawPedigreeConnectors();
 
  const win=window.open('','_blank');
- if(!win){alert('Bitte Pop-ups für diese Seite erlauben und erneut versuchen.');return;}
+ if(!win){showToast('Bitte Pop-ups für diese Seite erlauben und erneut versuchen.');return;}
 
  const ring=esc(root.ring_number||root.ring||'');
  const name=esc(root.name||'Ausgangspunkt');
@@ -2586,6 +2687,22 @@ function downloadPedigreePDF(){
 
 
 
+
+<div id="tabaToastRegion" class="taba-toast-region" aria-live="polite" aria-relevant="additions"></div>
+<div id="tabaDialogOverlay" class="taba-dialog-overlay hidden">
+  <section class="taba-dialog" role="dialog" aria-modal="true" aria-labelledby="tabaDialogTitle" aria-describedby="tabaDialogMessage">
+    <h2 id="tabaDialogTitle">Bitte bestätigen</h2>
+    <p id="tabaDialogMessage"></p>
+    <div id="tabaDialogInputWrap" class="taba-dialog-input hidden">
+      <label id="tabaDialogInputLabel" for="tabaDialogInput">Deine Eingabe</label>
+      <input id="tabaDialogInput" type="text" autocomplete="off">
+    </div>
+    <div class="taba-dialog-actions">
+      <button id="tabaDialogCancel" type="button" class="taba-dialog-cancel">Abbrechen</button>
+      <button id="tabaDialogConfirm" type="button" class="taba-dialog-confirm">Bestätigen</button>
+    </div>
+  </section>
+</div>
 </body>
  </html>`);
  win.document.close();
@@ -2596,13 +2713,13 @@ if ("serviceWorker" in navigator && location.protocol === "https:") {
 }
 
 async function createTreeRoot(){
- const ring=prompt('Ringnummer der ersten Taube:');
+ const ring=await promptDialog('Ringnummer der ersten Taube:');
  if(ring===null) return;
- if(!ring.trim()){alert('Bitte eine Ringnummer eingeben.');return;}
+ if(!ring.trim()){showToast('Bitte eine Ringnummer eingeben.');return;}
  const {data:{session}}=await supabaseClient.auth.getSession();
- if(!session?.user){alert('Bitte zuerst anmelden.');return;}
+ if(!session?.user){showToast('Bitte zuerst anmelden.');return;}
  const {data,error}=await supabaseClient.from('pigeons').insert({owner_id:session.user.id,ring_number:ring.trim(),sex:'unknown'}).select('id').single();
- if(error){alert('Taube konnte nicht angelegt werden: '+error.message);return;}
+ if(error){showToast('Taube konnte nicht angelegt werden: '+error.message);return;}
  await loadPigeons();
  document.getElementById('selected').value=data.id; tree();
 }
@@ -2654,21 +2771,21 @@ async function assignTreeSlot(parentId, relation){
    let birdId=null;
    if(mode.value==='existing'){
      birdId=modal.querySelector('#treeExistingBird').value;
-     if(!birdId){alert('Bitte zuerst eine vorhandene Taube auswählen.');return;}
+     if(!birdId){showToast('Bitte zuerst eine vorhandene Taube auswählen.');return;}
    }else{
      const ring=modal.querySelector('#treeNewRing').value.trim();
-     if(!ring){alert('Bitte eine Ringnummer eingeben.');return;}
+     if(!ring){showToast('Bitte eine Ringnummer eingeben.');return;}
      const {data:{user},error:userError}=await supabaseClient.auth.getUser();
-     if(userError||!user){alert('Bitte zuerst anmelden.');return;}
+     if(userError||!user){showToast('Bitte zuerst anmelden.');return;}
      const {data,error}=await supabaseClient.from('pigeons').insert({
        owner_id:user.id,ring_number:ring,sex:relation==='father'?'male':'female'
      }).select('id').single();
-     if(error){alert('Taube konnte nicht angelegt werden: '+error.message);return;}
+     if(error){showToast('Taube konnte nicht angelegt werden: '+error.message);return;}
      birdId=data.id;
    }
    const field=relation==='father'?'father_id':'mother_id';
    const {error}=await supabaseClient.from('pigeons').update({[field]:birdId}).eq('id',parentId);
-   if(error){alert('Zuordnung fehlgeschlagen: '+error.message);return;}
+   if(error){showToast('Zuordnung fehlgeschlagen: '+error.message);return;}
    close();
    await loadPigeons();
    document.getElementById('selected').value=parentId;
@@ -2716,12 +2833,12 @@ function previewCommunityPostImage(input) {
   const file = input.files && input.files[0];
   if (!file) { preview.src = ''; preview.classList.add('hidden'); return; }
   if (!file.type.startsWith('image/')) {
-    alert('Bitte eine Bilddatei auswählen.');
+    showToast('Bitte eine Bilddatei auswählen.');
     input.value = '';
     return;
   }
   if (file.size > 8 * 1024 * 1024) {
-    alert('Das Bild darf höchstens 8 MB groß sein.');
+    showToast('Das Bild darf höchstens 8 MB groß sein.');
     input.value = '';
     return;
   }
@@ -3176,12 +3293,12 @@ function filterNewConversationBreeders() {
   const user = sessionData.session?.user;
 
   if (!user) {
-    alert('Bitte zuerst anmelden.');
+    showToast('Bitte zuerst anmelden.');
     return;
   }
 
   if (breederId === user.id) {
-    alert('Du kannst dir selbst keine Nachricht schreiben.');
+    showToast('Du kannst dir selbst keine Nachricht schreiben.');
     return;
   }
 
@@ -3194,7 +3311,7 @@ function filterNewConversationBreeders() {
       .maybeSingle();
 
   if (errorOne) {
-    alert('Fehler beim Prüfen der Unterhaltung: ' + errorOne.message);
+    showToast('Fehler beim Prüfen der Unterhaltung: ' + errorOne.message);
     return;
   }
 
@@ -3212,7 +3329,7 @@ function filterNewConversationBreeders() {
       .maybeSingle();
 
   if (errorTwo) {
-    alert('Fehler beim Prüfen der Unterhaltung: ' + errorTwo.message);
+    showToast('Fehler beim Prüfen der Unterhaltung: ' + errorTwo.message);
     return;
   }
 
@@ -3232,7 +3349,7 @@ function filterNewConversationBreeders() {
       .single();
 
   if (error) {
-    alert('Unterhaltung konnte nicht gestartet werden: ' + error.message);
+    showToast('Unterhaltung konnte nicht gestartet werden: ' + error.message);
     return;
   }
 
@@ -3246,7 +3363,7 @@ function filterNewConversationBreeders() {
   const user = sessionData.session?.user;
 
   if (!user) {
-    alert('Bitte zuerst anmelden.');
+    showToast('Bitte zuerst anmelden.');
     return;
   }
 
@@ -3258,7 +3375,7 @@ function filterNewConversationBreeders() {
       .single();
 
   if (error || !conversation) {
-    alert('Unterhaltung konnte nicht geöffnet werden.');
+    showToast('Unterhaltung konnte nicht geöffnet werden.');
     return;
   }
 
@@ -3275,7 +3392,7 @@ function filterNewConversationBreeders() {
       .single();
 
   if (breederError) {
-    alert('Mitglied konnte nicht gefunden werden.');
+    showToast('Mitglied konnte nicht gefunden werden.');
     return;
   }
 
@@ -3310,7 +3427,7 @@ function filterNewConversationBreeders() {
   let body = input.value.trim();
 
   if (!activeConversationId) {
-    alert('Bitte zuerst eine Unterhaltung öffnen.');
+    showToast('Bitte zuerst eine Unterhaltung öffnen.');
     return;
   }
 
@@ -3322,7 +3439,7 @@ function filterNewConversationBreeders() {
   }
 
   if (!body) {
-    alert('Bitte schreibe zuerst eine Nachricht oder füge einen Stammbaum hinzu.');
+    showToast('Bitte schreibe zuerst eine Nachricht oder füge einen Stammbaum hinzu.');
     return;
   }
 
@@ -3332,7 +3449,7 @@ function filterNewConversationBreeders() {
   const user = sessionData.session?.user;
 
   if (!user) {
-    alert('Bitte zuerst anmelden.');
+    showToast('Bitte zuerst anmelden.');
     return;
   }
 
@@ -3345,7 +3462,7 @@ function filterNewConversationBreeders() {
     });
 
   if (error) {
-    alert('Nachricht konnte nicht gesendet werden: ' + error.message);
+    showToast('Nachricht konnte nicht gesendet werden: ' + error.message);
     return;
   }
 
@@ -3434,10 +3551,10 @@ function filterNewConversationBreeders() {
   await loadConversations();
 }
   async function deleteConversation(conversationId) {
-  if (!confirm('Möchtest du diese Unterhaltung wirklich löschen? Die Nachrichten können danach nicht mehr angezeigt werden.')) return;
+  if (!await confirmDialog('Möchtest du diese Unterhaltung wirklich löschen? Die Nachrichten können danach nicht mehr angezeigt werden.')) return;
   const { data: sessionData } = await supabaseClient.auth.getSession();
   const user = sessionData.session?.user;
-  if (!user) { alert('Bitte zuerst anmelden.'); return; }
+  if (!user) { showToast('Bitte zuerst anmelden.'); return; }
 
   const { error } = await supabaseClient
     .from('conversation_hidden')
@@ -3445,7 +3562,7 @@ function filterNewConversationBreeders() {
 
   if (error) {
     console.error('Unterhaltung konnte nicht ausgeblendet werden:', error);
-    alert('Die Unterhaltung konnte nicht aus deiner Liste entfernt werden: ' + error.message);
+    showToast('Die Unterhaltung konnte nicht aus deiner Liste entfernt werden: ' + error.message);
     return;
   }
   if (activeConversationId === conversationId) {
@@ -3606,7 +3723,7 @@ function toggleDmPedigreePicker() {
 }
 function addDmPedigreeToMessage() {
   const select = document.getElementById('dmPedigreeSelect');
-  if (!select?.value) { alert('Bitte zuerst eine Taube auswählen.'); return; }
+  if (!select?.value) { showToast('Bitte zuerst eine Taube auswählen.'); return; }
   const report = pedigreeTextReport(select.value);
   if (!report) return;
   const input = document.getElementById('messageInput');
@@ -3649,7 +3766,7 @@ async function adminReviewSale(saleId, decision) {
     'admin';
 
   if (!isAdmin) {
-    alert('Du hast keine Admin-Berechtigung.');
+    showToast('Du hast keine Admin-Berechtigung.');
     return;
   }
 
@@ -3658,7 +3775,7 @@ async function adminReviewSale(saleId, decision) {
       ? 'endgültig bestätigen'
       : 'endgültig verwerfen';
 
-  if (!confirm(
+  if (!await confirmDialog(
     'Möchtest du diesen Verkauf wirklich ' +
     actionText + '?'
   )) {
@@ -3674,7 +3791,7 @@ async function adminReviewSale(saleId, decision) {
   );
 
   if (error) {
-    alert('Fehler: ' + error.message);
+    showToast('Fehler: ' + error.message);
     return;
   }
 
@@ -3683,7 +3800,7 @@ async function adminReviewSale(saleId, decision) {
 
   const user = sessionData.session?.user;
   if (!user) {
-    alert('Bitte erneut anmelden.');
+    showToast('Bitte erneut anmelden.');
     return;
   }
 
@@ -3701,7 +3818,7 @@ async function adminReviewSale(saleId, decision) {
     console.error('Admin-Entscheidung gespeichert, Benachrichtigung aber nicht aktualisiert:', notificationError);
   }
 
-  alert(
+  showToast(
     decision === 'confirmed'
       ? 'Der Verkauf wurde bestätigt!'
       : 'Der Verkauf wurde verworfen!'
@@ -3760,23 +3877,23 @@ async function sendAdminBroadcast() {
   const { data: sessionData } = await supabaseClient.auth.getSession();
   const user = sessionData.session?.user;
   if (!user || user.app_metadata?.role !== 'admin') {
-    alert('Diese Funktion ist nur für den Admin verfügbar.');
+    showToast('Diese Funktion ist nur für den Admin verfügbar.');
     return;
   }
   const title = document.getElementById('broadcastTitle').value.trim();
   const message = document.getElementById('broadcastMessage').value.trim();
   const audience = document.getElementById('broadcastAudience').value;
-  if (!title || !message) { alert('Bitte Betreff und Nachricht ausfüllen.'); return; }
+  if (!title || !message) { showToast('Bitte Betreff und Nachricht ausfüllen.'); return; }
   let recipientIds = [];
   if (audience === 'all') {
     const { data, error } = await supabaseClient.from('breeders').select('id').eq('status', 'approved').neq('id', user.id);
-    if (error) { alert('Empfängerliste konnte nicht geladen werden: ' + error.message); return; }
+    if (error) { showToast('Empfängerliste konnte nicht geladen werden: ' + error.message); return; }
     recipientIds = (data || []).map(row => row.id);
   } else {
     recipientIds = Array.from(document.querySelectorAll('.broadcast-recipient:checked')).map(input => input.value);
   }
-  if (!recipientIds.length) { alert('Bitte mindestens einen Empfänger auswählen.'); return; }
-  if (!confirm(`Diese Benachrichtigung an ${recipientIds.length} Mitglied(er) senden?`)) return;
+  if (!recipientIds.length) { showToast('Bitte mindestens einen Empfänger auswählen.'); return; }
+  if (!await confirmDialog(`Diese Benachrichtigung an ${recipientIds.length} Mitglied(er) senden?`)) return;
   const status = document.getElementById('broadcastStatus');
   status.textContent = 'Benachrichtigungen werden versendet ...';
   const rows = recipientIds.map(recipient_id => ({
@@ -3945,7 +4062,7 @@ async function markNotificationRead(id) {
     .maybeSingle();
 
   if (lookupError || !selectedNotification) {
-    alert('Benachrichtigung konnte nicht gefunden werden.');
+    showToast('Benachrichtigung konnte nicht gefunden werden.');
     return;
   }
 
@@ -3957,7 +4074,7 @@ async function markNotificationRead(id) {
     .is('read_at', null);
 
   if (error) {
-    alert('Fehler beim Markieren: ' + error.message);
+    showToast('Fehler beim Markieren: ' + error.message);
     return;
   }
 
@@ -3967,7 +4084,7 @@ async function markNotificationRead(id) {
 
 
 async function deleteNotification(id) {
-  if (!confirm('Diese Nachricht wirklich löschen?')) return;
+  if (!await confirmDialog('Diese Nachricht wirklich löschen?')) return;
 
   const { data: sessionData } =
     await supabaseClient.auth.getSession();
@@ -3983,7 +4100,7 @@ async function deleteNotification(id) {
     .eq('recipient_id', user.id);
 
   if (error) {
-    alert('Fehler beim Löschen: ' + error.message);
+    showToast('Fehler beim Löschen: ' + error.message);
     return;
   }
 
@@ -4391,12 +4508,12 @@ async function loadMemberStats(userId) {
 }
 
 async function logoutTabaAccount() {
-  if (!confirm('Möchtest du dich wirklich abmelden?')) return;
+  if (!await confirmDialog('Möchtest du dich wirklich abmelden?')) return;
   stopIdleLogout();
   localStorage.removeItem(IDLE_LAST_ACTIVITY_KEY);
   const { error } = await supabaseClient.auth.signOut();
   if (error) {
-    alert('Abmeldung fehlgeschlagen: ' + error.message);
+    showToast('Abmeldung fehlgeschlagen: ' + error.message);
     return;
   }
   updateAccountRole(null);
