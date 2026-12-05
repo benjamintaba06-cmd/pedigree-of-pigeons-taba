@@ -164,19 +164,19 @@
   <form id="registrationForm">
     <label>Dein Name</label>
     <input id="registerName" type="text"
-      placeholder="Vor- und Nachname" maxlength="100" required>
+      placeholder="Vor- und Nachname" maxlength="100" required aria-label="Dein Name">
 
     <label>E-Mail-Adresse</label>
     <input id="registerEmail" type="email"
-      placeholder="deine@email.de" required>
+      placeholder="deine@email.de" required aria-label="E-Mail-Adresse für die Registrierung">
 
     <label>Passwort (mindestens 10 Zeichen)</label>
     <input id="registerPassword" type="password"
-      minlength="10" required>
+      minlength="10" required aria-label="Passwort für die Registrierung">
 
     <label>Einladungscode</label>
     <input id="registerCode" type="text"
-      placeholder="Dein TABA-Einladungscode" required>
+      placeholder="Dein TABA-Einladungscode" required aria-label="TABA-Einladungscode">
 
     <button class="action" type="submit">
       Konto beantragen
@@ -371,7 +371,7 @@
 <h3>Dein Bestand</h3>
 <p class="sub">Alle deine eingetragenen Tauben erscheinen hier. ✏️ <strong>Bearbeiten:</strong> Ringnummer, Name, Rasse und weitere Angaben ändern. 🗑️ <strong>Löschen:</strong> Eine Taube dauerhaft aus deinem Bestand entfernen. 🐦 <strong>Verkaufen:</strong> Eine Taube mit Preis oder „VB“ im Züchterkreis zum Verkauf anbieten. Sie erscheint dort als Verkaufsanzeige; bereits angebotene oder verkaufte Tauben können nicht erneut angeboten werden.</p>
 <div class="pigeon-filter-toolbar">
-  <div class="qr-input-row"><input id="search" type="search" placeholder="Taube nach Ringnummer, Name oder Rasse suchen …" oninput="render()"><button type="button" class="qr-scan-button" onclick="openQrScanner('search')" aria-label="QR-Code zum Suchen scannen">▦ QR scannen</button></div>
+  <div class="qr-input-row"><input id="search" type="search" placeholder="Taube nach Ringnummer, Name oder Rasse suchen …" oninput="render()" aria-label="Tauben nach Ringnummer, Name oder Rasse suchen"><button type="button" class="qr-scan-button" onclick="openQrScanner('search')" aria-label="QR-Code zum Suchen scannen">▦ QR scannen</button></div>
   <div class="pigeon-filter-selects">
     <select id="pigeonFilterSex" aria-label="Nach Geschlecht filtern" onchange="render()"><option value="">Alle Geschlechter</option><option value="male">Täuber</option><option value="female">Täubinnen</option><option value="unknown">Unbekannt</option></select>
     <select id="pigeonFilterYear" aria-label="Nach Jahrgang filtern" onchange="render()"><option value="">Alle Jahrgänge</option></select>
@@ -390,7 +390,7 @@
 <p class="sub">Verfolge die Abstammung über mehrere Generationen. Fehlende Elternteile kannst du direkt hier zuordnen oder neu anlegen.</p>
 <div class="card">
 <label>Ausgangspunkt auswählen</label>
-<div class="qr-input-row pedigree-start-row"><select id="selected" onchange="tree()"><option value="">Bitte Taube auswählen</option></select>
+<div class="qr-input-row pedigree-start-row"><select id="selected" onchange="tree()" aria-label="Taube für den Stammbaum auswählen"><option value="">Bitte Taube auswählen</option></select>
 <button type="button" class="qr-scan-button" onclick="openQrScanner('selected')" aria-label="QR-Code für Stammbaum-Ausgangspunkt scannen">▦ QR scannen</button><button type="button" class="tree-node-button pedigree-start-add" onclick="createTreeRoot()">＋ Erste Taube hinzufügen</button></div>
 <div class="pedigree-toolbar">
   <label for="pedigreeGenerations">Generationen</label>
@@ -421,7 +421,7 @@
   <p class="sub">Teile den Stammbaum mit einem freigegebenen Züchter oder erstelle eine druckbare PDF-Datei.</p>
   <label for="pedigreeBreederSearch">Züchter suchen</label>
   <input id="pedigreeBreederSearch" placeholder="Name oder Standort eingeben ..." oninput="filterPedigreeBreeders()">
-  <select id="pedigreeBreederSelect" style="width:100%;margin:10px 0">
+  <select id="pedigreeBreederSelect" style="width:100%;margin:10px 0" aria-label="Züchter für den Stammbaum auswählen">
     <option value="">Züchter auswählen ...</option>
   </select>
   <div class="pedigree-share-actions">
@@ -453,62 +453,62 @@
  <div class="taba-module-grid breeding-panels">
   <div class="taba-module-card" data-breeding-panel="pairs">
    <h3>1. Zuchtbuch & Zuchtpaare</h3>
-   <label> Täuber </label><select id="pairMale"></select>
-   <label> Täubin </label><select id="pairFemale"></select>
+   <label> Täuber </label><select id="pairMale" aria-label="Täuber für das Zuchtpaar auswählen"></select>
+   <label> Täubin </label><select id="pairFemale" aria-label="Täubin für das Zuchtpaar auswählen"></select>
    <div class="taba-form-row">
-    <div><label>Paarbildung</label><input id="pairStart" type="date"></div>
-    <div><label>Notiz</label><input id="pairNote" placeholder="z. B. Zuchtbox 4"></div>
+    <div><label>Paarbildung</label><input id="pairStart" type="date" aria-label="Beginn des Zuchtpaares"></div>
+    <div><label>Notiz</label><input id="pairNote" placeholder="z. B. Zuchtbox 4" aria-label="Notiz zum Zuchtpaar"></div>
    </div>
    <button class="action" onclick="saveBreedingPair()">Neues Zuchtpaar anlegen</button>
    <div id="pairList" class="taba-list-item taba-muted">Noch nicht geladen.</div>
   </div>
   <div class="taba-module-card hidden" data-breeding-panel="young">
    <h3>2. Jungtier erfassen</h3>
-   <label>Ringnummer *</label><input id="youngRing" placeholder="Ringnummer">
-   <label>Name</label><input id="youngName" placeholder="Name (optional)">
+   <label>Ringnummer *</label><input id="youngRing" placeholder="Ringnummer" aria-label="Ringnummer des Jungtiers">
+   <label>Name</label><input id="youngName" placeholder="Name (optional)" aria-label="Name des Jungtiers">
    <div class="taba-form-row">
-    <div><label>Geburtsdatum</label><input id="youngHatch" type="date"></div>
-    <div><label>Geschlecht</label><select id="youngSex"><option value="unknown">Unbekannt</option><option value="male">Täuber</option><option value="female">Täubin</option></select></div>
+    <div><label>Geburtsdatum</label><input id="youngHatch" type="date" aria-label="Schlupfdatum des Jungtiers"></div>
+    <div><label>Geschlecht</label><select id="youngSex" aria-label="Geschlecht des Jungtiers"><option value="unknown">Unbekannt</option><option value="male">Täuber</option><option value="female">Täubin</option></select></div>
    </div>
-   <label>Vater</label><select id="youngFather"></select>
-   <label>Mutter</label><select id="youngMother"></select>
+   <label>Vater</label><select id="youngFather" aria-label="Vater des Jungtiers auswählen"></select>
+   <label>Mutter</label><select id="youngMother" aria-label="Mutter des Jungtiers auswählen"></select>
    <button class="action" onclick="saveYoungPigeon()">Jungtier hinzufügen</button>
    <p class="taba-muted">Die ausgewählten Eltern werden direkt mit der Jungtaube im Stammbaum verknüpft.</p>
   </div>
   <div class="taba-module-card hidden" data-breeding-panel="health">
    <h3>3. Gesundheitsakte</h3>
-   <label>Taube</label><select id="healthPigeon"></select>
+   <label>Taube</label><select id="healthPigeon" aria-label="Taube für den Gesundheitseintrag auswählen"></select>
    <div class="taba-form-row">
-    <div><label>Datum</label><input id="healthDate" type="date"></div>
-    <div><label>Gewicht (g)</label><input id="healthWeight" type="number" min="0" step="1"></div>
+    <div><label>Datum</label><input id="healthDate" type="date" aria-label="Datum des Gesundheitseintrags"></div>
+    <div><label>Gewicht (g)</label><input id="healthWeight" type="number" min="0" step="1" aria-label="Gewicht der Taube in Gramm"></div>
    </div>
-   <label>Impfung / Behandlung / Befund</label><input id="healthType" placeholder="z. B. Impfung, Kontrolle">
-   <label>Notizen</label><textarea id="healthNotes" rows="2"></textarea>
+   <label>Impfung / Behandlung / Befund</label><input id="healthType" placeholder="z. B. Impfung, Kontrolle" aria-label="Art des Gesundheitseintrags">
+   <label>Notizen</label><textarea id="healthNotes" rows="2" aria-label="Notizen zum Gesundheitseintrag"></textarea>
    <button class="action" onclick="saveHealthRecord()">Eintrag erstellen</button>
    <div id="healthList" class="taba-muted"></div>
   </div>
   <div class="taba-module-card hidden" data-breeding-panel="flight">
    <h3>4. Flug- & Leistungsprotokoll</h3>
-   <label>Taube</label><select id="flightPigeon"></select>
+   <label>Taube</label><select id="flightPigeon" aria-label="Taube für das Flugergebnis auswählen"></select>
    <div class="taba-form-row">
-    <div><label>Flugdatum</label><input id="flightDate" type="date"></div>
-    <div><label>Distanz (km)</label><input id="flightDistance" type="number" min="0" step="0.1"></div>
+    <div><label>Flugdatum</label><input id="flightDate" type="date" aria-label="Datum des Flugergebnisses"></div>
+    <div><label>Distanz (km)</label><input id="flightDistance" type="number" min="0" step="0.1" aria-label="Flugdistanz in Kilometern"></div>
    </div>
    <div class="taba-form-row">
-    <div><label>Flugzeit (Min.)</label><input id="flightDuration" type="number" min="0" step="1"></div>
-    <div><label>Platzierung</label><input id="flightRank" placeholder="z. B. 12"></div>
+    <div><label>Flugzeit (Min.)</label><input id="flightDuration" type="number" min="0" step="1" aria-label="Flugdauer in Minuten"></div>
+    <div><label>Platzierung</label><input id="flightRank" placeholder="z. B. 12" aria-label="Platzierung im Flug"></div>
    </div>
-   <label>Wettflug / Bemerkung</label><input id="flightNotes" placeholder="Veranstaltung, Wetter, Ergebnis">
+   <label>Wettflug / Bemerkung</label><input id="flightNotes" placeholder="Veranstaltung, Wetter, Ergebnis" aria-label="Notizen zum Flugergebnis">
    <button class="action" onclick="saveFlightRecord()">Leistung dokumentieren</button>
    <div id="flightList" class="taba-muted"></div>
   </div>
   <div class="taba-module-card hidden" data-breeding-panel="calendar">
    <h3>5. Zuchtkalender</h3>
    <p class="taba-muted">Termine werden aus Paarbildung und Zucht-Ereignissen angezeigt. Eigene Erinnerungen kannst du ergänzen.</p>
-   <label>Termin</label><input id="eventTitle" placeholder="z. B. Schlupfkontrolle">
+   <label>Termin</label><input id="eventTitle" placeholder="z. B. Schlupfkontrolle" aria-label="Titel des Zuchtereignisses">
    <div class="taba-form-row">
-    <div><label>Datum</label><input id="eventDate" type="date"></div>
-    <div><label>Bezug (optional)</label><select id="eventPair"></select></div>
+    <div><label>Datum</label><input id="eventDate" type="date" aria-label="Datum des Zuchtereignisses"></div>
+    <div><label>Bezug (optional)</label><select id="eventPair" aria-label="Zuchtpaar für das Ereignis auswählen"></select></div>
    </div>
    <button class="action" onclick="saveBreedingEvent()">Termin speichern</button>
    <div id="calendarList" class="taba-muted"></div>
@@ -527,12 +527,12 @@
   </p>
 
   <label>Welche Taube möchtest du anbieten?</label>
-  <select id="sellPigeonSelect">
+  <select id="sellPigeonSelect" aria-label="Taube für die Verkaufsanzeige auswählen">
     <option value="">Bitte Taube auswählen</option>
   </select>
 
   <label>Verkaufspreis in Euro (optional)</label>
-  <input id="sellPrice" type="number" min="0.01" step="0.01" placeholder="Leer lassen für VB">
+  <input id="sellPrice" type="number" min="0.01" step="0.01" placeholder="Leer lassen für VB" aria-label="Verkaufspreis in Euro, optional">
   <p class="sub">Ohne Preisangabe wird die Anzeige automatisch mit „VB“ gekennzeichnet.</p>
 
   <button class="action" onclick="submitPigeonSale()">
@@ -563,7 +563,7 @@
   </div>
   <div id="breederPanel-directory" class="breeder-panel hidden">
   <h3>👥 Züchterverzeichnis</h3>
-  <input id="breederSearch" type="search" placeholder="🔎 Züchter nach Name, Ort oder Zuchtinteresse suchen ..." oninput="filterBreederDirectory()" style="width:100%;box-sizing:border-box;margin:8px 0 14px">
+  <input id="breederSearch" type="search" placeholder="🔎 Züchter nach Name, Ort oder Zuchtinteresse suchen ..." oninput="filterBreederDirectory()" style="width:100%;box-sizing:border-box;margin:8px 0 14px" aria-label="Züchter nach Name, Ort oder Zuchtinteresse suchen">
   <div id="breedersList">
     <p class="sub">Züchter werden geladen ...</p>
   </div>
