@@ -2734,6 +2734,45 @@ async function updateUnreadCount() {
   await updateMessageUnreadBadge(user, unreadMessages);
 }
 
+let tabaBadgeRealtimeChannel = null;
+let tabaBadgeRealtimeUserId = null;
+
+function startTabaBadgeRealtime(user) {
+  if (!user?.id || tabaBadgeRealtimeUserId === user.id) return;
+  if (tabaBadgeRealtimeChannel) supabaseClient.removeChannel(tabaBadgeRealtimeChannel);
+
+  tabaBadgeRealtimeUserId = user.id;
+  tabaBadgeRealtimeChannel = supabaseClient
+    .channel('taba-app-icon-badge-' + user.id)
+    .on('postgres_changes', {
+      event: '*',
+      schema: 'public',
+      table: 'messages',
+      filter: 'sender_id=neq.' + user.id
+    }, () => updateUnreadCount())
+    .on('postgres_changes', {
+      event: '*',
+      schema: 'public',
+      table: 'notifications',
+      filter: 'recipient_id=eq.' + user.id
+    }, () => updateUnreadCount())
+    .subscribe(status => {
+      if (status === 'SUBSCRIBED') updateUnreadCount();
+    });
+}
+
+function stopTabaBadgeRealtime() {
+  if (tabaBadgeRealtimeChannel) supabaseClient.removeChannel(tabaBadgeRealtimeChannel);
+  tabaBadgeRealtimeChannel = null;
+  tabaBadgeRealtimeUserId = null;
+  updateTabaAppIconBadge(0);
+}
+
+window.addEventListener('focus', () => updateUnreadCount());
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'visible') updateUnreadCount();
+});
+
 
 let communityPostPreviewUrl = null;
 
@@ -3667,6 +3706,30 @@ function addDmPedigreeToMessage() {
   input.focus();
 }
 
+async function updateTabaAppIconBadge(count) {
+  const unreadTotal = Math.max(0, Number(count) || 0);
+  try {
+    if (unreadTotal > 0) {
+      if (typeof navigator.setAppBadge === 'function') {
+        await navigator.setAppBadge(unreadTotal);
+      } else if ('serviceWorker' in navigator) {
+        const registration = await navigator.serviceWorker.getRegistration();
+        if (typeof registration?.setAppBadge === 'function') await registration.setAppBadge(unreadTotal);
+      }
+    } else {
+      if (typeof navigator.clearAppBadge === 'function') {
+        await navigator.clearAppBadge();
+      } else if ('serviceWorker' in navigator) {
+        const registration = await navigator.serviceWorker.getRegistration();
+        if (typeof registration?.clearAppBadge === 'function') await registration.clearAppBadge();
+      }
+    }
+  } catch (error) {
+    // Nicht jeder Browser bzw. jede nicht installierte PWA unterstützt App-Icon-Badges.
+    console.debug('App-Symbol-Badge ist auf diesem Gerät nicht verfügbar:', error);
+  }
+}
+
 async function updateMessageUnreadBadge(user, unreadMessages) {
   const navBadge = document.getElementById('unreadCount');
   const conversationDot = document.getElementById('conversationTabDot');
@@ -3679,6 +3742,7 @@ async function updateMessageUnreadBadge(user, unreadMessages) {
     .eq('recipient_id', user.id)
     .is('read_at', null);
   const unreadNotificationCount = error ? 0 : (count || 0);
+  const totalUnread = unreadConversationCount + unreadNotificationCount;
 
   if (conversationDot) conversationDot.classList.toggle('hidden', unreadConversationCount === 0);
   if (notificationDot) notificationDot.classList.toggle('hidden', unreadNotificationCount === 0);
@@ -3690,6 +3754,9 @@ async function updateMessageUnreadBadge(user, unreadMessages) {
       ? `${unreadConversationCount} ungelesene Nachrichten`
       : '';
   }
+
+  // Numerischer Zähler am installierten PWA-App-Symbol (Chats + Benachrichtigungen).
+  await updateTabaAppIconBadge(totalUnread);
 }
 
 async function adminReviewSale(saleId, decision) {
@@ -4784,6 +4851,16 @@ supabaseClient.auth.onAuthStateChange((event, session) => {
       showTabaPasswordRecovery('Der Wiederherstellungslink wurde bestätigt. Lege jetzt dein neues Passwort fest.');
     }
   }
+
+  // Supabase-Aufrufe erst nach dem Auth-Callback ausführen, um Auth-Locks nicht zu blockieren.
+  Promise.resolve().then(() => {
+    if (session?.user) {
+      startTabaBadgeRealtime(session.user);
+      updateUnreadCount();
+    } else if (event === 'SIGNED_OUT') {
+      stopTabaBadgeRealtime();
+    }
+  });
 });
 
 checkLogin();
