@@ -3709,20 +3709,10 @@ function addDmPedigreeToMessage() {
 async function updateTabaAppIconBadge(count) {
   const unreadTotal = Math.max(0, Number(count) || 0);
   try {
-    if (unreadTotal > 0) {
-      if (typeof navigator.setAppBadge === 'function') {
-        await navigator.setAppBadge(unreadTotal);
-      } else if ('serviceWorker' in navigator) {
-        const registration = await navigator.serviceWorker.getRegistration();
-        if (typeof registration?.setAppBadge === 'function') await registration.setAppBadge(unreadTotal);
-      }
-    } else {
-      if (typeof navigator.clearAppBadge === 'function') {
-        await navigator.clearAppBadge();
-      } else if ('serviceWorker' in navigator) {
-        const registration = await navigator.serviceWorker.getRegistration();
-        if (typeof registration?.clearAppBadge === 'function') await registration.clearAppBadge();
-      }
+    if (unreadTotal > 0 && typeof navigator.setAppBadge === 'function') {
+      await navigator.setAppBadge(unreadTotal);
+    } else if (unreadTotal === 0 && typeof navigator.clearAppBadge === 'function') {
+      await navigator.clearAppBadge();
     }
   } catch (error) {
     // Nicht jeder Browser bzw. jede nicht installierte PWA unterstützt App-Icon-Badges.
