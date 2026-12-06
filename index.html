@@ -210,7 +210,7 @@
       <h2 class="dashboard-title-link" role="link" tabindex="0" aria-label="Zu Meine Tauben wechseln" onclick="showById(\'pigeons\')" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();showById(\'pigeons\')}">Deine Zucht. Dein Überblick.</h2>
       <p>Alle wichtigen Informationen zu deinem Bestand und deinen Zuchtaktivitäten – klar und an einem Ort.</p>
       <div class="dashboard-hero-actions">
-        <button class="action" type="button" onclick="showById('pigeons');document.getElementById('ring')?.focus()">＋ Taube hinzufügen</button>
+        <button class="action" type="button" onclick="openPigeonWizard()">＋ Taube hinzufügen</button>
         <button class="dashboard-ghost" type="button" onclick="showById('pedigree')">🌳 Stammbaum öffnen</button>
       </div>
     </div>
@@ -312,7 +312,7 @@
 <section id="pigeons">
 <h2>Meine Tauben</h2>
 <p class="sub">Deine persönliche Taubendatenbank.</p>
-<div class="card pigeon-wizard-card" id="pigeonWizard">
+<div class="card pigeon-wizard-card hidden" id="pigeonWizard">
   <div class="pigeon-wizard-heading"><div><span class="dashboard-kicker">DEINE TAUBENKARTEI</span><h3>Neue Taube hinzufügen</h3><p class="sub">In wenigen Schritten zu einem vollständigen Taubenprofil.</p></div><span class="wizard-step-count" id="wizardStepCount">Schritt 1 von 5</span></div>
   <div class="pigeon-wizard-progress" role="progressbar" aria-label="Fortschritt beim Anlegen einer Taube" aria-valuemin="1" aria-valuemax="5" aria-valuenow="1"><span id="pigeonWizardProgress"></span></div>
   <div class="pigeon-wizard-step-indicators" aria-hidden="true"><span class="active">Grunddaten</span><span>Eigenschaften</span><span>Abstammung</span><span>Foto</span><span>Prüfen</span></div>
@@ -1442,6 +1442,7 @@ function show(id, btn) {
   if (btn) btn.classList.add('active');
 
   if (id === 'pigeons' || id === 'sellPigeon') {
+    document.getElementById('pigeonWizard')?.classList.add('hidden');
     loadPigeons();
   }
   if (id === 'dashboard') {
@@ -1487,6 +1488,14 @@ function show(id, btn) {
 function showById(id){
  const button = document.querySelector("nav button[onclick=\"show('" + id + "',this)\"]");
  show(id, button || null);
+}
+
+function openPigeonWizard(){
+  showById('pigeons');
+  const wizard=document.getElementById('pigeonWizard');
+  wizard?.classList.remove('hidden');
+  document.getElementById('ring')?.focus({preventScroll:true});
+  wizard?.scrollIntoView({behavior:'smooth',block:'start'});
 }
 
 function showMarketplace(button){
