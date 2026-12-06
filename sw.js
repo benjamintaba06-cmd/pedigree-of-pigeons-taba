@@ -43,7 +43,13 @@ self.addEventListener("push", event => {
     renotify: false,
     data: { url: payload.url || "/" }
   };
-  event.waitUntil(self.registration.showNotification(title, options));
+  const badgePromise = typeof self.registration.setAppBadge === "function"
+    ? self.registration.setAppBadge().catch(() => {})
+    : Promise.resolve();
+  event.waitUntil(Promise.all([
+    self.registration.showNotification(title, options),
+    badgePromise
+  ]));
 });
 
 self.addEventListener("notificationclick", event => {
