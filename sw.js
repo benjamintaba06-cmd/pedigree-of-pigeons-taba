@@ -1,4 +1,4 @@
-const CACHE_NAME = "taba-shell-v9";
+const CACHE_NAME = "taba-shell-v10";
 const APP_SHELL = ["/", "/manifest.webmanifest", "/icons/icon.svg", "/icons/icon-192.png"];
 
 self.addEventListener("install", event => {
@@ -43,8 +43,8 @@ self.addEventListener("push", event => {
     renotify: false,
     data: { url: payload.url || "/" }
   };
-  const badgePromise = typeof self.registration.setAppBadge === "function"
-    ? self.registration.setAppBadge().catch(() => {})
+  const badgePromise = typeof self.navigator?.setAppBadge === "function"
+    ? self.navigator.setAppBadge().catch(() => {})
     : Promise.resolve();
   event.waitUntil(Promise.all([
     self.registration.showNotification(title, options),
