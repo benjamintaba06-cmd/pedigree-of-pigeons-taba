@@ -581,3 +581,16 @@ html body .marketplace-heading-row .marketplace-create-button:hover{
   html body .marketplace-heading-row{align-items:flex-start;gap:10px}
   html body .marketplace-heading-row .marketplace-create-button{padding:10px 12px!important;font-size:12px}
 }
+
+
+/* Mobile-Fix: lange Überschrift im Züchterverzeichnis innerhalb der Kachel halten. */
+@media (max-width: 600px) {
+  html body .dashboard-community-actions button.dashboard-community-action:nth-child(3) > strong {
+    max-width: 100% !important;
+    font-size: clamp(14px, 4.6vw, 17px) !important;
+    letter-spacing: -0.025em !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: clip !important;
+  }
+}
