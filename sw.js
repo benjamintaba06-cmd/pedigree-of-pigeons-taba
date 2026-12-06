@@ -43,9 +43,17 @@ self.addEventListener("push", event => {
     renotify: false,
     data: { url: payload.url || "/" }
   };
-  const badgePromise = typeof self.navigator?.setAppBadge === "function"
-    ? self.navigator.setAppBadge().catch(() => {})
-    : Promise.resolve();
+  const unreadCount = Number(payload.unreadCount);
+  let badgePromise = Promise.resolve();
+  if (typeof self.navigator?.setAppBadge === "function") {
+    if (Number.isFinite(unreadCount) && unreadCount > 0) {
+      badgePromise = self.navigator.setAppBadge(unreadCount).catch(() => {});
+    } else if (Number.isFinite(unreadCount) && unreadCount === 0 && typeof self.navigator.clearAppBadge === "function") {
+      badgePromise = self.navigator.clearAppBadge().catch(() => {});
+    } else {
+      badgePromise = self.navigator.setAppBadge().catch(() => {});
+    }
+  }
   event.waitUntil(Promise.all([
     self.registration.showNotification(title, options),
     badgePromise
