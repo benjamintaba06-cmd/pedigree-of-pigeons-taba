@@ -2451,3 +2451,16 @@ footer nav.footer-legal-nav .footer-contact-link:focus-visible{
     grid-template-columns:1fr;
   }
 }
+
+
+/* Dezente Goldkontur für jede einzelne Taube in der Dashboard-Kollektion. */
+.dashboard-bird{
+  border:1px solid #d8c79e!important;
+  box-shadow:0 2px 8px rgba(139,116,69,.055);
+  transition:border-color .18s ease,box-shadow .18s ease,transform .18s ease;
+}
+.dashboard-bird:hover,
+.dashboard-bird:focus-within{
+  border-color:#b99a5b!important;
+  box-shadow:0 5px 14px rgba(139,116,69,.12);
+}
