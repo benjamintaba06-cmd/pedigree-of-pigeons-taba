@@ -1264,7 +1264,7 @@ async function loadTabaPublicEvents() {
       if(error)list.textContent='Deine Erinnerungen konnten nicht geladen werden.';
       else{
         const future=(data||[]).filter(x=>new Date(x.starts_at)>=new Date());
-        list.innerHTML=future.length?future.map(x=>`<div class="calendar-reminder-row"><div><strong>${esc(x.title)}</strong><small>${esc(new Date(x.starts_at).toLocaleString('de-DE',{dateStyle:'medium',timeStyle:'short'}))}${x.reminder_at?' · Erinnerung: '+esc(new Date(x.reminder_at).toLocaleString('de-DE',{dateStyle:'medium',timeStyle:'short'})):''}</small></div><div class="calendar-reminder-row-actions"><button type="button" onclick="editPersonalCalendarReminder('${x.id}')">Bearbeiten</button><button type="button" class="calendar-delete-button" onclick="deletePersonalCalendarReminder('${x.id}')">Löschen</button></div></div>`).join(''):'Du hast noch keine zukünftigen persönlichen Erinnerungen gespeichert.';
+        list.innerHTML=future.length?future.map(x=>`<div class="calendar-reminder-row"><div><strong>${esc(x.title)}</strong><small>${esc(new Date(x.starts_at).toLocaleString('de-DE',{dateStyle:'medium',timeStyle:'short'}))}${x.notes?.startsWith('Zuchttermin')?' · Zuchttermin':''}${x.reminder_at?' · Erinnerung: '+esc(new Date(x.reminder_at).toLocaleString('de-DE',{dateStyle:'medium',timeStyle:'short'})):''}</small></div><div class="calendar-reminder-row-actions"><button type="button" onclick="editPersonalCalendarReminder('${x.id}')">Bearbeiten</button><button type="button" class="calendar-delete-button" onclick="deletePersonalCalendarReminder('${x.id}')">Löschen</button></div></div>`).join(''):'Keine offenen Erinnerungen vorhanden.';
       }
     }
   }
