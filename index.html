@@ -432,7 +432,7 @@
 
 <section id="breeding" class="hidden">
  <h2>Zucht & Gesundheit</h2>
- <p class="sub">Verwalte Zuchtpaare, Jungtiere, Gesundheitsdaten, Flugleistungen und Termine übersichtlich in eigenen Bereichen.</p>
+ <p class="sub">Verwalte Zuchtpaare, Jungtiere, Gesundheitsdaten und Flugleistungen übersichtlich in eigenen Bereichen. Alle Termine und Erinnerungen findest du zentral im TABA-Kalender.</p>
  <div class="breeding-subnav" role="tablist" aria-label="Zucht und Gesundheit">
   <button type="button" class="action active" data-breeding-nav="pairs" onclick="showBreedingPanel('pairs',this)">🧬 Zuchtpaare</button>
   <button type="button" class="action" data-breeding-nav="young" onclick="showBreedingPanel('young',this)">🌱 Jungtiere</button>
@@ -4655,7 +4655,6 @@ async function loadBreedingHub() {
  const pairData=pairs.data||[];
  tabaBreedingPairsCache=pairData;
  const pairTitle=p=>p.box_name||p.note||p.notes||'Zuchtbox ohne Namen';
- if(pairSel) pairSel.innerHTML='<option value="">Ohne Paarbezug</option>'+pairData.map(p=>`<option value="${p.id}">${esc(pairTitle(p))} · ${esc(birdLabel(p.male_id))} × ${esc(birdLabel(p.female_id))}</option>`).join('');
  const birdSlot=(id,role)=>{
    const bird=birdById(id);
    if(!bird)return `<article class="breeding-box-bird breeding-box-vacant"><span class="breeding-box-role">${role}</span><div class="breeding-box-placeholder">Noch nicht besetzt</div></article>`;
@@ -4666,7 +4665,6 @@ async function loadBreedingHub() {
  document.getElementById('healthList').innerHTML=(health.data||[]).map(r=>`<div class="taba-list-item"><strong>${esc(birdLabel(r.pigeon_id))}</strong> · ${esc(r.record_date||'')}<div>${esc(r.record_type||'Eintrag')} ${r.weight_grams?`· ${r.weight_grams} g`:''}</div><div class="taba-muted">${esc(r.notes||'')}</div></div>`).join('')||'Noch keine Gesundheitsdaten.';
  renderTabaPerformanceChart(birds,health.data||[],flights.data||[]);
  document.getElementById('flightList').innerHTML=(flights.data||[]).map(r=>`<div class="taba-list-item"><strong>${esc(birdLabel(r.pigeon_id))}</strong> · ${esc(r.flight_date||'')}<div>${r.distance_km??'–'} km · ${r.duration_minutes??'–'} Min. · Platz ${esc(r.placement||'–')}</div><div class="taba-muted">${esc(r.notes||'')}</div></div>`).join('')||'Noch keine Flugleistungen.';
- document.getElementById('calendarList').innerHTML=(events.data||[]).map(e=>`<div class="taba-list-item"><strong>${esc(e.event_date)}</strong> · ${esc(e.title)}</div>`).join('')||'Noch keine Termine.';
 }
 let tabaBreedingPairsCache=[];
 async function saveBreedingPair(){
