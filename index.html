@@ -304,7 +304,7 @@
     </div>
   </details>
   <div class="card">
-    <h3>Meine gespeicherten Erinnerungen</h3>
+    <h3>Offene Erinnerungen</h3>
     <div id="myCalendarReminders" class="taba-muted">Erinnerungen werden geladen …</div>
   </div>
 </section>
@@ -438,8 +438,7 @@
   <button type="button" class="action" data-breeding-nav="young" onclick="showBreedingPanel('young',this)">🌱 Jungtiere</button>
   <button type="button" class="action" data-breeding-nav="health" onclick="showBreedingPanel('health',this)">🩺 Gesundheitsakte</button>
   <button type="button" class="action" data-breeding-nav="flight" onclick="showBreedingPanel('flight',this)">🏁 Flugleistungen</button>
-  <button type="button" class="action" data-breeding-nav="calendar" onclick="showBreedingPanel('calendar',this)">📅 Zuchtkalender</button>
- </div>
+   </div>
  <div class="taba-module-grid breeding-panels">
   <div class="taba-module-card" data-breeding-panel="pairs">
    <h3>1. Zuchtbuch & Zuchtpaare</h3>
@@ -492,17 +491,6 @@
    <label>Wettflug / Bemerkung</label><input id="flightNotes" placeholder="Veranstaltung, Wetter, Ergebnis" aria-label="Notizen zum Flugergebnis">
    <button class="action" onclick="saveFlightRecord()">Leistung dokumentieren</button>
    <div id="flightList" class="taba-muted"></div>
-  </div>
-  <div class="taba-module-card hidden" data-breeding-panel="calendar">
-   <h3>5. Zuchtkalender</h3>
-   <p class="taba-muted">Termine werden aus Paarbildung und Zucht-Ereignissen angezeigt. Eigene Erinnerungen kannst du ergänzen.</p>
-   <label>Termin</label><input id="eventTitle" placeholder="z. B. Schlupfkontrolle" aria-label="Titel des Zuchtereignisses">
-   <div class="taba-form-row">
-    <div><label>Datum</label><input id="eventDate" type="date" aria-label="Datum des Zuchtereignisses"></div>
-    <div><label>Bezug (optional)</label><select id="eventPair" aria-label="Zuchtpaar für das Ereignis auswählen"></select></div>
-   </div>
-   <button class="action" onclick="saveBreedingEvent()">Termin speichern</button>
-   <div id="calendarList" class="taba-muted"></div>
   </div>
  </div>
  <div class="card taba-performance-overview hidden" data-breeding-panel="flight">
@@ -4654,17 +4642,14 @@ async function loadBreedingHub() {
  tabaOptions('pairMale',birds.filter(p=>p.sex==='male'),'Täuber auswählen');
  tabaOptions('pairFemale',birds.filter(p=>p.sex==='female'),'Täubin auswählen');
  ['youngFather','youngMother','healthPigeon','flightPigeon'].forEach(id=>tabaOptions(id,birds));
- const pairSel=document.getElementById('eventPair');
- if(pairSel) pairSel.innerHTML='<option value="">Ohne Paarbezug</option>';
- ['pairStart','healthDate','flightDate','eventDate'].forEach(id=>{if(!tabaVal(id))tabaSet(id,tabaToday());});
- const [pairs,health,flights,events]=await Promise.all([
+ ['pairStart','healthDate','flightDate'].forEach(id=>{if(!tabaVal(id))tabaSet(id,tabaToday());});
+ const [pairs,health,flights]=await Promise.all([
   supabaseClient.from('taba_breeding_pairs').select('id,male_id,female_id,pair_date,note,notes,box_name,created_at').eq('owner_id',user.id).order('pair_date',{ascending:false}),
   supabaseClient.from('taba_pigeon_health').select('id,pigeon_id,record_date,weight_grams,record_type,notes').eq('owner_id',user.id).order('record_date',{ascending:false}).limit(1000),
-  supabaseClient.from('taba_flight_results').select('id,pigeon_id,flight_date,distance_km,duration_minutes,placement,notes').eq('owner_id',user.id).order('flight_date',{ascending:false}).limit(1000),
-  supabaseClient.from('taba_breeding_events').select('id,title,event_date,pair_id').eq('owner_id',user.id).order('event_date',{ascending:true})
+  supabaseClient.from('taba_flight_results').select('id,pigeon_id,flight_date,distance_km,duration_minutes,placement,notes').eq('owner_id',user.id).order('flight_date',{ascending:false}).limit(1000)
  ]);
- const errs=[pairs,health,flights,events].filter(x=>x.error);
- if(errs.length){tabaStatus('Supabase-Erweiterungstabellen fehlen oder sind nicht freigegeben. Bitte die beigefügte SQL-Migration im Supabase SQL Editor ausführen. Details: '+errs[0].error.message,true);return;}
+ const errs=[pairs,health,flights].filter(x=>x.error);
+ if(errs.length){tabaStatus('Supabase-Erweiterungstabellen fehlen oder sind nicht freigegeben. Details: '+errs[0].error.message,true);return;}
  const birdById=id=>id?birds.find(x=>String(x.id)===String(id)):null;
  const birdLabel=id=>{if(!id)return 'Noch nicht besetzt';const p=birdById(id);return p?`${p.ring}${p.name?' – '+p.name:''}`:'Taube nicht im Bestand';};
  const pairData=pairs.data||[];
@@ -4772,12 +4757,6 @@ async function saveFlightRecord(){
  const dist=tabaVal('flightDistance'),dur=tabaVal('flightDuration');
  const {error}=await supabaseClient.from('taba_flight_results').insert({owner_id:user.id,pigeon_id:pigeon,flight_date:tabaVal('flightDate')||tabaToday(),distance_km:dist?Number(dist):null,duration_minutes:dur?Number(dur):null,placement:tabaVal('flightRank')||null,notes:tabaVal('flightNotes')||null});
  if(error){tabaStatus(error.message,true);return;}tabaSet('flightNotes','');tabaStatus('Flugleistung gespeichert.');await loadBreedingHub();
-}
-async function saveBreedingEvent(){
- const user=await tabaUser();if(!user)return;const title=tabaVal('eventTitle'),date=tabaVal('eventDate');
- if(!title||!date){tabaStatus('Bitte Titel und Datum für den Termin angeben.',true);return;}
- const {error}=await supabaseClient.from('taba_breeding_events').insert({owner_id:user.id,title,event_date:date,pair_id:tabaVal('eventPair')||null});
- if(error){tabaStatus(error.message,true);return;}tabaSet('eventTitle','');tabaStatus('Termin im Zuchtkalender gespeichert.');await loadBreedingHub();
 }
 async function createPedigreeShare(){
  const user=await tabaUser();if(!user)return;const pigeon=tabaVal('sharePigeon'),recipient=tabaVal('shareBreederId');
@@ -4967,10 +4946,9 @@ async function loadTabaDashboardDetails(){
     return;
   }
   const now=new Date(), nowIso=now.toISOString(), today=now.toISOString().slice(0,10);
-  const [pairsResult,calendarResult,breedingEventsResult]=await Promise.all([
+  const [pairsResult,calendarResult]=await Promise.all([
     supabaseClient.from('taba_breeding_pairs').select('id,status,male_id,female_id,pair_date,created_at',{count:'exact'}).eq('owner_id',user.id).eq('status','active').order('created_at',{ascending:false}).limit(4),
-    supabaseClient.from('taba_calendar_events').select('id,title,starts_at,reminder_at,pigeon_id,pair_id').eq('owner_id',user.id).gte('starts_at',nowIso).order('starts_at',{ascending:true}).limit(20),
-    supabaseClient.from('taba_breeding_events').select('id,title,event_date,pair_id').eq('owner_id',user.id).gte('event_date',today).order('event_date',{ascending:true}).limit(10)
+    supabaseClient.from('taba_calendar_events').select('id,title,starts_at,reminder_at,pigeon_id,pair_id').eq('owner_id',user.id).gte('starts_at',nowIso).order('starts_at',{ascending:true}).limit(20)
   ]);
   if(requestId!==dashboardDetailsRequest)return;
   const pairCount=pairsResult.count??(pairsResult.data||[]).length;
@@ -4989,9 +4967,8 @@ async function loadTabaDashboardDetails(){
     :'<p class="sub">Noch keine aktiven Zuchtpaare. Lege im Bereich „Zucht & Gesundheit“ dein erstes Paar an.</p>';
 
   const calendarEvents=(calendarResult.data||[]).map(item=>({id:'c-'+item.id,title:item.title,date:item.starts_at,reminder_at:item.reminder_at,kind:'Termin'}));
-  const breedingEvents=(breedingEventsResult.data||[]).map(item=>({id:'b-'+item.id,title:item.title,date:item.event_date,reminder_at:null,kind:'Zuchtereignis'}));
-  const upcoming=[...calendarEvents,...breedingEvents].filter(item=>item.date).sort((a,b)=>new Date(a.date)-new Date(b.date)).slice(0,4);
-  if(eventsHost)eventsHost.innerHTML=(calendarResult.error&&breedingEventsResult.error)
+  const upcoming=calendarEvents.filter(item=>item.date).sort((a,b)=>new Date(a.date)-new Date(b.date)).slice(0,4);
+  if(eventsHost)eventsHost.innerHTML=calendarResult.error
     ?'<p class="sub">Termine konnten gerade nicht geladen werden.</p>'
     :upcoming.length?upcoming.map(item=>{
       const date=new Date(item.date);
