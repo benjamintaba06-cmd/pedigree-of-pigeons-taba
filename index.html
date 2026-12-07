@@ -447,10 +447,11 @@
    <label> Täubin </label><select id="pairFemale" aria-label="Täubin für das Zuchtpaar auswählen"></select>
    <div class="taba-form-row">
     <div><label>Paarbildung</label><input id="pairStart" type="date" aria-label="Beginn des Zuchtpaares"></div>
-    <div><label>Notiz</label><input id="pairNote" placeholder="z. B. Zuchtbox 4" aria-label="Notiz zum Zuchtpaar"></div>
+    <div><label>Zuchtboxname *</label><input id="pairBoxName" placeholder="z. B. Zuchtbox 4" aria-label="Name der Zuchtbox" required></div>
    </div>
-   <button class="action" onclick="saveBreedingPair()">Neues Zuchtpaar anlegen</button>
-   <div id="pairList" class="taba-list-item taba-muted">Noch nicht geladen.</div>
+   <button class="action" onclick="saveBreedingPair()">Zuchtbox speichern</button>
+   <div class="breeding-box-toolbar"><p class="taba-muted">Jede Zuchtbox zeigt beide Plätze – auch wenn zunächst nur eine Taube zugeordnet ist.</p><button type="button" class="action" onclick="printBreedingBoxes()">🖨️ Zuchtboxen drucken</button></div>
+   <div id="pairList" class="breeding-box-list taba-muted">Noch nicht geladen.</div>
   </div>
   <div class="taba-module-card hidden" data-breeding-panel="young">
    <h3>2. Jungtier erfassen</h3>
@@ -4657,28 +4658,97 @@ async function loadBreedingHub() {
  if(pairSel) pairSel.innerHTML='<option value="">Ohne Paarbezug</option>';
  ['pairStart','healthDate','flightDate','eventDate'].forEach(id=>{if(!tabaVal(id))tabaSet(id,tabaToday());});
  const [pairs,health,flights,events]=await Promise.all([
-  supabaseClient.from('taba_breeding_pairs').select('id,male_id,female_id,pair_date,note,created_at').eq('owner_id',user.id).order('pair_date',{ascending:false}),
+  supabaseClient.from('taba_breeding_pairs').select('id,male_id,female_id,pair_date,note,notes,box_name,created_at').eq('owner_id',user.id).order('pair_date',{ascending:false}),
   supabaseClient.from('taba_pigeon_health').select('id,pigeon_id,record_date,weight_grams,record_type,notes').eq('owner_id',user.id).order('record_date',{ascending:false}).limit(1000),
   supabaseClient.from('taba_flight_results').select('id,pigeon_id,flight_date,distance_km,duration_minutes,placement,notes').eq('owner_id',user.id).order('flight_date',{ascending:false}).limit(1000),
   supabaseClient.from('taba_breeding_events').select('id,title,event_date,pair_id').eq('owner_id',user.id).order('event_date',{ascending:true})
  ]);
  const errs=[pairs,health,flights,events].filter(x=>x.error);
  if(errs.length){tabaStatus('Supabase-Erweiterungstabellen fehlen oder sind nicht freigegeben. Bitte die beigefügte SQL-Migration im Supabase SQL Editor ausführen. Details: '+errs[0].error.message,true);return;}
- const birdLabel=id=>{const p=birds.find(x=>String(x.id)===String(id));return p?`${p.ring}${p.name?' – '+p.name:''}`:'Taube nicht im Bestand';};
+ const birdById=id=>id?birds.find(x=>String(x.id)===String(id)):null;
+ const birdLabel=id=>{if(!id)return 'Noch nicht besetzt';const p=birdById(id);return p?`${p.ring}${p.name?' – '+p.name:''}`:'Taube nicht im Bestand';};
  const pairData=pairs.data||[];
- if(pairSel) pairSel.innerHTML='<option value="">Ohne Paarbezug</option>'+pairData.map(p=>`<option value="${p.id}">${esc(birdLabel(p.male_id))} × ${esc(birdLabel(p.female_id))}</option>`).join('');
- document.getElementById('pairList').innerHTML=pairData.map(p=>`<div class="taba-list-item"><strong>${esc(birdLabel(p.male_id))} × ${esc(birdLabel(p.female_id))}</strong><div class="taba-muted">${esc(p.pair_date||'')} ${esc(p.note||'')}</div></div>`).join('')||'Noch keine Zuchtpaare gespeichert.';
+ tabaBreedingPairsCache=pairData;
+ const pairTitle=p=>p.box_name||p.note||p.notes||'Zuchtbox ohne Namen';
+ if(pairSel) pairSel.innerHTML='<option value="">Ohne Paarbezug</option>'+pairData.map(p=>`<option value="${p.id}">${esc(pairTitle(p))} · ${esc(birdLabel(p.male_id))} × ${esc(birdLabel(p.female_id))}</option>`).join('');
+ const birdSlot=(id,role)=>{
+   const bird=birdById(id);
+   if(!bird)return `<article class="breeding-box-bird breeding-box-vacant"><span class="breeding-box-role">${role}</span><div class="breeding-box-placeholder">Noch nicht besetzt</div></article>`;
+   const photo=bird.photo_url?`<img src="${esc(bird.photo_url)}" alt="Foto ${esc(bird.ring||'Taube')}">`:'<div class="breeding-box-placeholder">🕊️</div>';
+   return `<article class="breeding-box-bird"><span class="breeding-box-role">${role}</span>${photo}<strong>${esc(bird.ring||'Ohne Ringnummer')}</strong><small>${esc(bird.name||'Ohne Namen')}</small></article>`;
+ };
+ document.getElementById('pairList').innerHTML=pairData.map(p=>`<article class="breeding-box-card"><header><span>ZUCHTBOX</span><h4>${esc(pairTitle(p))}</h4></header><div class="breeding-box-birds">${birdSlot(p.male_id,'Täuber')}${birdSlot(p.female_id,'Täubin')}</div><footer>${esc(p.pair_date||'')} ${p.note&&p.box_name?'<span>'+esc(p.note)+'</span>':''}</footer></article>`).join('')||'<p class="taba-muted">Noch keine Zuchtboxen angelegt.</p>';
  document.getElementById('healthList').innerHTML=(health.data||[]).map(r=>`<div class="taba-list-item"><strong>${esc(birdLabel(r.pigeon_id))}</strong> · ${esc(r.record_date||'')}<div>${esc(r.record_type||'Eintrag')} ${r.weight_grams?`· ${r.weight_grams} g`:''}</div><div class="taba-muted">${esc(r.notes||'')}</div></div>`).join('')||'Noch keine Gesundheitsdaten.';
  renderTabaPerformanceChart(birds,health.data||[],flights.data||[]);
  document.getElementById('flightList').innerHTML=(flights.data||[]).map(r=>`<div class="taba-list-item"><strong>${esc(birdLabel(r.pigeon_id))}</strong> · ${esc(r.flight_date||'')}<div>${r.distance_km??'–'} km · ${r.duration_minutes??'–'} Min. · Platz ${esc(r.placement||'–')}</div><div class="taba-muted">${esc(r.notes||'')}</div></div>`).join('')||'Noch keine Flugleistungen.';
  document.getElementById('calendarList').innerHTML=(events.data||[]).map(e=>`<div class="taba-list-item"><strong>${esc(e.event_date)}</strong> · ${esc(e.title)}</div>`).join('')||'Noch keine Termine.';
 }
+let tabaBreedingPairsCache=[];
 async function saveBreedingPair(){
  const user=await tabaUser();if(!user)return;
- const male=tabaVal('pairMale'),female=tabaVal('pairFemale');
- if(!male||!female||male===female){tabaStatus('Bitte einen Täuber und eine andere Täubin auswählen.',true);return;}
- const {error}=await supabaseClient.from('taba_breeding_pairs').insert({owner_id:user.id,male_id:male,female_id:female,pair_date:tabaVal('pairStart')||tabaToday(),note:tabaVal('pairNote')||null});
- if(error){tabaStatus(error.message,true);return;}tabaSet('pairNote','');tabaStatus('Zuchtpaar gespeichert.');await loadBreedingHub();
+ const male=tabaVal('pairMale')||null,female=tabaVal('pairFemale')||null,boxName=tabaVal('pairBoxName');
+ if(!male&&!female){tabaStatus('Bitte mindestens eine Taube für die Zuchtbox auswählen.',true);return;}
+ if(male&&female&&male===female){tabaStatus('Täuber und Täubin müssen unterschiedliche Tauben sein.',true);return;}
+ if(!boxName){tabaStatus('Bitte einen Namen für die Zuchtbox eintragen.',true);return;}
+ const {error}=await supabaseClient.from('taba_breeding_pairs').insert({
+  owner_id:user.id,male_id:male,female_id:female,cock_id:male,hen_id:female,
+  pair_date:tabaVal('pairStart')||tabaToday(),box_name:boxName
+ });
+ if(error){tabaStatus(error.message,true);return;}
+ tabaSet('pairBoxName','');tabaStatus('Zuchtbox gespeichert.');await loadBreedingHub();
+}
+function printBreedingBoxes(){
+ if(typeof QRCode==='undefined'){tabaStatus('Der QR-Code-Generator konnte nicht geladen werden.',true);return;}
+ const pairs=tabaBreedingPairsCache||[];
+ if(!pairs.length){tabaStatus('Es sind noch keine Zuchtboxen zum Drucken vorhanden.',true);return;}
+ const printWindow=window.open('','_blank');
+ if(!printWindow){tabaStatus('Bitte erlaube Pop-ups, um die Zuchtboxen zu drucken.',true);return;}
+ const qrFor=bird=>{
+  if(!bird)return '';
+  const host=document.createElement('div');
+  host.style.cssText='position:fixed;left:-10000px;top:-10000px;width:180px;height:180px';
+  document.body.appendChild(host);
+  new QRCode(host,{text:pigeonDeepLink(bird.id),width:180,height:180,colorDark:'#173f34',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.H});
+  const canvas=host.querySelector('canvas'),img=host.querySelector('img');
+  const src=canvas?.toDataURL('image/png')||img?.src||'';
+  host.remove();
+  return src;
+ };
+ const slot=(id,role)=>{
+  if(!id)return `<section class="bird vacant"><b>${role}</b><div class="empty">Noch nicht besetzt</div></section>`;
+  const bird=pigeons.find(x=>String(x.id)===String(id));
+  if(!bird)return `<section class="bird vacant"><b>${role}</b><div class="empty">Taube nicht im Bestand</div></section>`;
+  const qr=qrFor(bird);
+  return `<section class="bird"><div class="brand">PEDIGREE OF PIGEONS · TABA</div><b class="ring">${esc(bird.ring||'Ohne Ringnummer')}</b><div class="name">${esc(bird.name||role)}</div>${qr?`<img class="qr" src="${qr}" alt="QR-Code ${esc(bird.ring||'Taube')}">`:''}<small>QR-Code scannen, um diese Taube in TABA aufzurufen.</small></section>`;
+ };
+ const cards=pairs.map(p=>{
+  const name=p.box_name||p.note||p.notes||'Zuchtbox ohne Namen';
+  return `<article class="box"><header><span>ZUCHTBOX</span><h2>${esc(name)}</h2></header><div class="birds">${slot(p.male_id,'Täuber')}${slot(p.female_id,'Täubin')}</div></article>`;
+ }).join('');
+ const html=`<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Zuchtboxen · TABA</title><style>
+ @page{size:A4 portrait;margin:9mm}
+ *{box-sizing:border-box}body{margin:0;color:#203d34;font-family:Arial,sans-serif}
+ .toolbar{display:flex;justify-content:space-between;align-items:center;margin:0 0 12px}
+ .toolbar button{border:0;border-radius:8px;padding:10px 16px;background:#173f34;color:#fff;font-weight:700}
+ .boxes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5mm}
+ .box{min-width:0;min-height:129mm;border:1px solid #87958b;border-radius:3mm;padding:4mm;break-inside:avoid;page-break-inside:avoid;display:flex;flex-direction:column}
+ .box>header{text-align:center;border-bottom:1px solid #d5ddd6;padding:0 0 3mm;margin-bottom:3mm}
+ .box>header span{font-size:7pt;letter-spacing:1.5px;color:#8a8b72;font-weight:700}
+ .box>header h2{margin:1mm 0 0;font:700 17pt Georgia,serif;color:#173f34;overflow-wrap:anywhere}
+ .birds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2mm;flex:1}
+ .bird{min-width:0;display:flex;flex-direction:column;align-items:center;text-align:center;padding:2mm 1mm;border:1px solid #e1e6e1;border-radius:2mm}
+ .brand{font-size:5.5pt;letter-spacing:.7px;color:#7a806e;margin-bottom:2mm}
+ .ring{font-size:9pt;overflow-wrap:anywhere;color:#203d34}
+ .name{font-size:7.5pt;min-height:7mm;margin-top:1mm;overflow-wrap:anywhere}
+ .qr{width:34mm;height:34mm;object-fit:contain;margin:2mm auto}
+ .bird small{font-size:5.5pt;color:#66746b;line-height:1.3}
+ .vacant{justify-content:center;background:#f8faf8;color:#66746b}
+ .vacant b{font-size:9pt;color:#173f34}
+ .empty{margin:auto 0;padding:8mm 2mm;font-size:8pt}
+ @media screen{body{padding:16px;background:#f3f5f2}.boxes{max-width:190mm;margin:auto}.box{background:#fff;box-shadow:0 3px 14px #0001}.toolbar{max-width:190mm;margin:0 auto 14px}}
+ @media print{.toolbar{display:none}.boxes{gap:4mm}.box{min-height:129mm}}
+ </style></head><body><div class="toolbar"><strong>Pedigree of Pigeons · Zuchtboxen</strong><button onclick="window.print()">Drucken</button></div><main class="boxes">${cards}</main><script>window.addEventListener('load',()=>setTimeout(()=>window.print(),300));<\/script></body></html>`;
+ printWindow.document.open();printWindow.document.write(html);printWindow.document.close();
 }
 async function saveYoungPigeon(){
  const user=await tabaUser();if(!user)return;
