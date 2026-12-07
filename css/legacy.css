@@ -2401,3 +2401,28 @@ footer nav.footer-legal-nav .footer-contact-link:focus-visible{
 .pigeon-profile-section>.action{margin-top:12px}
 .pigeon-profile-section .pigeon-profile-large-photo{max-height:280px}
 @media(max-width:480px){.pigeon-profile-modal{max-height:92vh}.pigeon-profile-section{margin-top:14px;padding-top:13px}.pigeon-profile-section>h3{font-size:16px}}
+
+
+/* Das Drei-Punkte-Menü bleibt direkt am Auslöser verankert – auch auf schmalen Desktopfenstern. */
+@media(max-width:900px){
+  .taba-main-nav{overflow:visible!important}
+  .taba-main-nav .nav-more{
+    position:relative!important;
+    align-self:center!important;
+    overflow:visible!important;
+  }
+  .taba-main-nav .nav-more-menu{
+    position:absolute!important;
+    top:calc(100% + 7px)!important;
+    right:0!important;
+    bottom:auto!important;
+    left:auto!important;
+    display:none;
+    z-index:9999!important;
+    width:min(280px,calc(100vw - 20px))!important;
+    min-width:0!important;
+    max-height:calc(100dvh - 100px)!important;
+    overflow-y:auto!important;
+  }
+  .taba-main-nav .nav-more[open] .nav-more-menu{display:grid!important}
+}
