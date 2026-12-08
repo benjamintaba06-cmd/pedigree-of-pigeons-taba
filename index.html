@@ -222,8 +222,8 @@
     <article class="dashboard-stat"><span class="stat-icon">🧬</span><span class="stat-label">Informationen</span><strong>–</strong><small>Aktuell zusammengeführt</small></article>
     <article class="dashboard-stat"><span class="stat-icon">🔔</span><span class="stat-label">Kalender</span><strong>–</strong><small>Für kommende Termine</small></article>
     <button type="button" class="dashboard-stat dashboard-stat-link" onclick="showCommunityMessages()"><span class="stat-icon">💬</span><span class="stat-label">Unterhaltungen</span><strong id="dashboardUnreadMessagesCount">–</strong><small>Ungelesene Nachrichten</small></button>
-    <button type="button" class="dashboard-stat dashboard-stat-link" onclick="showMarketplace()"><span class="stat-icon">🕊️</span><span class="stat-label">Tauben verkaufen</span><strong>↗</strong><small>Verkaufsanzeigen ansehen</small></button>
-    <button type="button" class="dashboard-stat dashboard-stat-link" onclick="show('breeders',null);showBreederPanel('directory',null)"><span class="stat-icon">👥</span><span class="stat-label">Züchterverzeichnis</span><strong>↗</strong><small>Züchter entdecken</small></button>
+    <button type="button" class="dashboard-stat dashboard-stat-link" onclick="showMarketplace()"><span class="stat-icon">🕊️</span><span class="stat-label">Tauben verkaufen</span><strong id="dashboardActiveListingsCount">–</strong><small>Aktuelle Anzeigen online</small></button>
+    <button type="button" class="dashboard-stat dashboard-stat-link" onclick="show('breeders',null);showBreederPanel('directory',null)"><span class="stat-icon">👥</span><span class="stat-label">Züchterverzeichnis</span><strong id="dashboardBreedersCount">–</strong><small>Angemeldete Züchter</small></button>
   </div>
   <div class="dashboard-main-grid dashboard-overview-grid">
     <div class="dashboard-panel dashboard-collection dashboard-collection-link" role="link" tabindex="0" aria-label="Meine Tauben öffnen" onclick="if(!event.target.closest('#dashboardNotificationsSection'))showById('pigeons')" onkeydown="if(event.target===this&&(event.key==='Enter'||event.key===' ')){event.preventDefault();showById('pigeons')}">
@@ -3101,11 +3101,13 @@ async function loadBreeders() {
 
   list.innerHTML = '<p class="sub">Züchter werden geladen ...</p>';
   if (listingBox) listingBox.innerHTML = '<p class="sub">Verkaufsanzeigen werden geladen ...</p>';
-  const { data, error } = await supabaseClient
+  const { data, error, count } = await supabaseClient
     .from('breeders')
-    .select('id, display_name, location_label, bio, breeding_focus')
+    .select('id, display_name, location_label, bio, breeding_focus', { count: 'exact' })
     .eq('status', 'approved')
     .order('display_name', { ascending: true });
+  const dashboardBreedersCount = document.getElementById('dashboardBreedersCount');
+  if (dashboardBreedersCount) dashboardBreedersCount.textContent = error ? '–' : String(count ?? (data || []).length);
 
   if (error) {
     console.error('Fehler beim Laden der Züchter:', error);
@@ -3121,6 +3123,7 @@ async function loadBreeders() {
 }
 
 async function loadPigeonListings() {
+  const dashboardCount = document.getElementById('dashboardActiveListingsCount');
   const boxes = [
     { element: document.getElementById('pigeonListings'), limit: Infinity, compact: false },
     { element: document.getElementById('dashboardMarketListings'), limit: 3, compact: true }
@@ -3135,6 +3138,7 @@ async function loadPigeonListings() {
     supabaseClient.auth.getUser()
   ]);
 
+  if (dashboardCount) dashboardCount.textContent = error ? '–' : String((listings || []).length);
   if (error) {
     console.error('Fehler beim Laden der Verkaufsanzeigen:', error);
     boxes.forEach(target => target.element.innerHTML = '<p class="sub">Die Verkaufsanzeigen konnten nicht geladen werden.</p>');
