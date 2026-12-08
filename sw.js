@@ -1,4 +1,4 @@
-const CACHE_NAME = "taba-shell-v21";
+const CACHE_NAME = "taba-shell-v22";
 const APP_SHELL = ["/", "/manifest.webmanifest", "/icons/icon.svg", "/icons/icon-192.png"];
 
 self.addEventListener("install", event => {
