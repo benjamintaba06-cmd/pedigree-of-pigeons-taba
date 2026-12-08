@@ -402,16 +402,6 @@
   <span class="sub">Auf dem Smartphone wischen, am Computer die freie Fläche ziehen.</span>
 </div>
 <div id="treeview"><p class="sub">Stammbaum wird geladen ...</p></div>
-<div class="card pedigree-analysis-card">
-  <h3>🧬 Verwandtschaft &amp; Paarungsvergleich</h3>
-  <p class="sub">Vergleiche zwei Tauben anhand der gespeicherten Abstammung. Gemeinsame Vorfahren und eine geschätzte Inzuchtquote der Nachkommen werden angezeigt.</p>
-  <div class="pedigree-pair-grid">
-    <div><label for="pedigreeSire">Täuber</label><select id="pedigreeSire"></select></div>
-    <div><label for="pedigreeDam">Täubin</label><select id="pedigreeDam"></select></div>
-  </div>
-  <button type="button" class="action" onclick="comparePedigreePair()">Paarung vergleichen</button>
-  <div id="pedigreePairResult" class="pedigree-result" aria-live="polite"><span class="sub">Wähle einen Täuber und eine Täubin aus.</span></div>
-</div>
 <div class="card" style="margin-top:16px">
   <h3>Stammbaum teilen oder herunterladen</h3>
   <p class="sub">Teile den Stammbaum mit einem freigegebenen Züchter oder erstelle eine druckbare PDF-Datei.</p>
@@ -438,6 +428,7 @@
   <button type="button" class="action" data-breeding-nav="young" onclick="showBreedingPanel('young',this)">🌱 Jungtiere</button>
   <button type="button" class="action" data-breeding-nav="health" onclick="showBreedingPanel('health',this)">🩺 Gesundheitsakte</button>
   <button type="button" class="action" data-breeding-nav="flight" onclick="showBreedingPanel('flight',this)">🏁 Flugleistungen</button>
+  <button type="button" class="action" data-breeding-nav="inbreeding" onclick="showBreedingPanel('inbreeding',this)">🧬 Inzuchtindex</button>
    </div>
  <div class="taba-module-grid breeding-panels">
   <div class="taba-module-card" data-breeding-panel="pairs">
@@ -492,6 +483,18 @@
    <button class="action" onclick="saveFlightRecord()">Leistung dokumentieren</button>
    <div id="flightList" class="taba-muted"></div>
   </div>
+ </div>
+ <div class="hidden" data-breeding-panel="inbreeding">
+<div class="card pedigree-analysis-card">
+  <h3>🧬 Verwandtschaft &amp; Paarungsvergleich</h3>
+  <p class="sub">Vergleiche zwei Tauben anhand der gespeicherten Abstammung. Gemeinsame Vorfahren und eine geschätzte Inzuchtquote der Nachkommen werden angezeigt.</p>
+  <div class="pedigree-pair-grid">
+    <div><label for="pedigreeSire">Täuber</label><select id="pedigreeSire"></select></div>
+    <div><label for="pedigreeDam">Täubin</label><select id="pedigreeDam"></select></div>
+  </div>
+  <button type="button" class="action" onclick="comparePedigreePair()">Paarung vergleichen</button>
+  <div id="pedigreePairResult" class="pedigree-result" aria-live="polite"><span class="sub">Wähle einen Täuber und eine Täubin aus.</span></div>
+</div>
  </div>
  <div class="card taba-performance-overview hidden" data-breeding-panel="flight">
   <div class="taba-performance-heading"><div><h3>📊 Leistungsübersicht im Vergleich</h3><p class="sub">Gewicht und Flugleistung deiner Tauben in einem gemeinsamen Diagramm.</p></div><button type="button" class="action" onclick="loadBreedingHub()">↻ Aktualisieren</button></div>
