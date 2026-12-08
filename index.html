@@ -4623,7 +4623,12 @@ function renderTabaPerformanceChart(birds,health,flights){
  const maxWeight=Math.max(0,...rows.map(x=>x.weight||0));
  const maxFlight=Math.max(0,...rows.map(x=>x.flight||0));
  const fmt=(n,d=0)=>Number(n).toLocaleString('de-DE',{maximumFractionDigits:d});
- host.innerHTML=rows.map(x=>{
+ const comparableRows=rows.filter(x=>x.weight!==null||x.flight!==null);
+ if(!comparableRows.length){
+  host.innerHTML='<p class="sub">Noch keine Gewichts- oder Flugleistungsdaten hinterlegt. Die Übersicht erscheint hier, sobald du entsprechende Werte dokumentierst.</p>';
+  return;
+ }
+ host.innerHTML=comparableRows.map(x=>{
   const label=esc((x.bird.ring||'Ohne Ringnummer')+(x.bird.name?' · '+x.bird.name:''));
   const metrics=[
    {name:'Gewicht',value:x.weight,max:maxWeight,display:x.weight===null?'Keine Daten':fmt(x.weight)+' g'+(x.weightDate?' · '+x.weightDate:''),cls:'weight'},
