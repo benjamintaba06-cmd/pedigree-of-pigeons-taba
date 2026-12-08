@@ -54,7 +54,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&amp;family=DM+Sans:wght@400;500;600;700&amp;family=Playfair+Display:wght@500;600;700&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/tokens.css">
-<link rel="stylesheet" href="/css/legacy.css?v=20261208-marketplace-full-details"/css/legacy.css?v=20261208-breeder-stock">
+<link rel="stylesheet" href="/css/legacy.css?v=20261208-marketplace-full-details-2"/css/legacy.css?v=20261208-marketplace-full-details"/css/legacy.css?v=20261208-breeder-stock">
 <link rel="stylesheet" href="/css/taba-unified.css?v=20261207-breeding-boxes-1">
 <link rel="stylesheet" href="/css/dialogs.css">
 </head>
@@ -3157,6 +3157,21 @@ async function loadPigeonListings() {
     return;
   }
 
+  // Fotos nur für tatsächlich aktive Verkaufsanzeigen zeitlich begrenzt signieren.
+  await Promise.all((listings || []).map(async item => {
+    if(item.photo_path){
+      const {data:signed}=await supabaseClient.storage.from('pigeon-photos').createSignedUrl(item.photo_path,3600);
+      item.photo_url=signed?.signedUrl||null;
+    }
+    item.pairs=Array.isArray(item.pairs)?item.pairs:[];
+    await Promise.all(item.pairs.map(async pair=>{
+      if(pair.partner_photo_path){
+        const {data:signed}=await supabaseClient.storage.from('pigeon-photos').createSignedUrl(pair.partner_photo_path,3600);
+        pair.partner_photo_url=signed?.signedUrl||null;
+      }
+    }));
+  }));
+
   const currentUser = authData?.user;
   const dateLabel = value => value ? new Date(value + (String(value).length===10?'T12:00:00':'')).toLocaleDateString('de-DE') : '–';
   const renderListing = (item, compact) => {
@@ -3175,7 +3190,7 @@ async function loadPigeonListings() {
     const health = Array.isArray(item.health_records) ? item.health_records : [];
     const flights = Array.isArray(item.flight_records) ? item.flight_records : [];
     if(compact) return `<article class="dashboard-market-card"><strong>${esc(item.ring_number)}${item.pigeon_name?' – '+esc(item.pigeon_name):''}</strong><small>${esc(item.breed||item.color||'Taube')} · ${esc(priceText)}</small></article>`;
-    const pairHtml = pairs.length ? pairs.map(pair=>`<div class="market-detail-row"><strong>${esc(pair.box_name||'Dokumentiertes Zuchtpaar')}</strong><span>${esc(pair.partner_sex==='female'?'Täubin':pair.partner_sex==='male'?'Täuber':'Zuchtpartner')}: ${esc(pair.partner_ring||'Nicht angegeben')}${pair.partner_name?' · '+esc(pair.partner_name):''}</span>${pair.pair_date?'<small>Seit '+dateLabel(pair.pair_date)+'</small>':''}${pair.status?'<small>Status: '+esc(pair.status)+'</small>':''}${pair.note?'<small>'+esc(pair.note)+'</small>':''}</div>`).join('') : '<p class="sub">Kein Zuchtpaar dokumentiert.</p>';
+    const pairHtml = pairs.length ? pairs.map(pair=>`<div class="market-detail-row">${pair.partner_photo_url?'<img class="marketplace-partner-photo" src="'+esc(pair.partner_photo_url)+'" alt="Foto des Zuchtpartners" loading="lazy">':''}<strong>${esc(pair.box_name||'Dokumentiertes Zuchtpaar')}</strong><span>${esc(pair.partner_sex==='female'?'Täubin':pair.partner_sex==='male'?'Täuber':'Zuchtpartner')}: ${esc(pair.partner_ring||'Nicht angegeben')}${pair.partner_name?' · '+esc(pair.partner_name):''}</span>${pair.pair_date?'<small>Seit '+dateLabel(pair.pair_date)+'</small>':''}${pair.status?'<small>Status: '+esc(pair.status)+'</small>':''}${pair.note?'<small>'+esc(pair.note)+'</small>':''}</div>`).join('') : '<p class="sub">Kein Zuchtpaar dokumentiert.</p>';
     const healthHtml = health.length ? health.map(row=>`<div class="market-detail-row"><strong>${dateLabel(row.record_date)} · ${esc(row.record_type||'Gesundheitseintrag')}</strong>${row.weight_grams!==null&&row.weight_grams!==undefined?'<span>Gewicht: '+esc(Number(row.weight_grams).toLocaleString('de-DE'))+' g</span>':''}${row.notes?'<small>'+esc(row.notes)+'</small>':''}</div>`).join('') : '<p class="sub">Keine Gesundheits- oder Gewichtsdaten dokumentiert.</p>';
     const flightHtml = flights.length ? flights.map(row=>`<div class="market-detail-row"><strong>${dateLabel(row.flight_date)}</strong><span>${row.distance_km!==null&&row.distance_km!==undefined?esc(row.distance_km)+' km':'Distanz offen'} · ${row.duration_minutes!==null&&row.duration_minutes!==undefined?esc(row.duration_minutes)+' Min.':'Flugzeit offen'}</span>${row.placement?'<small>Platzierung: '+esc(row.placement)+'</small>':''}${row.notes?'<small>'+esc(row.notes)+'</small>':''}</div>`).join('') : '<p class="sub">Keine Flugleistungen dokumentiert.</p>';
     return `<article class="card marketplace-listing-card marketplace-listing-rich">
