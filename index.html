@@ -54,7 +54,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&amp;family=DM+Sans:wght@400;500;600;700&amp;family=Playfair+Display:wght@500;600;700&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/tokens.css">
-<link rel="stylesheet" href="/css/legacy.css?v=20261208-marketplace-full-details-2"/css/legacy.css?v=20261208-marketplace-full-details"/css/legacy.css?v=20261208-breeder-stock">
+<link rel="stylesheet" href="/css/legacy.css?v=20261208-pigeon-profile-links"/css/legacy.css?v=20261208-marketplace-full-details-2"/css/legacy.css?v=20261208-marketplace-full-details"/css/legacy.css?v=20261208-breeder-stock">
 <link rel="stylesheet" href="/css/taba-unified.css?v=20261207-breeding-boxes-1">
 <link rel="stylesheet" href="/css/dialogs.css">
 </head>
@@ -1929,9 +1929,9 @@ function render(){
       const sexLabel=p.sex==='male'?'Täuber':p.sex==='female'?'Täubin':'Unbekannt';
       const yearLabel=p.birth?String(p.birth).slice(0,4):'Jahrgang offen';
       return '<article class="card pigeon pigeon-profile-card">'+
-        '<div class="bird">'+photo+'</div>'+
-        '<div class="pigeon-info"><strong class="pigeon-ring">'+esc(p.ring)+'</strong>'+
-        '<span class="pigeon-name">'+esc(p.name||'Ohne Namen')+'</span>'+
+        '<a class="pigeon-profile-link pigeon-photo-link" href="#" aria-label="Profil von '+esc(p.ring)+' öffnen" onclick="event.preventDefault();openPigeonProfile(\''+esc(p.id)+'\')"><div class="bird">'+photo+'</div></a>'+
+        '<div class="pigeon-info"><strong class="pigeon-ring"><a class="pigeon-profile-link" href="#" onclick="event.preventDefault();openPigeonProfile(\' '+esc(p.id)+' \')">'+esc(p.ring)+'</a></strong>'+
+        '<a class="pigeon-profile-link pigeon-name-link" href="#" onclick="event.preventDefault();openPigeonProfile(\' '+esc(p.id)+' \')"><span class="pigeon-name">'+esc(p.name||'Ohne Namen')+'</span></a>'+
         '<small class="pigeon-details">'+esc(sexLabel)+' · '+esc(yearLabel)+' · '+esc(p.breed||'Rasse offen')+'</small>'+
         (p.pigeon_status==='sold'?'<strong class="pigeon-sold">VERKAUFT</strong>':'')+
         '</div><div class="pigeon-actions">'+
