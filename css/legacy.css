@@ -2564,3 +2564,28 @@ footer nav.footer-legal-nav .footer-contact-link:focus-visible{
 @media(max-width:480px){.marketplace-listing-rich{padding:16px!important}.marketplace-listing-top{grid-template-columns:104px minmax(0,1fr);gap:12px}.marketplace-bird-photo{width:104px;height:104px}.marketplace-listing-top .pigeon-info strong{font-size:17px}}
 
 .marketplace-partner-photo{width:72px;height:72px;object-fit:cover;border-radius:12px;margin:2px 0 6px}
+
+
+/* Foto, Ringnummer und Name öffnen das Taubenprofil. */
+#list .pigeon-profile-link{
+  color:inherit!important;
+  text-decoration:none!important;
+  cursor:pointer;
+  -webkit-tap-highlight-color:rgba(32,61,52,.12);
+}
+#list .pigeon-photo-link{display:block;flex:0 0 auto;border-radius:14px}
+#list .pigeon-profile-card .pigeon-ring a{color:inherit!important;text-decoration:none!important}
+#list .pigeon-name-link{display:inline-block;width:fit-content}
+#list .pigeon-profile-card .bird,
+#list .pigeon-profile-card .pigeon-ring,
+#list .pigeon-profile-card .pigeon-name{
+  transition:transform .18s ease,filter .18s ease,text-shadow .18s ease;
+}
+@media (hover:hover) and (pointer:fine){
+  #list .pigeon-photo-link:hover .bird{transform:translateY(-2px) scale(1.025);filter:saturate(1.06);box-shadow:0 9px 20px rgba(23,54,44,.16)}
+  #list .pigeon-ring a:hover,#list .pigeon-name-link:hover .pigeon-name{text-shadow:0 2px 12px rgba(32,61,52,.18);color:#967b43!important}
+  #list .pigeon-profile-link:focus-visible{outline:2px solid #b99a59;outline-offset:3px;border-radius:5px}
+}
+@media (hover:none){
+  #list .pigeon-profile-link:active{opacity:.78}
+}
