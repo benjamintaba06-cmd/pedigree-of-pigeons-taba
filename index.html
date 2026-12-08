@@ -221,7 +221,7 @@
     <article class="dashboard-stat"><span class="stat-icon">🕊</span><span class="stat-label">Tauben im Bestand</span><strong>–</strong><small>Deine Tauben</small></article>
     <article class="dashboard-stat"><span class="stat-icon">🧬</span><span class="stat-label">Informationen</span><strong>–</strong><small>Aktuell zusammengeführt</small></article>
     <article class="dashboard-stat"><span class="stat-icon">🔔</span><span class="stat-label">Kalender</span><strong>–</strong><small>Für kommende Termine</small></article>
-    <button type="button" class="dashboard-stat dashboard-stat-link" onclick="showCommunityMessages()"><span class="stat-icon">💬</span><span class="stat-label">Unterhaltungen</span><strong>↗</strong><small>Private Nachrichten</small></button>
+    <button type="button" class="dashboard-stat dashboard-stat-link" onclick="showCommunityMessages()"><span class="stat-icon">💬</span><span class="stat-label">Unterhaltungen</span><strong id="dashboardUnreadMessagesCount">–</strong><small>Ungelesene Nachrichten</small></button>
     <button type="button" class="dashboard-stat dashboard-stat-link" onclick="showMarketplace()"><span class="stat-icon">🕊️</span><span class="stat-label">Tauben verkaufen</span><strong>↗</strong><small>Verkaufsanzeigen ansehen</small></button>
     <button type="button" class="dashboard-stat dashboard-stat-link" onclick="show('breeders',null);showBreederPanel('directory',null)"><span class="stat-icon">👥</span><span class="stat-label">Züchterverzeichnis</span><strong>↗</strong><small>Züchter entdecken</small></button>
   </div>
@@ -3751,6 +3751,8 @@ async function updateMessageUnreadBadge(user, unreadMessages) {
   const conversationDot = document.getElementById('conversationTabDot');
   const notificationDot = document.getElementById('notificationTabDot');
   const unreadConversationCount = (unreadMessages || []).length;
+  const dashboardUnreadCount = document.getElementById('dashboardUnreadMessagesCount');
+  if (dashboardUnreadCount) dashboardUnreadCount.textContent = String(unreadConversationCount);
 
   const { count, error } = await supabaseClient
     .from('notifications')
@@ -4958,7 +4960,7 @@ function updateTabaDashboard(){
     '<article class="dashboard-stat dashboard-stat-link" role="link" tabindex="0" aria-label="Meine Tauben öffnen" onclick="showById(\'pigeons\')" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();showById(\'pigeons\')}"><span class="stat-icon">🕊</span><span class="stat-label">Tauben im Bestand</span><strong>'+all.length+'</strong><small>Meine Tauben öffnen ↗</small></article>'+
     '<article class="dashboard-stat dashboard-stat-link" role="link" tabindex="0" aria-label="Zucht und Gesundheit öffnen" onclick="showById(\'breeding\')" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();showById(\'breeding\')}"><span class="stat-icon">🧬</span><span class="stat-label">Informationen</span><strong id="dashboardPairsCount">–</strong><small>Zucht öffnen ↗</small></article>'+
     '<article class="dashboard-stat dashboard-stat-link" role="link" tabindex="0" aria-label="Termine öffnen" onclick="showById(\'eventsCalendar\')" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();showById(\'eventsCalendar\')}"><span class="stat-icon">🔔</span><span class="stat-label">Kalender</span><strong id="dashboardRemindersCount">–</strong><small>Termine öffnen ↗</small></article>'+
-    '<button type="button" class="dashboard-stat dashboard-stat-link" onclick="showCommunityMessages()"><span class="stat-icon">💬</span><span class="stat-label">Unterhaltungen</span><strong>↗</strong><small>Private Nachrichten</small></button>'+
+    '<button type="button" class="dashboard-stat dashboard-stat-link" onclick="showCommunityMessages()"><span class="stat-icon">💬</span><span class="stat-label">Unterhaltungen</span><strong id="dashboardUnreadMessagesCount">–</strong><small>Ungelesene Nachrichten</small></button>'+
     '<button type="button" class="dashboard-stat dashboard-stat-link" onclick="showMarketplace()"><span class="stat-icon">🕊️</span><span class="stat-label">Tauben verkaufen</span><strong>↗</strong><small>Verkaufsanzeigen ansehen</small></button>'+
     '<button type="button" class="dashboard-stat dashboard-stat-link" onclick="show(\'breeders\',null);showBreederPanel(\'directory\',null)"><span class="stat-icon">👥</span><span class="stat-label">Züchterverzeichnis</span><strong>↗</strong><small>Züchter entdecken</small></button>'+
     '';
