@@ -1897,10 +1897,21 @@ function resetPigeonFilters(){
   render();
 }
 
+function updateSellPigeonOptions(){
+  const select=document.getElementById('sellPigeonSelect');
+  if(!select)return;
+  const previous=select.value;
+  const available=pigeons.filter(p=>p.pigeon_status==='in_loft');
+  select.innerHTML='<option value="">'+(available.length?'Bitte Taube auswählen':'Keine verfügbaren Tauben im Bestand')+'</option>'+
+    available.map(p=>'<option value="'+esc(p.id)+'">'+esc(p.ring||'Ohne Ringnummer')+(p.name?' – '+esc(p.name):'')+' · '+esc(p.breed||'Rasse offen')+'</option>').join('');
+  if(available.some(p=>String(p.id)===String(previous)))select.value=previous;
+}
+
 function render(){
   const list=document.getElementById('list');
   updatePigeonFilterOptions();
   updatePigeonParentOptions();
+  updateSellPigeonOptions();
   const search=(document.getElementById('search')?.value||'').trim().toLocaleLowerCase('de-DE');
   const sex=document.getElementById('pigeonFilterSex')?.value||'';
   const year=document.getElementById('pigeonFilterYear')?.value||'';
