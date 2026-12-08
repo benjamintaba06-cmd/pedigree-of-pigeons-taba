@@ -2562,3 +2562,5 @@ footer nav.footer-legal-nav .footer-contact-link:focus-visible{
 .market-detail-row:last-child{border-bottom:0}
 .market-detail-row small{color:#77837b}
 @media(max-width:480px){.marketplace-listing-rich{padding:16px!important}.marketplace-listing-top{grid-template-columns:104px minmax(0,1fr);gap:12px}.marketplace-bird-photo{width:104px;height:104px}.marketplace-listing-top .pigeon-info strong{font-size:17px}}
+
+.marketplace-partner-photo{width:72px;height:72px;object-fit:cover;border-radius:12px;margin:2px 0 6px}
