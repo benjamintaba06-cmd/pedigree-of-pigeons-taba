@@ -54,7 +54,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&amp;family=DM+Sans:wght@400;500;600;700&amp;family=Playfair+Display:wght@500;600;700&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/tokens.css">
-<link rel="stylesheet" href="/css/legacy.css?v=20261207-centered-confirm-dialog">
+<link rel="stylesheet" href="/css/legacy.css?v=20261208-breeder-stock">
 <link rel="stylesheet" href="/css/taba-unified.css?v=20261207-breeding-boxes-1">
 <link rel="stylesheet" href="/css/dialogs.css">
 </head>
@@ -2960,36 +2960,38 @@ async function openBreederProfile(breederId) {
   const list = document.getElementById('breedersList');
   panel.classList.remove('hidden');
   list.classList.add('hidden');
-  content.innerHTML = '<p class="sub">Mitglied und Stammbaum werden geladen ...</p>';
+  content.innerHTML = '<p class="sub">Mitglied und Taubenbestand werden geladen ...</p>';
 
   const [{ data: breeder, error: breederError }, { data: birds, error: birdsError }] = await Promise.all([
     supabaseClient.from('breeders').select('id, display_name, location_label, bio, breeding_focus').eq('id', breederId).single(),
-    supabaseClient.from('pigeons').select('id, ring_number, name, sex, color, hatch_date, father_id, mother_id, photo_url, notes').eq('owner_id', breederId)
+    supabaseClient.from('pigeons').select('id, ring_number, name, sex, color, hatch_date, photo_url, notes').eq('owner_id', breederId).order('created_at', { ascending: false })
   ]);
   if (breederError || !breeder) {
     content.innerHTML = '<p class="sub">Dieses Mitgliederprofil konnte nicht geladen werden.</p>';
     return;
   }
-  const memberBirds = (birds || []).map(b => ({
-    id:b.id, ring:b.ring_number, name:b.name || '', sex:b.sex, color:b.color || '',
-    birth:b.hatch_date || '', father:b.father_id, mother:b.mother_id,
-    photo_url:b.photo_url || '', notes:b.notes || ''
-  }));
+  const memberBirds = birds || [];
+  const birdCards = memberBirds.map(b => {
+    const sexLabel = b.sex === 'male' ? 'Täuber' : b.sex === 'female' ? 'Täubin' : 'Nicht angegeben';
+    const details = [
+      b.color ? 'Farbe: ' + esc(b.color) : '',
+      b.hatch_date ? 'Geboren: ' + esc(new Date(b.hatch_date).toLocaleDateString('de-DE')) : '',
+      b.sex ? 'Geschlecht: ' + sexLabel : ''
+    ].filter(Boolean).join(' · ');
+    return `<article class="card member-stock-bird">
+      ${b.photo_url ? `<img src="${esc(b.photo_url)}" alt="Taube ${esc(b.ring_number || '')}" loading="lazy">` : '<div class="member-stock-placeholder" aria-hidden="true">🕊️</div>'}
+      <div><strong>${esc(b.ring_number || 'Ohne Ringnummer')}${b.name ? ' · ' + esc(b.name) : ''}</strong>
+      ${details ? `<p class="sub">${details}</p>` : ''}
+      ${b.notes ? `<p>${esc(b.notes)}</p>` : ''}</div>
+    </article>`;
+  }).join('');
   content.innerHTML = `<h2>🕊️ ${esc(breeder.display_name)}</h2>
     ${breeder.location_label ? `<p class="sub">📍 ${esc(breeder.location_label)}</p>` : ''}
     ${breeder.breeding_focus ? `<p><strong>Zuchtinteressen:</strong> ${esc(breeder.breeding_focus)}</p>` : ''}
     ${breeder.bio ? `<p>${esc(breeder.bio)}</p>` : ''}
     <button class="action" onclick="startConversation('${breeder.id}')">✉️ Nachricht schreiben</button>
-    <h3>🌳 Stammbaum der Tauben</h3>
-    <label>Taube auswählen</label>
-    <select id="memberTreeSelect" onchange="renderMemberTree()">
-      ${memberBirds.map(b => `<option value="${b.id}">${esc(b.ring)}${b.name ? ' – '+esc(b.name):''}</option>`).join('')}
-    </select>
-    <div id="memberTreeView" class="profile-tree"></div>`;
-  window.memberProfileBirds = memberBirds;
-  if (!memberBirds.length) {
-    document.getElementById('memberTreeView').innerHTML = '<p class="sub">Dieses Mitglied hat noch keine Tauben eingetragen.</p>';
-  } else renderMemberTree();
+    <h3>🕊️ Taubenbestand · ${memberBirds.length}</h3>
+    ${memberBirds.length ? `<div class="member-stock-list">${birdCards}</div>` : '<p class="sub">Dieses Mitglied hat noch keine Tauben eingetragen.</p>'}`;
 }
 
 function renderMemberTree() {
@@ -3090,7 +3092,7 @@ function renderBreederDirectory(data) {
       ${breeder.bio ? `<p>${esc(breeder.bio)}</p>` : ''}
       <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:12px">
         <button type="button" class="action" style="min-width:190px" onclick="event.stopPropagation();startConversation('${breeder.id}')">✉️ Nachricht schreiben</button>
-        <button type="button" class="action" style="min-width:190px;background:#75b995;color:#123d2d" onclick="event.stopPropagation();openBreederProfile('${breeder.id}')">🌳 Stammbaum ansehen</button>
+        <button type="button" class="action" style="min-width:190px;background:#75b995;color:#123d2d" onclick="event.stopPropagation();openBreederProfile('${breeder.id}')">🕊️ Bestand ansehen</button>
       </div>
     </div>
   `).join('');
