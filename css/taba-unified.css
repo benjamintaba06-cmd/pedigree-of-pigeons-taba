@@ -769,3 +769,25 @@ html body #breeding .breeding-box-card>footer{
   border-top:1px solid rgba(166,145,86,.2);
 }
 .marketplace-seller-line{margin:16px 0 0}
+
+
+/* Unterhaltungen als kompakter Zweitbutton neben der Uebersicht */
+html body nav.taba-main-nav .nav-group-links button.nav-secondary {
+  flex:0 1 auto !important;
+  min-width:0 !important;
+  padding:8px 14px !important;
+  font-size:clamp(11px,2.8vw,13px) !important;
+  opacity:.92;
+}
+html body nav.taba-main-nav .nav-group-links button.nav-secondary .nav-icon {
+  font-size:18px !important;
+}
+html body nav.taba-main-nav .nav-group-links button.nav-secondary .nav-label {
+  font-size:11px !important;
+  line-height:1.15 !important;
+}
+html body nav.taba-main-nav .nav-group-links button.nav-secondary.active {
+  background:#eaf1ec !important;
+  color:#173f34 !important;
+  border-color:#dbe6dd !important;
+}
