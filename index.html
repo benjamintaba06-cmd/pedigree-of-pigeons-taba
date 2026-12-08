@@ -192,6 +192,7 @@
 <nav class="taba-main-nav" aria-label="Hauptnavigation">
   <div class="nav-group"><div class="nav-group-links">
     <button class="active" onclick="show('dashboard',this)" aria-label="Übersicht"><span class="nav-icon">⌂</span><span class="nav-label">Übersicht</span></button>
+    <button type="button" class="nav-secondary" onclick="showCommunityMessages()" aria-label="Unterhaltungen" title="Unterhaltungen"><span class="nav-icon">💬</span><span class="nav-label">Unterhaltungen</span></button>
   </div></div>
   <details class="nav-more">
     <summary aria-label="Weitere Funktionen" title="Weitere Funktionen">•••</summary>
@@ -221,7 +222,6 @@
     <article class="dashboard-stat"><span class="stat-icon">🕊</span><span class="stat-label">Tauben im Bestand</span><strong>–</strong><small>Deine Tauben</small></article>
     <article class="dashboard-stat"><span class="stat-icon">🧬</span><span class="stat-label">Informationen</span><strong>–</strong><small>Aktuell zusammengeführt</small></article>
     <article class="dashboard-stat"><span class="stat-icon">🔔</span><span class="stat-label">Kalender</span><strong>–</strong><small>Für kommende Termine</small></article>
-    <button type="button" class="dashboard-stat dashboard-stat-link" onclick="showCommunityMessages()"><span class="stat-icon">💬</span><span class="stat-label">Unterhaltungen</span><strong id="dashboardUnreadMessagesCount">0</strong><small>Ungelesene Nachrichten</small></button>
     <button type="button" class="dashboard-stat dashboard-stat-link" onclick="showMarketplace()"><span class="stat-icon">🕊️</span><span class="stat-label">Tauben verkaufen</span><strong id="dashboardActiveListingsCount">–</strong><small>Aktuelle Anzeigen online</small></button>
     <button type="button" class="dashboard-stat dashboard-stat-link" onclick="show('breeders',null);showBreederPanel('directory',null)"><span class="stat-icon">👥</span><span class="stat-label">Züchterverzeichnis</span><strong id="dashboardBreedersCount">–</strong><small>Angemeldete Züchter</small></button>
   </div>
