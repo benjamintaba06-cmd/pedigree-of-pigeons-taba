@@ -2464,3 +2464,74 @@ footer nav.footer-legal-nav .footer-contact-link:focus-visible{
   border-color:#b99a5b!important;
   box-shadow:0 5px 14px rgba(139,116,69,.12);
 }
+
+
+/* Zentrale Bestätigungskachel – gleiche Anmutung wie das TABA-Anmeldefenster. */
+.taba-dialog-overlay{
+  position:fixed!important;
+  inset:0!important;
+  z-index:10050!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  padding:22px!important;
+  box-sizing:border-box!important;
+  overflow-y:auto!important;
+  background:rgba(10,30,24,.62)!important;
+  -webkit-backdrop-filter:blur(9px)!important;
+  backdrop-filter:blur(9px)!important;
+}
+.taba-dialog-overlay.hidden{display:none!important}
+.taba-dialog{
+  width:100%!important;
+  max-width:420px!important;
+  margin:auto!important;
+  padding:30px 26px!important;
+  box-sizing:border-box!important;
+  background:#fff!important;
+  color:#203d34!important;
+  border:1px solid rgba(185,154,89,.42)!important;
+  border-radius:24px!important;
+  box-shadow:0 25px 70px rgba(0,0,0,.28)!important;
+  text-align:left!important;
+}
+.taba-dialog h2{
+  margin:0 0 12px!important;
+  color:#203d34!important;
+  font:600 30px 'Cormorant Garamond',Georgia,serif!important;
+}
+.taba-dialog p{
+  margin:0 0 22px!important;
+  color:#586b62!important;
+  font-size:16px!important;
+  line-height:1.6!important;
+}
+.taba-dialog-actions{
+  display:grid!important;
+  grid-template-columns:1fr 1fr!important;
+  gap:10px!important;
+  margin-top:22px!important;
+}
+.taba-dialog-actions button{
+  width:100%!important;
+  min-height:52px!important;
+  margin:0!important;
+  border-radius:14px!important;
+  font-weight:700!important;
+}
+.taba-dialog .taba-dialog-cancel{
+  background:#f4f1e8!important;
+  color:#244638!important;
+  border:1px solid #d9c99f!important;
+}
+.taba-dialog .taba-dialog-confirm{
+  background:#174c3b!important;
+  color:#fff!important;
+  border:1px solid #174c3b!important;
+}
+@media(max-width:480px){
+  .taba-dialog-overlay{padding:18px!important}
+  .taba-dialog{padding:27px 22px!important;border-radius:22px!important}
+  .taba-dialog h2{font-size:28px!important}
+  .taba-dialog p{font-size:15px!important}
+}
