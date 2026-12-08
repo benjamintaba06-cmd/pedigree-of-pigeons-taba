@@ -665,3 +665,60 @@ html body #breeding .breeding-box-card>footer{
   html body #breeding .breeding-box-birds{gap:7px!important}
   html body #breeding .breeding-box-bird{padding:9px 6px!important}
 }
+
+
+/* Verkaufsanzeigen: stabiles Profil-Layout wie die Taubenakte, ohne geerbtes Grid. */
+.marketplace-listing-rich{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:stretch!important;
+  gap:0!important;
+  width:100%;
+  min-width:0;
+  box-sizing:border-box;
+  overflow:hidden;
+}
+.marketplace-listing-rich > *{min-width:0;max-width:100%;box-sizing:border-box}
+.marketplace-listing-rich .marketplace-listing-top{
+  display:grid!important;
+  grid-template-columns:104px minmax(0,1fr)!important;
+  align-items:center;
+  gap:14px;
+  width:100%;
+}
+.marketplace-listing-rich .marketplace-bird-photo{
+  display:block;width:104px;height:104px;aspect-ratio:1/1;object-fit:cover;
+}
+.marketplace-listing-rich .marketplace-listing-top .pigeon-info{
+  display:flex!important;flex-direction:column!important;align-items:flex-start!important;
+  justify-content:center;gap:7px;width:100%;min-width:0;
+}
+.marketplace-listing-rich .marketplace-bird-facts{
+  display:flex!important;flex-direction:row!important;flex-wrap:wrap!important;
+  align-items:flex-start;gap:8px;width:100%;margin:16px 0 4px;
+}
+.marketplace-listing-rich .marketplace-bird-facts span{
+  display:inline-flex!important;flex:0 1 auto!important;width:auto!important;
+  max-width:100%;height:auto!important;min-height:0!important;
+  white-space:normal!important;overflow-wrap:anywhere;line-height:1.45;
+}
+.marketplace-listing-rich .marketplace-data-section{
+  display:block!important;width:100%;min-width:0;clear:both;
+}
+.marketplace-listing-rich .market-detail-row{
+  display:flex!important;flex-direction:column!important;align-items:flex-start!important;
+  width:100%;height:auto!important;min-width:0;gap:5px;overflow-wrap:anywhere;
+}
+.marketplace-listing-rich .marketplace-partner-photo{display:block;width:88px;height:88px;object-fit:cover}
+.marketplace-listing-rich .marketplace-breeding-notes{
+  display:block;width:100%;height:auto!important;white-space:normal!important;
+  overflow-wrap:anywhere;line-height:1.55;
+}
+.marketplace-listing-rich > p.sub{display:block;width:100%;line-height:1.55;overflow-wrap:anywhere}
+.marketplace-listing-rich > .action{display:inline-flex;align-self:flex-start;width:auto;max-width:100%}
+@media(max-width:480px){
+ .marketplace-listing-rich{padding:16px!important}
+ .marketplace-listing-rich .marketplace-listing-top{grid-template-columns:96px minmax(0,1fr)!important;gap:12px}
+ .marketplace-listing-rich .marketplace-bird-photo{width:96px;height:96px}
+ .marketplace-listing-rich .marketplace-listing-top .pigeon-info strong{font-size:17px;line-height:1.3}
+}
