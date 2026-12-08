@@ -2535,3 +2535,12 @@ footer nav.footer-legal-nav .footer-contact-link:focus-visible{
   .taba-dialog h2{font-size:28px!important}
   .taba-dialog p{font-size:15px!important}
 }
+
+
+/* Öffentlicher Züchterbestand: kompakte, gut lesbare Taubenkarten. */
+.member-stock-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:14px}
+.member-stock-bird{display:grid;grid-template-columns:88px minmax(0,1fr);align-items:center;gap:12px;margin:0;padding:12px;border:1px solid #e1d5b8!important;border-radius:16px}
+.member-stock-bird img,.member-stock-placeholder{width:88px;height:88px;object-fit:cover;border-radius:12px;background:#f3eddf}
+.member-stock-placeholder{display:grid;place-items:center;font-size:32px}
+.member-stock-bird p{margin:5px 0 0;overflow-wrap:anywhere}
+@media(max-width:480px){.member-stock-list{grid-template-columns:1fr}}
