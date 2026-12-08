@@ -54,7 +54,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&amp;family=DM+Sans:wght@400;500;600;700&amp;family=Playfair+Display:wght@500;600;700&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/tokens.css">
-<link rel="stylesheet" href="/css/legacy.css?v=20261208-breeder-stock">
+<link rel="stylesheet" href="/css/legacy.css?v=20261208-marketplace-full-details"/css/legacy.css?v=20261208-breeder-stock">
 <link rel="stylesheet" href="/css/taba-unified.css?v=20261207-breeding-boxes-1">
 <link rel="stylesheet" href="/css/dialogs.css">
 </head>
@@ -3143,7 +3143,7 @@ async function loadPigeonListings() {
   // Der RPC gibt ausschließlich ausdrücklich für den Markt freigegebene Felder zurück.
   // Private Taubennotizen, Fotospeicherpfade und Abstammungsdaten werden nicht offengelegt.
   const [{ data: listings, error }, { data: authData }] = await Promise.all([
-    supabaseClient.rpc('get_active_sales_market'),
+    supabaseClient.rpc('get_active_sales_market_details'),
     supabaseClient.auth.getUser()
   ]);
 
@@ -3158,25 +3158,37 @@ async function loadPigeonListings() {
   }
 
   const currentUser = authData?.user;
+  const dateLabel = value => value ? new Date(value + (String(value).length===10?'T12:00:00':'')).toLocaleDateString('de-DE') : '–';
   const renderListing = (item, compact) => {
-    const priceText = item.price === null || item.price === undefined
-      ? 'VB'
-      : Number(item.price).toLocaleString('de-DE', { style: 'currency', currency: 'EUR' });
+    const priceText = item.price === null || item.price === undefined ? 'VB' : Number(item.price).toLocaleString('de-DE', { style: 'currency', currency: 'EUR' });
     const isOwner = currentUser?.id === item.seller_id;
-    return `
-      <article class="${compact ? 'dashboard-market-card' : 'card marketplace-listing-card'}">
-        <div class="pigeon">
-          <div class="bird" aria-hidden="true">🕊️</div>
-          <div class="pigeon-info">
-            <strong>${esc(item.ring_number)}${item.pigeon_name ? ' – ' + esc(item.pigeon_name) : ''}</strong>
-            <small>${esc(item.sex === 'male' ? 'Täuber' : item.sex === 'female' ? 'Täubin' : 'Unbekannt')} · ${esc(item.color || 'Farbe nicht angegeben')}</small>
-          </div>
-          <span class="tag"><strong>${esc(priceText)}</strong></span>
-        </div>
-        ${item.hatch_date ? `<p class="sub">Geboren: ${new Date(item.hatch_date).toLocaleDateString('de-DE')}</p>` : ''}
-        <p class="sub">Angeboten von: <strong>${esc(item.seller_name || 'TABA-Mitglied')}</strong>${item.seller_location ? ' · ' + esc(item.seller_location) : ''}</p>
-        ${isOwner ? '<p class="sub">Deine Verkaufsanzeige</p>' : currentUser ? `<button type="button" class="action" onclick="startConversation('${item.seller_id}')">✉️ Verkäufer kontaktieren</button>` : '<p class="sub">Melde dich an, um den Verkäufer zu kontaktieren.</p>'}
-      </article>`;
+    const details = [
+      item.breed ? 'Rasse: '+esc(item.breed) : '',
+      item.variety ? 'Variante: '+esc(item.variety) : '',
+      item.marking ? 'Zeichnung: '+esc(item.marking) : '',
+      item.eye_color ? 'Augenfarbe: '+esc(item.eye_color) : '',
+      item.origin_breeder ? 'Herkunft: '+esc(item.origin_breeder) : '',
+      item.owner_name ? 'Züchter: '+esc(item.owner_name) : '',
+      item.hatch_date ? 'Geboren: '+dateLabel(item.hatch_date) : ''
+    ].filter(Boolean);
+    const pairs = Array.isArray(item.pairs) ? item.pairs : [];
+    const health = Array.isArray(item.health_records) ? item.health_records : [];
+    const flights = Array.isArray(item.flight_records) ? item.flight_records : [];
+    if(compact) return `<article class="dashboard-market-card"><strong>${esc(item.ring_number)}${item.pigeon_name?' – '+esc(item.pigeon_name):''}</strong><small>${esc(item.breed||item.color||'Taube')} · ${esc(priceText)}</small></article>`;
+    const pairHtml = pairs.length ? pairs.map(pair=>`<div class="market-detail-row"><strong>${esc(pair.box_name||'Dokumentiertes Zuchtpaar')}</strong><span>${esc(pair.partner_sex==='female'?'Täubin':pair.partner_sex==='male'?'Täuber':'Zuchtpartner')}: ${esc(pair.partner_ring||'Nicht angegeben')}${pair.partner_name?' · '+esc(pair.partner_name):''}</span>${pair.pair_date?'<small>Seit '+dateLabel(pair.pair_date)+'</small>':''}${pair.status?'<small>Status: '+esc(pair.status)+'</small>':''}${pair.note?'<small>'+esc(pair.note)+'</small>':''}</div>`).join('') : '<p class="sub">Kein Zuchtpaar dokumentiert.</p>';
+    const healthHtml = health.length ? health.map(row=>`<div class="market-detail-row"><strong>${dateLabel(row.record_date)} · ${esc(row.record_type||'Gesundheitseintrag')}</strong>${row.weight_grams!==null&&row.weight_grams!==undefined?'<span>Gewicht: '+esc(Number(row.weight_grams).toLocaleString('de-DE'))+' g</span>':''}${row.notes?'<small>'+esc(row.notes)+'</small>':''}</div>`).join('') : '<p class="sub">Keine Gesundheits- oder Gewichtsdaten dokumentiert.</p>';
+    const flightHtml = flights.length ? flights.map(row=>`<div class="market-detail-row"><strong>${dateLabel(row.flight_date)}</strong><span>${row.distance_km!==null&&row.distance_km!==undefined?esc(row.distance_km)+' km':'Distanz offen'} · ${row.duration_minutes!==null&&row.duration_minutes!==undefined?esc(row.duration_minutes)+' Min.':'Flugzeit offen'}</span>${row.placement?'<small>Platzierung: '+esc(row.placement)+'</small>':''}${row.notes?'<small>'+esc(row.notes)+'</small>':''}</div>`).join('') : '<p class="sub">Keine Flugleistungen dokumentiert.</p>';
+    return `<article class="card marketplace-listing-card marketplace-listing-rich">
+      <div class="marketplace-listing-top">${item.photo_url?'<img class="marketplace-bird-photo" src="'+esc(item.photo_url)+'" alt="Foto von '+esc(item.ring_number||'Taube')+'" loading="lazy">':'<div class="marketplace-bird-photo marketplace-bird-placeholder" aria-hidden="true">🕊️</div>'}
+      <div class="pigeon-info"><strong>${esc(item.ring_number)}${item.pigeon_name?' – '+esc(item.pigeon_name):''}</strong><small>${esc(item.sex==='male'?'Täuber':item.sex==='female'?'Täubin':'Unbekannt')} · ${esc(item.color||'Farbe nicht angegeben')}</small><span class="tag"><strong>${esc(priceText)}</strong></span></div></div>
+      ${details.length?'<div class="marketplace-bird-facts">'+details.map(x=>'<span>'+x+'</span>').join('')+'</div>':''}
+      ${item.breeding_notes?'<p class="marketplace-breeding-notes">'+esc(item.breeding_notes)+'</p>':''}
+      <p class="sub">Angeboten von: <strong>${esc(item.seller_name||'TABA-Mitglied')}</strong>${item.seller_location?' · '+esc(item.seller_location):''}</p>
+      <div class="marketplace-data-section"><h4>🧬 Zuchtpaar</h4>${pairHtml}</div>
+      <div class="marketplace-data-section"><h4>⚖️ Gesundheit & Gewicht</h4>${healthHtml}</div>
+      <div class="marketplace-data-section"><h4>🏁 Flugleistungen</h4>${flightHtml}</div>
+      ${isOwner?'<p class="sub">Deine Verkaufsanzeige</p>':currentUser?'<button type="button" class="action" onclick="startConversation(\''+item.seller_id+'\')">✉️ Verkäufer kontaktieren</button>':'<p class="sub">Melde dich an, um den Verkäufer zu kontaktieren.</p>'}
+    </article>`;
   };
   boxes.forEach(target => {
     const visible = listings.slice(0, target.limit);
