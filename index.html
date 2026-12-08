@@ -3198,6 +3198,7 @@ async function loadPigeonListings() {
       <div class="pigeon-info"><strong>${esc(item.ring_number)}${item.pigeon_name?' – '+esc(item.pigeon_name):''}</strong><small>${esc(item.sex==='male'?'Täuber':item.sex==='female'?'Täubin':'Unbekannt')} · ${esc(item.color||'Farbe nicht angegeben')}</small><span class="tag"><strong>${esc(priceText)}</strong></span></div></div>
       ${details.length?'<div class="marketplace-bird-facts">'+details.map(x=>'<span>'+x+'</span>').join('')+'</div>':''}
       ${item.breeding_notes?'<p class="marketplace-breeding-notes">'+esc(item.breeding_notes)+'</p>':''}
+      ${item.bird_notes?'<p class="marketplace-breeding-notes">'+esc(item.bird_notes)+'</p>':''}
       <p class="sub">Angeboten von: <strong>${esc(item.seller_name||'TABA-Mitglied')}</strong>${item.seller_location?' · '+esc(item.seller_location):''}</p>
       <div class="marketplace-data-section"><h4>🧬 Zuchtpaar</h4>${pairHtml}</div>
       <div class="marketplace-data-section"><h4>⚖️ Gesundheit & Gewicht</h4>${healthHtml}</div>
