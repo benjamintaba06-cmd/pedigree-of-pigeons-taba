@@ -225,17 +225,6 @@
     <button type="button" class="dashboard-stat dashboard-stat-link" onclick="showMarketplace()"><span class="stat-icon">🕊️</span><span class="stat-label">Tauben verkaufen</span><strong>↗</strong><small>Verkaufsanzeigen ansehen</small></button>
     <button type="button" class="dashboard-stat dashboard-stat-link" onclick="show('breeders',null);showBreederPanel('directory',null)"><span class="stat-icon">👥</span><span class="stat-label">Züchterverzeichnis</span><strong>↗</strong><small>Züchter entdecken</small></button>
   </div>
-  <section class="dashboard-quick-access" aria-label="Alle Bereiche">
-    <div class="dashboard-panel-head"><div><span class="dashboard-kicker">DEIN BEREICH</span><h3>Alle Bereiche</h3><p class="sub">Wähle direkt aus, was du öffnen möchtest.</p></div></div>
-    <div class="dashboard-quick-grid">
-      <button type="button" class="dashboard-quick-card" onclick="showById('pigeons')"><span>🕊️</span><strong>Meine Tauben</strong><small>Bestand und Taubenkarten</small></button>
-      <button type="button" class="dashboard-quick-card" onclick="showById('pedigree')"><span>🌳</span><strong>Stammbäume</strong><small>Abstammung und Linien</small></button>
-      <button type="button" class="dashboard-quick-card" onclick="showById('breeding')"><span>🧬</span><strong>Zucht & Gesundheit</strong><small>Paare und Gesundheitsdaten</small></button>
-      <button type="button" class="dashboard-quick-card" onclick="showById('breeders')"><span>👥</span><strong>Gemeinschaft</strong><small>Züchter und Angebote</small></button>
-      <button type="button" class="dashboard-quick-card" onclick="showCommunityMessages()"><span>💬</span><strong>Nachrichten</strong><small>Private Unterhaltungen</small></button>
-      <button type="button" class="dashboard-quick-card" onclick="showById('eventsCalendar')"><span>📅</span><strong>Termine</strong><small>Kalender und Erinnerungen</small></button>
-    </div>
-  </section>
   <div class="dashboard-main-grid dashboard-overview-grid">
     <div class="dashboard-panel dashboard-collection dashboard-collection-link" role="link" tabindex="0" aria-label="Meine Tauben öffnen" onclick="if(!event.target.closest('#dashboardNotificationsSection'))showById('pigeons')" onkeydown="if(event.target===this&&(event.key==='Enter'||event.key===' ')){event.preventDefault();showById('pigeons')}">
       <div class="dashboard-panel-head"><div><span class="dashboard-kicker">DEINE KOLLEKTION</span><h3>Zuletzt hinzugefügt</h3></div></div>
@@ -247,6 +236,17 @@
     </div>
 
   </div>
+  <section class="dashboard-quick-access" aria-label="Alle Bereiche">
+    <div class="dashboard-panel-head"><div><span class="dashboard-kicker">DEIN BEREICH</span><h3>Alle Bereiche</h3><p class="sub">Wähle direkt aus, was du öffnen möchtest.</p></div></div>
+    <div class="dashboard-quick-grid">
+      <button type="button" class="dashboard-quick-card" onclick="showById('pigeons')"><span>🕊️</span><strong>Meine Tauben</strong><small>Bestand und Taubenkarten</small></button>
+      <button type="button" class="dashboard-quick-card" onclick="showById('pedigree')"><span>🌳</span><strong>Stammbäume</strong><small>Abstammung und Linien</small></button>
+      <button type="button" class="dashboard-quick-card" onclick="showById('breeding')"><span>🧬</span><strong>Zucht & Gesundheit</strong><small>Paare und Gesundheitsdaten</small></button>
+      <button type="button" class="dashboard-quick-card" onclick="showById('breeders')"><span>👥</span><strong>Gemeinschaft</strong><small>Züchter und Angebote</small></button>
+      <button type="button" class="dashboard-quick-card" onclick="showCommunityMessages()"><span>💬</span><strong>Nachrichten</strong><small>Private Unterhaltungen</small></button>
+      <button type="button" class="dashboard-quick-card" onclick="showById('eventsCalendar')"><span>📅</span><strong>Termine</strong><small>Kalender und Erinnerungen</small></button>
+    </div>
+  </section>
 
 </section>
 
