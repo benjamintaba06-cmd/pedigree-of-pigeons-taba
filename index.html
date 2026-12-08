@@ -3199,10 +3199,15 @@ async function loadPigeonListings() {
       ${details.length?'<div class="marketplace-bird-facts">'+details.map(x=>'<span>'+x+'</span>').join('')+'</div>':''}
       ${item.breeding_notes?'<p class="marketplace-breeding-notes">'+esc(item.breeding_notes)+'</p>':''}
       ${item.bird_notes?'<p class="marketplace-breeding-notes">'+esc(item.bird_notes)+'</p>':''}
-      <p class="sub">Angeboten von: <strong>${esc(item.seller_name||'TABA-Mitglied')}</strong>${item.seller_location?' · '+esc(item.seller_location):''}</p>
-      <div class="marketplace-data-section"><h4>🧬 Zuchtpaar</h4>${pairHtml}</div>
-      <div class="marketplace-data-section"><h4>⚖️ Gesundheit & Gewicht</h4>${healthHtml}</div>
-      <div class="marketplace-data-section"><h4>🏁 Flugleistungen</h4>${flightHtml}</div>
+      <p class="sub marketplace-seller-line">Angeboten von: <strong>${esc(item.seller_name||'TABA-Mitglied')}</strong>${item.seller_location?' · '+esc(item.seller_location):''}</p>
+      <details class="marketplace-more-info">
+        <summary>Mehr Infos <span aria-hidden="true">⌄</span></summary>
+        <div class="marketplace-more-info-content">
+          <div class="marketplace-data-section"><h4>🧬 Zuchtpaar</h4>${pairHtml}</div>
+          <div class="marketplace-data-section"><h4>⚖️ Gesundheit & Gewicht</h4>${healthHtml}</div>
+          <div class="marketplace-data-section"><h4>🏁 Flugleistungen</h4>${flightHtml}</div>
+        </div>
+      </details>
       ${isOwner?'<p class="sub">Deine Verkaufsanzeige</p>':currentUser?'<button type="button" class="action" onclick="startConversation(\''+item.seller_id+'\')">✉️ Verkäufer kontaktieren</button>':'<p class="sub">Melde dich an, um den Verkäufer zu kontaktieren.</p>'}
     </article>`;
   };
