@@ -722,3 +722,50 @@ html body #breeding .breeding-box-card>footer{
  .marketplace-listing-rich .marketplace-bird-photo{width:96px;height:96px}
  .marketplace-listing-rich .marketplace-listing-top .pigeon-info strong{font-size:17px;line-height:1.3}
 }
+
+
+/* Verkaufsanzeige: Zusatzdaten erst auf Wunsch aufklappen. */
+.marketplace-more-info{
+  display:block;
+  width:100%;
+  margin:16px 0 8px;
+  border-top:1px solid rgba(166,145,86,.28);
+  border-bottom:1px solid rgba(166,145,86,.28);
+}
+.marketplace-more-info>summary{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  min-height:52px;
+  padding:12px 2px;
+  cursor:pointer;
+  list-style:none;
+  color:#174638;
+  font-weight:700;
+  font-size:16px;
+  -webkit-tap-highlight-color:transparent;
+}
+.marketplace-more-info>summary::-webkit-details-marker{display:none}
+.marketplace-more-info>summary span{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:30px;height:30px;
+  border-radius:50%;
+  background:rgba(23,70,56,.08);
+  transition:transform .2s ease;
+}
+.marketplace-more-info[open]>summary span{transform:rotate(180deg)}
+.marketplace-more-info-content{
+  display:flex;
+  flex-direction:column;
+  gap:18px;
+  padding:4px 0 16px;
+}
+.marketplace-more-info-content .marketplace-data-section{
+  margin:0;
+  padding:16px 0 0;
+  border-top:1px solid rgba(166,145,86,.2);
+}
+.marketplace-seller-line{margin:16px 0 0}
