@@ -4548,9 +4548,12 @@ async function logoutTabaAccount() {
 async function verifyTabaAccess(user) {
   if (user?.app_metadata?.role === 'admin') return true;
 
+  // The approved breeder status is the single source of truth for platform access.
+  // Approval is granted by the administrator or automatically after redemption
+  // of a valid invitation code and email confirmation.
   const { data: breeder, error: breederError } = await supabaseClient
     .from('breeders')
-    .select('status,invitation_access')
+    .select('status')
     .eq('id', user.id)
     .single();
 
@@ -4559,27 +4562,6 @@ async function verifyTabaAccess(user) {
     await supabaseClient.auth.signOut();
     const message = document.getElementById('loginMessage');
     message.textContent = 'Dein Züchterkonto ist noch nicht freigegeben.';
-    message.style.color = '#b33b32';
-    return false;
-  }
-
-  // Admin-issued, redeemed invitations grant access independently of a paid subscription.
-  if (breeder.invitation_access === true) return true;
-
-  const { data: subscription, error: subscriptionError } = await supabaseClient
-    .from('taba_subscriptions')
-    .select('status,current_period_end')
-    .eq('user_id', user.id)
-    .maybeSingle();
-
-  const periodEnd = subscription?.current_period_end ? new Date(subscription.current_period_end) : null;
-  const active = !subscriptionError && subscription?.status === 'active' && periodEnd && periodEnd.getTime() > Date.now();
-
-  if (!active) {
-    updateAccountRole(null);
-    await supabaseClient.auth.signOut();
-    const message = document.getElementById('loginMessage');
-    message.textContent = 'Dein Monatszugang ist nicht aktiv. Bitte prüfe dein Abo beim Hinterländer Hof.';
     message.style.color = '#b33b32';
     return false;
   }
