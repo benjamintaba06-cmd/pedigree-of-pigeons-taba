@@ -98,6 +98,20 @@ Deno.serve(async (req: Request) => {
       }) });
     }
 
+    if (action === "member_notice" && method === "POST") {
+      const id = safeText(body.user_id, 80);
+      if (!id || id === user.id) return reply(req, { error: "Ungültiges Mitglied." }, 400);
+      const { data: target, error: targetError } = await db.from("breeders").select("id").eq("id", id).maybeSingle();
+      if (targetError) fail(targetError);
+      if (!target) return reply(req, { error: "Mitglied nicht gefunden." }, 404);
+      const title = "Hinweis zu den Nutzungsregeln";
+      const message = "Wir möchten dich freundlich daran erinnern, die Nutzungsregeln von Pedigree of Pigeons einzuhalten. Dazu gehören insbesondere ein respektvoller Umgang miteinander sowie der Verzicht auf Beleidigungen, Belästigungen, Betrug und Missbrauch der Plattform. Bitte achte künftig auf einen fairen und respektvollen Umgang. Bei weiteren oder schwerwiegenden Verstößen kann dein Konto gesperrt oder endgültig entfernt werden.";
+      const { error } = await db.from("notifications").insert({ recipient_id: id, actor_id: user.id, related_user_id: id, type: "admin_policy_reminder", title, message });
+      if (error) fail(error);
+      await audit("member_policy_notice_sent", "member", id, { title });
+      return reply(req, { success: true, message: "Hinweis zu den Nutzungsregeln wurde zugestellt." });
+    }
+
     if (action === "member_status" && method === "PATCH") {
       const id = safeText(body.user_id, 80), status = safeText(body.status, 30);
       if (!id || !["approved", "pending", "suspended"].includes(status)) return reply(req, { error: "Ungültige Angaben." }, 400);
