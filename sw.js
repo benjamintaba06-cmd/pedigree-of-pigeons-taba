@@ -1,5 +1,5 @@
-const CACHE_NAME = "taba-shell-v28";
-const APP_SHELL = ["/", "/manifest.webmanifest", "/icons/icon.svg", "/icons/icon-192.png"];
+const CACHE_NAME = "taba-shell-v29-logo";
+const APP_SHELL = ["/", "/manifest.webmanifest", "/icons/icon-192.png"];
 
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(APP_SHELL)));
@@ -37,8 +37,8 @@ self.addEventListener("push", event => {
   const title = payload.title || "TABA-Erinnerung";
   const options = {
     body: payload.body || "Ein persönlicher Termin steht an.",
-    icon: "/icons/icon.svg",
-    badge: "/icons/icon.svg",
+    icon: "/icons/icon-192.png",
+    badge: "/icons/icon-192.png",
     tag: payload.tag || "taba-push",
     renotify: false,
     data: { url: payload.url || "/" }
