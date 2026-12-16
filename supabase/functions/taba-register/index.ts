@@ -18,6 +18,11 @@ function corsHeaders(req: Request): Record<string, string> {
   return headers;
 }
 
+async function hashIdentifier(value: string) {
+  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(value));
+  return Array.from(new Uint8Array(digest)).map(x => x.toString(16).padStart(2, "0")).join("");
+}
+
 function respond(req: Request, data: Record<string, unknown>, status = 200): Response {
   return new Response(JSON.stringify(data), {
     status,
@@ -42,6 +47,10 @@ Deno.serve(async (req: Request) => {
     return respond(req, { error: "Origin nicht erlaubt." }, 403);
   }
 
+  if (Number(req.headers.get("content-length") || "0") > 16384) {
+    return respond(req, { error: "Anfrage zu groß." }, 413);
+  }
+
   try {
     const supabaseUrl = Deno.env.get("SUPABASE_URL") ?? "";
     const secretKeys = JSON.parse(Deno.env.get("SUPABASE_SECRET_KEYS") ?? "{}");
@@ -56,7 +65,24 @@ Deno.serve(async (req: Request) => {
       return respond(req, { error: "Der Registrierungsdienst ist momentan nicht verfügbar." }, 500);
     }
 
-    const body = await req.json().catch(() => null);
+    const admin = createClient(supabaseUrl, serviceKey, {
+      auth: { autoRefreshToken: false, persistSession: false },
+    });
+
+    const clientIp = req.headers.get("cf-connecting-ip")?.trim();
+    if (!clientIp) {
+      return respond(req, { error: "Sicherheitsprüfung momentan nicht verfügbar. Bitte später erneut versuchen." }, 503);
+    }
+    const ipHash = await hashIdentifier("taba-register-ip:" + clientIp);
+    const { data: ipAllowed, error: ipLimitError } = await admin.rpc("consume_taba_registration_rate_limit", {
+      p_identifier_hash: ipHash, p_limit: 10, p_window_seconds: 900,
+    });
+    if (ipLimitError) throw new Error("Registrierungsschutz konnte nicht geprüft werden.");
+    if (ipAllowed !== true) return respond(req, { error: "Zu viele Registrierungsversuche. Bitte in 15 Minuten erneut versuchen." }, 429);
+
+    const rawBody = await req.text();
+    if (new TextEncoder().encode(rawBody).length > 16384) return respond(req, { error: "Anfrage zu groß." }, 413);
+    const body = await Promise.resolve().then(() => JSON.parse(rawBody)).catch(() => null);
     if (!body || typeof body !== "object" || Array.isArray(body)) {
       return respond(req, { error: "Ungültige Anfrage." }, 400);
     }
@@ -82,9 +108,19 @@ Deno.serve(async (req: Request) => {
       return respond(req, { error: "Der Einladungscode muss aus 8 Ziffern bestehen." }, 400);
     }
 
-    const admin = createClient(supabaseUrl, serviceKey, {
-      auth: { autoRefreshToken: false, persistSession: false },
+    const emailHash = await hashIdentifier("taba-register-email:" + email);
+    const { data: emailAllowed, error: emailLimitError } = await admin.rpc("consume_taba_registration_rate_limit", {
+      p_identifier_hash: emailHash, p_limit: 3, p_window_seconds: 3600,
     });
+    if (emailLimitError) throw new Error("Registrierungsschutz konnte nicht geprüft werden.");
+    if (emailAllowed !== true) return respond(req, { error: "Zu viele Registrierungsversuche für diese E-Mail-Adresse. Bitte später erneut versuchen." }, 429);
+
+    const codeHash = await hashIdentifier("taba-register-code:" + code);
+    const { data: codeAllowed, error: codeLimitError } = await admin.rpc("consume_taba_registration_rate_limit", {
+      p_identifier_hash: codeHash, p_limit: 5, p_window_seconds: 3600,
+    });
+    if (codeLimitError) throw new Error("Registrierungsschutz konnte nicht geprüft werden.");
+    if (codeAllowed !== true) return respond(req, { error: "Zu viele Versuche mit diesem Einladungscode. Bitte fordere einen neuen Code an." }, 429);
 
     // Check the invitation before creating an Auth user. Redemption below is still
     // atomic, so simultaneous attempts cannot consume a single-use code twice.
