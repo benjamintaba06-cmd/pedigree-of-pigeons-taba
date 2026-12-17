@@ -4761,7 +4761,7 @@ async function saveYoungPigeon(){
  const ring=tabaVal('youngRing'),father=tabaVal('youngFather')||null,mother=tabaVal('youngMother')||null;
  if(!ring){tabaStatus('Bitte eine Ringnummer eintragen.',true);return;}
  if(father&&mother&&father===mother){tabaStatus('Vater und Mutter müssen unterschiedliche Tauben sein.',true);return;}
- const {data,error}=await supabaseClient.from('pigeons').insert({owner_id:user.id,ring_number:ring,name:tabaVal('youngName')||null,sex:tabaVal('youngSex')||'unknown',hatch_date:tabaVal('youngHatch')||null,father_id:father,mother_id:mother,pigeon_status:'in_loft'}).select('id').single();
+ const {data,error}=await supabaseClient.rpc('create_young_pigeon',{p_ring_number:ring,p_name:tabaVal('youngName')||null,p_sex:tabaVal('youngSex')||'unknown',p_hatch_date:tabaVal('youngHatch')||null,p_father_id:father,p_mother_id:mother});
  if(error){tabaStatus('Jungtier konnte nicht gespeichert werden: '+error.message,true);return;}
  tabaSet('youngRing','');tabaSet('youngName','');tabaStatus('Jungtier gespeichert und mit den ausgewählten Eltern im Stammbaum verknüpft.');await loadPigeons();await loadBreedingHub();
 }
