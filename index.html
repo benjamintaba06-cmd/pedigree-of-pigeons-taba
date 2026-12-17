@@ -377,13 +377,15 @@
 <div class="qr-input-row pedigree-start-row"><select id="selected" onchange="tree()" aria-label="Taube für den Stammbaum auswählen"><option value="">Bitte Taube auswählen</option></select>
 <button type="button" class="qr-scan-button" onclick="openQrScanner('selected')" aria-label="QR-Code für Stammbaum-Ausgangspunkt scannen">▦ QR scannen</button><button type="button" class="tree-node-button pedigree-start-add" onclick="createTreeRoot()">＋ Erste Taube hinzufügen</button></div>
 <div class="pedigree-toolbar">
-  <label for="pedigreeGenerations">Generationen</label>
-  <select id="pedigreeGenerations" onchange="tree()" aria-label="Anzahl der Vorfahrengenerationen">
+  <label for="pedigreeGenerations">Sichtbare Generationen nach der ausgewählten Taube</label>
+  <select id="pedigreeGenerations" onchange="tree()" aria-label="Anzahl der sichtbaren Vorfahrengenerationen">
+    <option value="1">1 Generation</option>
+    <option value="2">2 Generationen</option>
     <option value="3">3 Generationen</option>
     <option value="4" selected>4 Generationen</option>
     <option value="5">5 Generationen</option>
   </select>
-  <span class="sub">Wähle die Tiefe deiner Abstammungsansicht.</span>
+  <span class="sub">Die ausgewählte Taube bleibt der Ausgangspunkt. Angezeigt werden 1 bis 5 Generationen ihrer Vorfahren.</span>
 </div>
 <div class="pedigree-view-toolbar">
   <div class="pedigree-zoom-controls"><button type="button" onclick="changePedigreeZoom(-0.1)" aria-label="Stammbaum verkleinern">−</button><span id="pedigreeZoomLabel">100 %</span><button type="button" onclick="changePedigreeZoom(0.1)" aria-label="Stammbaum vergrößern">+</button><button type="button" onclick="resetPedigreeZoom()">Zurücksetzen</button></div>
@@ -2277,9 +2279,7 @@ function tree(){
  };
  const columnCount=2**generationCount;
  const diagramWidth=Math.max(1920,columnCount*118);
- const generationButtons=Array.from({length:generationCount},(_,index)=>'<button type="button" aria-expanded="true" onclick="togglePedigreeGeneration('+(index+1)+',this)">− '+(index+1)+'. Gen.</button>').join('');
- let html='<div class="pedigree-level-controls"><span>Generationen ein-/ausklappen</span>'+generationButtons+'</div>'+
-   '<div class="pedigree-scroll"><div class="pedigree-diagram" style="width:'+diagramWidth+'px;min-width:'+diagramWidth+'px"><svg class="pedigree-connectors" aria-hidden="true"></svg>';
+ let html='<div class="pedigree-scroll"><div class="pedigree-diagram" style="width:'+diagramWidth+'px;min-width:'+diagramWidth+'px"><svg class="pedigree-connectors" aria-hidden="true"></svg>';
 levels.forEach((entries,level)=>{
    html+=`<div class="pedigree-level pedigree-generation-${level}" data-generation-level="${level}"><div class="tree-generation-label">${level===0?'Ausgewählte Taube':`${level}. Generation · ${entries.length} Abstammungsplätze`}</div><div class="pedigree-grid" data-level-row="${level}" style="grid-template-columns:repeat(${columnCount},minmax(0,1fr))">`;
    entries.forEach((entry,index)=>{
