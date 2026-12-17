@@ -2481,147 +2481,89 @@ function downloadPedigreePDF(){
  const root=pigeons.find(x=>String(x.id)===String(id));
  if(!root){showToast('Bitte zuerst eine Taube als Ausgangspunkt auswählen.');return;}
 
- const treeElement=document.getElementById('treeview');
- if(!treeElement || !treeElement.querySelector('.pedigree-diagram')){
-   showToast('Der Stammbaum ist noch nicht aufgebaut. Bitte kurz warten und erneut versuchen.');
-   return;
- }
-
- // Vor dem Kopieren die Verbindungslinien in der Website-Ansicht aktualisieren.
- if(typeof drawPedigreeConnectors==='function') drawPedigreeConnectors();
-
  const win=window.open('','_blank');
  if(!win){showToast('Bitte Pop-ups für diese Seite erlauben und erneut versuchen.');return;}
 
- const ring=esc(root.ring_number||root.ring||'');
- const name=esc(root.name||'Ausgangspunkt');
+ const safe=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const dateLabel=value=>value?new Date(value+'T12:00:00').toLocaleDateString('de-DE'):'Nicht angegeben';
+ const generationCount=Math.max(1,Math.min(5,Number(document.getElementById('pedigreeGenerations')?.value||4)));
+ const relationLabel={father:'Vater',mother:'Mutter'};
+ const rootRing=root.ring_number||root.ring||'Ohne Ringnummer';
+ const rootName=root.name||'Ohne Namen';
+ const pages=[];
+ const rootCard=`<article class="bird root"><div class="gen-label">Ausgangspunkt</div>${root.photo_url?'<img class="photo" src="'+safe(root.photo_url)+'" alt="">':''}<h2>${safe(rootRing)}</h2><p class="bird-name">${safe(rootName)}</p><div class="facts"><span>Geschlecht: ${safe(root.sex==='male'?'Täuber':root.sex==='female'?'Täubin':'Unbekannt')}</span><span>Rasse: ${safe(root.breed||'Nicht angegeben')}</span><span>Farbe: ${safe(root.color||'Nicht angegeben')}</span><span>Geboren: ${safe(dateLabel(root.birth))}</span></div></article>`;
+ pages.push('<section class="pdf-page root-page"><header><div class="brand">🕊 PEDIGREE OF PIGEONS · TABA</div><h1>Stammbaum</h1><p>'+safe(rootRing)+' · '+safe(rootName)+'</p></header><div class="root-wrap">'+rootCard+'</div><p class="page-note">Jede Generation wird auf einer eigenen Seite dargestellt, damit alle erfassten Angaben lesbar bleiben.</p></section>');
 
- // Vorhandene Stylesheets übernehmen, damit die PDF dieselben Karten,
- // Generationen, Abstände, Farben und Verbindungslinien wie die Website nutzt.
- const headAssets=[...document.head.querySelectorAll('style,link[rel="stylesheet"]')]
-   .map(node=>node.outerHTML).join('\n');
- const collapsedRows=[...treeElement.querySelectorAll('.pedigree-generation-collapsed')];
- const previousZoom=pedigreeZoom;
- collapsedRows.forEach(row=>row.classList.remove('pedigree-generation-collapsed'));
- const diagram=treeElement.querySelector('.pedigree-diagram');
- if(diagram)diagram.style.zoom='1';
- drawPedigreeConnectors();
- const treeMarkup=treeElement.innerHTML;
- collapsedRows.forEach(row=>row.classList.add('pedigree-generation-collapsed'));
- pedigreeZoom=previousZoom;
- applyPedigreeZoom();
- drawPedigreeConnectors();
+ let current=[{bird:root,path:[]}];
+ for(let gen=1;gen<=generationCount;gen++){
+   const next=[];
+   current.forEach(entry=>{
+     ['father','mother'].forEach(rel=>{
+       const parentId=entry.bird?(entry.bird[rel]||entry.bird[rel+'_id']):null;
+       const bird=parentId?pigeons.find(x=>String(x.id)===String(parentId))||null:null;
+       next.push({bird,path:[...entry.path,relationLabel[rel]],relation:relationLabel[rel]});
+     });
+   });
+   const chunks=[];
+   for(let i=0;i<next.length;i+=12)chunks.push(next.slice(i,i+12));
+   chunks.forEach((chunk,chunkIndex)=>{
+     const cards=chunk.map((entry,index)=>{
+       const path=entry.path.join(' → ');
+       if(!entry.bird)return `<article class="bird missing"><div class="gen-label">${safe(path)}</div><h2>Nicht zugeordnet</h2><p class="missing-note">Für diesen Abstammungsplatz ist noch keine Taube erfasst.</p></article>`;
+       const b=entry.bird;
+       return `<article class="bird"><div class="gen-label">${safe(path)}</div>${b.photo_url?'<img class="photo" src="'+safe(b.photo_url)+'" alt="">':''}<h2>${safe(b.ring_number||b.ring||'Ohne Ringnummer')}</h2><p class="bird-name">${safe(b.name||'Ohne Namen')}</p><div class="facts"><span>Geschlecht: ${safe(b.sex==='male'?'Täuber':b.sex==='female'?'Täubin':'Unbekannt')}</span><span>Rasse: ${safe(b.breed||'Nicht angegeben')}</span><span>Farbe: ${safe(b.color||'Nicht angegeben')}</span><span>Geboren: ${safe(dateLabel(b.birth||b.hatch_date))}</span></div></article>`;
+     }).join('');
+     const suffix=chunks.length>1?' · Teil '+(chunkIndex+1):'';
+     pages.push(`<section class="pdf-page"><header><div class="brand">🕊 PEDIGREE OF PIGEONS · TABA</div><h1>${gen}. Generation${safe(suffix)}</h1><p>Abstammung von ${safe(rootRing)} · ${safe(rootName)}</p></header><div class="bird-grid">${cards}</div><footer>Seite enthält ${chunk.length} Abstammungsplätze · Fehlende Einträge sind ausdrücklich gekennzeichnet.</footer></section>`);
+   });
+   current=next;
+ }
+
  const pairMarkup=document.getElementById('pedigreePairResult')?.innerHTML||'';
  const pairSelection=[document.getElementById('pedigreeSire')?.selectedOptions?.[0]?.textContent,document.getElementById('pedigreeDam')?.selectedOptions?.[0]?.textContent].filter(Boolean).join(' × ');
+ if(pairMarkup&&pairSelection&& !/Bitte einen Täuber/.test(pairMarkup)){
+   pages.push('<section class="pdf-page"><header><div class="brand">🕊 PEDIGREE OF PIGEONS · TABA</div><h1>Paarungsvergleich</h1><p>'+safe(pairSelection)+'</p></header><div class="pair-analysis">'+pairMarkup+'</div></section>');
+ }
 
  win.document.open();
- win.document.write(`<!doctype html>
- <html lang="de">
- <head>
- <meta charset="utf-8">
- <meta name="viewport" content="width=device-width, initial-scale=1">
- <title>Stammbaum – ${ring}</title>
- ${headAssets}
+ win.document.write(`<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Stammbaum – ${safe(rootRing)}</title>
  <style>
-   @page { size: A3 landscape; margin: 8mm; }
-   html, body { margin:0 !important; padding:0 !important; background:#fff !important; }
-   body { color:#20332e; font-family:Arial,sans-serif; }
-   .pdf-heading { text-align:center; margin:0 0 12px; color:#173b32; }
-   .pdf-heading h1 { font-size:20px; margin:0 0 4px; }
-   .pdf-heading p { margin:0; color:#65766e; font-size:11px; }
-   main { width:100% !important; max-width:none !important; margin:0 !important; padding:0 !important; }
-   #treeview { width:100% !important; max-width:none !important; }
-   .pedigree-scroll { width:100% !important; overflow:visible !important; padding:0 !important; }
-   .pedigree-level-controls,.pedigree-view-toolbar { display:none !important; }
-    .pedigree-level.pedigree-generation-collapsed { display:block !important; }
-   .pedigree-diagram { zoom:1 !important;
-     width:${treeElement.querySelector('.pedigree-diagram')?.scrollWidth||1944}px !important;
-     min-width:${treeElement.querySelector('.pedigree-diagram')?.scrollWidth||1944}px !important;
-     max-width:none !important;
-     margin:0 auto !important;
-     overflow:visible !important;
-     print-color-adjust:exact;
-     -webkit-print-color-adjust:exact;
-   }
-   .pedigree-level, .pedigree-cell, .pedigree-card {
-     break-inside:avoid !important;
-     page-break-inside:avoid !important;
-   }
-   .pedigree-connectors { overflow:visible !important; }
-   .pedigree-card { cursor:default !important; }
-   .pedigree-card:hover { background:#fff !important; border-color:#dce4dc !important; }
-   .pedigree-scroll + .sub { margin-top:8px; }
-   button { -webkit-appearance:none; appearance:none; }
-   .pdf-analysis{margin:18px 0 0;padding:12px 16px;border:1px solid #dce5de;border-radius:10px;break-inside:avoid;font-size:11px}
-   .pdf-analysis h2{font-size:15px;color:#173b32;margin:0 0 7px}
-   .pdf-analysis .pedigree-result-grid{display:flex;gap:10px}
-   .pdf-analysis .pedigree-result-stat{flex:1;padding:8px}
-   .pdf-analysis .pedigree-result-stat strong{font-size:17px}
-   .pdf-analysis .pedigree-warning{font-size:9px}
-   .pdf-actions { text-align:center; margin:14px 0 0; }
-   .pdf-actions button {
-     padding:9px 16px; border:0; border-radius:8px;
-     background:#203d34; color:#fff; font-weight:bold; cursor:pointer;
-   }
-   @media print {
-     .pdf-actions { display:none !important; }
-     body { print-color-adjust:exact; -webkit-print-color-adjust:exact; }
-   }
- 
-/* Dezenter Admin-Schnellzugriff – passend zur Konto-Markierung, in Gold */
-.taba-admin-shortcut{max-width:1180px;margin:8px auto;padding:0 18px;text-align:right}
-.taba-admin-shortcut a,.taba-admin-shortcut a:visited{display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:5px!important;box-sizing:border-box!important;min-height:38px!important;padding:6px 11px!important;border:1px solid var(--taba-gold,#c6a45b)!important;border-radius:999px!important;background:var(--taba-gold,#c6a45b)!important;background-color:var(--taba-gold,#c6a45b)!important;color:var(--taba-forest,#173f34)!important;font-size:12px!important;font-weight:700!important;letter-spacing:.02em!important;line-height:1.2!important;text-decoration:none!important;box-shadow:none!important}
-.taba-admin-shortcut a:hover,.taba-admin-shortcut a:focus,.taba-admin-shortcut a:focus-visible,.taba-admin-shortcut a:active{background:#d7b66d!important;background-color:#d7b66d!important;border-color:#d7b66d!important;color:#173f34!important;outline:2px solid rgba(198,164,91,.35)!important;outline-offset:2px!important;box-shadow:none!important;transform:none!important}
-</style>
- </head>
- <body>
-   <main>
-     <div class="pdf-heading">
-       <div class="pedigree-pdf-brand"><img src="${location.origin}/icons/icon-192.png" alt="TABA Logo"><div><h1>Pedigree of Pigeons by TABA</h1><p>Abstammung · Qualität · Verantwortung</p></div></div>
-       <p>Stammbaum · ${ring}${name && name!=='Ausgangspunkt' ? ' · '+name : ''}</p>
-     </div>
-     <div id="treeview">${treeMarkup}</div>
-     ${pairMarkup && pairSelection ? '<section class="pdf-analysis"><h2>Paarungsvergleich · '+pairSelection+'</h2>'+pairMarkup+'</section>' : ''}
-     <div class="pdf-actions"><button type="button" onclick="window.print()">PDF speichern / Drucken</button></div>
-   </main>
-   <script>
-     // Die SVG-Verbindungslinien aus der Website werden mitgedruckt.
-     // Erst drucken, wenn die kopierten Fotos geladen sind.
-     window.addEventListener('load', () => {
-       const images=[...document.images];
-       Promise.all(images.map(img => img.complete ? Promise.resolve() :
-         new Promise(resolve => { img.onload=img.onerror=resolve; })))
-         .then(() => setTimeout(() => window.print(), 350));
-     });
-   <\/script>
- 
-
-
-
-
-
-
-
-<div id="tabaToastRegion" class="taba-toast-region" aria-live="polite" aria-relevant="additions"></div>
-<div id="tabaDialogOverlay" class="taba-dialog-overlay hidden">
-  <section class="taba-dialog" role="dialog" aria-modal="true" aria-labelledby="tabaDialogTitle" aria-describedby="tabaDialogMessage">
-    <h2 id="tabaDialogTitle">Bitte bestätigen</h2>
-    <p id="tabaDialogMessage"></p>
-    <div id="tabaDialogInputWrap" class="taba-dialog-input hidden">
-      <label id="tabaDialogInputLabel" for="tabaDialogInput">Deine Eingabe</label>
-      <input id="tabaDialogInput" type="text" autocomplete="off">
-    </div>
-    <div class="taba-dialog-actions">
-      <button id="tabaDialogCancel" type="button" class="taba-dialog-cancel">Abbrechen</button>
-      <button id="tabaDialogConfirm" type="button" class="taba-dialog-confirm">Bestätigen</button>
-    </div>
-  </section>
-</div>
-</body>
- </html>`);
+ @page{size:A4 landscape;margin:9mm}
+ *{box-sizing:border-box}
+ html,body{margin:0;padding:0;background:#fff;color:#20332e;font-family:Arial,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .pdf-page{width:100%;min-height:180mm;page-break-after:always;break-after:page;position:relative;padding:0 0 12mm}
+ .pdf-page:last-child{page-break-after:auto;break-after:auto}
+ header{text-align:center;border-bottom:1px solid #d9e1d8;padding:0 0 5mm;margin-bottom:6mm}
+ .brand{font-size:9pt;letter-spacing:1.2px;color:#8b7545;font-weight:bold}
+ header h1{font:700 22pt Georgia,serif;color:#173f34;margin:2mm 0}
+ header p{font-size:10pt;color:#66746b;margin:0}
+ .root-wrap{display:flex;justify-content:center;padding-top:12mm}
+ .bird-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5mm;align-content:start}
+ .bird{min-width:0;min-height:43mm;border:1px solid #d7e0d8;border-top:3px solid #173f34;border-radius:3mm;padding:4mm;background:#f8faf7;break-inside:avoid;overflow:hidden}
+ .bird.root{width:90mm;min-height:65mm;padding:7mm}
+ .gen-label{font-size:8pt;line-height:1.3;color:#8b7545;font-weight:bold;margin-bottom:2mm;overflow-wrap:anywhere}
+ .bird h2{font-size:12pt;color:#173f34;margin:1mm 0;overflow-wrap:anywhere}
+ .root h2{font-size:17pt}
+ .bird-name{font-size:10pt;font-weight:bold;margin:1mm 0 3mm;overflow-wrap:anywhere}
+ .photo{width:22mm;height:22mm;object-fit:cover;border-radius:2mm;float:right;margin:0 0 2mm 2mm}
+ .facts{display:grid;grid-template-columns:1fr;gap:1mm;font-size:8pt;line-height:1.25;color:#44564d}
+ .facts span{overflow-wrap:anywhere}
+ .missing{background:#f4f4f0;border-style:dashed;border-top-color:#a8afa8;display:flex;flex-direction:column;justify-content:center}
+ .missing h2{color:#777}
+ .missing-note{font-size:9pt;color:#69756d;line-height:1.4}
+ .page-note,footer{position:absolute;bottom:2mm;left:0;right:0;text-align:center;font-size:8pt;color:#748078}
+ .pair-analysis{font-size:10pt}
+ .pair-analysis .pedigree-result-grid{display:flex;gap:8mm}
+ .pair-analysis .pedigree-result-stat{flex:1;padding:5mm;border:1px solid #dce5de;border-radius:3mm}
+ .pair-analysis .pedigree-result-stat strong{font-size:18pt}
+ .pair-analysis .pedigree-warning{font-size:8pt;line-height:1.4}
+ @media screen{body{background:#e8ece8;padding:10mm}.pdf-page{background:white;max-width:277mm;margin:0 auto 10mm;padding:8mm;box-shadow:0 2px 10px #0002;min-height:190mm}}
+ </style></head><body>${pages.join('')}
+ <script>
+ window.addEventListener('load',()=>{const imgs=[...document.images];Promise.all(imgs.map(img=>img.complete?Promise.resolve():new Promise(resolve=>{img.onload=img.onerror=resolve;}))).then(()=>setTimeout(()=>window.print(),500));});
+ <\/script></body></html>`);
  win.document.close();
 }
-
 if ("serviceWorker" in navigator && location.protocol === "https:") {
   window.addEventListener("load", () => navigator.serviceWorker.register("/sw.js").catch(() => {}));
 }
