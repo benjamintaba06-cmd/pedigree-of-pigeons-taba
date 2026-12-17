@@ -2083,7 +2083,11 @@ async function renderPigeonProfileTab(bird){
     const partnerName=partner?esc(partner.ring)+(partner.name?' · '+esc(partner.name):''):'Zuchtpartner nicht im eigenen Bestand';
     return record(partnerName,(pair.status==='active'?'Aktives Zuchtpaar':'Zuchtpaar')+(pair.pair_date?' · '+new Date(pair.pair_date+'T12:00:00').toLocaleDateString('de-DE'):'')+(pair.note?' · '+esc(pair.note):''));
   }).join(''):'<p class="sub">Für diese Taube ist noch kein Zuchtpaar dokumentiert.</p>';
-  const descendantsHtml=descendants.length?descendants.map(p=>record(esc(p.ring),esc(p.name||'Ohne Namen')+' · '+(p.sex==='male'?'Täuber':p.sex==='female'?'Täubin':'Geschlecht unbekannt'))).join(''):'<p class="sub">Keine Nachkommen im eigenen Bestand verknüpft.</p>';
+  const descendantsHtml=descendants.length?descendants.map(p=>{
+    const relation=String(p.father)===String(bird.id)?'father':'mother';
+    const relationLabel=relation==='father'?'Vater':'Mutter';
+    return '<div class="pigeon-descendant-row"><div class="pigeon-descendant-copy"><strong>'+esc(p.ring)+'</strong><span>'+esc(p.name||'Ohne Namen')+' · '+(p.sex==='male'?'Täuber':p.sex==='female'?'Täubin':'Geschlecht unbekannt')+'</span></div><button type="button" class="pigeon-descendant-remove" onclick="unlinkPigeonDescendant(\''+esc(bird.id)+'\',\''+esc(p.id)+'\',\''+relation+'\')">Zuordnung lösen</button></div>';
+  }).join(''):'<p class="sub">Keine Nachkommen im eigenen Bestand verknüpft.</p>';
   host.innerHTML=
     (bird.photo_url?'<img class="pigeon-profile-large-photo" src="'+esc(bird.photo_url)+'" alt="Foto '+esc(bird.ring)+'">':'')+
     '<section class="pigeon-profile-section"><h3>Stammdaten</h3><div class="pigeon-profile-facts">'+[
@@ -2100,6 +2104,31 @@ function openPigeonPedigree(id){
   showById('pedigree');
   const select=document.getElementById('selected');
   if(select){select.value=String(id);if(typeof tree==='function')tree();}
+}
+async function unlinkPigeonDescendant(parentId,childId,relation){
+  if(!['father','mother'].includes(relation))return;
+  const parent=pigeons.find(p=>String(p.id)===String(parentId));
+  const child=pigeons.find(p=>String(p.id)===String(childId));
+  if(!parent||!child){showToast('Taube nicht mehr in deinem Bestand gefunden.');return;}
+  const relationLabel=relation==='father'?'Vater':'Mutter';
+  if(!await confirmDialog('Die '+relationLabel+'-Zuordnung von '+(child.ring||'dieser Taube')+' zu '+(parent.ring||'dieser Taube')+' wirklich lösen? Die Nachkommentaube selbst und alle anderen Daten bleiben erhalten.'))return;
+  const {data:authData,error:authError}=await supabaseClient.auth.getUser();
+  const user=authData?.user;
+  if(authError||!user){showToast('Bitte melde dich erneut an.');return;}
+  const foreignKey=relation==='father'?'father_id':'mother_id';
+  const {data,error}=await supabaseClient.from('pigeons')
+    .update({[foreignKey]:null})
+    .eq('id',childId)
+    .eq('owner_id',user.id)
+    .eq(foreignKey,parentId)
+    .select('id')
+    .maybeSingle();
+  if(error){showToast('Die Zuordnung konnte nicht gelöst werden: '+error.message);return;}
+  if(!data){showToast('Die Zuordnung wurde nicht geändert. Bitte aktualisiere das Profil.');return;}
+  await loadPigeons();
+  const refreshedParent=pigeons.find(p=>String(p.id)===String(parentId));
+  if(refreshedParent)await renderPigeonProfileTab(refreshedParent);
+  showToast('Eltern-Zuordnung wurde gelöst. Die Taube bleibt erhalten.');
 }
 
 async function removePigeon(id) {
