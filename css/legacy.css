@@ -2697,3 +2697,20 @@ footer nav.footer-legal-nav .footer-contact-link:focus-visible{
   }
   .marketplace-listing-rich .marketplace-listing-top .pigeon-info strong{font-size:17px;line-height:1.3}
 }
+
+
+/* Pedigree: gleichmäßige Spalten und kompakte Knoten statt überbreiter Elternkarten. */
+#treeview .pedigree-diagram{min-width:0;padding:12px 12px 22px}
+#treeview .pedigree-level{padding-left:88px;min-height:132px}
+#treeview .pedigree-grid{align-items:start;min-height:116px}
+#treeview .pedigree-cell{align-items:flex-start;padding:0 6px}
+#treeview .pedigree-card{width:min(150px,100%);max-width:150px;min-width:0;min-height:92px;white-space:normal;overflow-wrap:anywhere;line-height:1.25}
+#treeview .pedigree-root{width:190px;max-width:190px;min-height:96px}
+#treeview .pedigree-duplicate{background:#f4f0e5;color:#4f4938;border:1px dashed #b49b62;font-size:11px}
+#treeview .pedigree-duplicate small{display:block;margin-top:5px;font-size:10px;color:#786b4c}
+#treeview .pedigree-photo{width:42px;height:42px;object-fit:cover}
+@media(max-width:600px){
+ #treeview .pedigree-level{padding-left:64px}
+ #treeview .pedigree-level>.tree-generation-label{left:4px;width:42px;font-size:10px}
+ #treeview .pedigree-card{width:min(144px,100%);max-width:144px;font-size:11px;padding:8px 5px}
+}
