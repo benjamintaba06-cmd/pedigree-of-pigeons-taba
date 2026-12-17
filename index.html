@@ -1713,6 +1713,26 @@ async function submitPigeonSale() {
   showToast('Deine Taube ist jetzt im Züchterkreis zu sehen.');
 }
 
+async function deleteOwnSalesListing(listingId) {
+  if (!listingId) {
+    showToast('Die Verkaufsanzeige konnte nicht eindeutig zugeordnet werden.');
+    return;
+  }
+  if (!await confirmDialog('Möchtest du deine Verkaufsanzeige wirklich zurückziehen? Die Taube bleibt in deinem Bestand und ihr Stammbaum bleibt erhalten.')) return;
+
+  const { data, error } = await supabaseClient.rpc('withdraw_my_sales_listing', {
+    p_listing_id: listingId
+  });
+
+  if (error) {
+    showToast('Die Verkaufsanzeige konnte nicht zurückgezogen werden: ' + error.message);
+    return;
+  }
+
+  showToast('Deine Verkaufsanzeige wurde entfernt. Die Taube bleibt in deinem Bestand.');
+  await loadPigeonListings();
+}
+
 async function respondToSale(saleId, response) {
   const actionText =
     response === 'confirmed' ? 'bestätigen' : 'ablehnen';
@@ -3193,7 +3213,7 @@ async function loadPigeonListings() {
           <div class="marketplace-data-section"><h4>🏁 Flugleistungen</h4>${flightHtml}</div>
         </div>
       </details>
-      ${isOwner?'<p class="sub">Deine Verkaufsanzeige</p>':currentUser?'<button type="button" class="action" onclick="startConversation(\''+item.seller_id+'\')">✉️ Verkäufer kontaktieren</button>':'<p class="sub">Melde dich an, um den Verkäufer zu kontaktieren.</p>'}
+      ${isOwner?'<p class="sub">Deine Verkaufsanzeige</p><button type="button" class="dashboard-ghost" onclick="deleteOwnSalesListing(\''+item.listing_id+'\')">🗑️ Eigene Anzeige löschen</button>':currentUser?'<button type="button" class="action" onclick="startConversation(\''+item.seller_id+'\')">✉️ Verkäufer kontaktieren</button>':'<p class="sub">Melde dich an, um den Verkäufer zu kontaktieren.</p>'}
     </article>`;
   };
   boxes.forEach(target => {
