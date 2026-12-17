@@ -2714,3 +2714,13 @@ footer nav.footer-legal-nav .footer-contact-link:focus-visible{
  #treeview .pedigree-level>.tree-generation-label{left:4px;width:42px;font-size:10px}
  #treeview .pedigree-card{width:min(144px,100%);max-width:144px;font-size:11px;padding:8px 5px}
 }
+
+
+/* Einzelne Nachkommen-Zuordnung lösen, ohne den Vogelbestand zu löschen. */
+.pigeon-descendant-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--taba-line)}
+.pigeon-descendant-copy{display:grid;gap:5px;min-width:0;font-size:13px}
+.pigeon-descendant-copy strong{overflow-wrap:anywhere}
+.pigeon-descendant-copy span{color:var(--taba-muted);line-height:1.45}
+.pigeon-descendant-remove{flex:0 0 auto;min-height:36px;padding:8px 11px;border:1px solid #d9b8ad;border-radius:9px;background:#fff7f4;color:#8a392c;font-size:11px;font-weight:700}
+.pigeon-descendant-remove:active{background:#f8e9e4}
+@media(max-width:420px){.pigeon-descendant-row{align-items:flex-start;flex-direction:column}.pigeon-descendant-remove{align-self:flex-end}}
