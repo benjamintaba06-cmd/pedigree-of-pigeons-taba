@@ -2724,3 +2724,11 @@ footer nav.footer-legal-nav .footer-contact-link:focus-visible{
 .pigeon-descendant-remove{flex:0 0 auto;min-height:36px;padding:8px 11px;border:1px solid #d9b8ad;border-radius:9px;background:#fff7f4;color:#8a392c;font-size:11px;font-weight:700}
 .pigeon-descendant-remove:active{background:#f8e9e4}
 @media(max-width:420px){.pigeon-descendant-row{align-items:flex-start;flex-direction:column}.pigeon-descendant-remove{align-self:flex-end}}
+
+
+/* Direkte Korrektur einer falschen Vater-/Mutter-Zuordnung im Stammbaum. */
+#treeview .pedigree-card-wrap{display:flex;flex-direction:column;align-items:center;gap:6px;width:100%;max-width:150px}
+#treeview .pedigree-card-wrap>.pedigree-card{flex:0 0 auto}
+#treeview .pedigree-unlink-button{width:100%;min-height:32px;padding:6px 5px;border:1px solid #d9b8ad;border-radius:8px;background:#fff7f4;color:#8a392c;font-size:10px;font-weight:750;line-height:1.2}
+#treeview .pedigree-unlink-button:active{background:#f8e9e4}
+@media(max-width:600px){#treeview .pedigree-card-wrap{max-width:144px}#treeview .pedigree-unlink-button{font-size:10px;min-height:34px}}
