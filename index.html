@@ -54,7 +54,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&amp;family=DM+Sans:wght@400;500;600;700&amp;family=Playfair+Display:wght@500;600;700&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/tokens.css">
-<link rel="stylesheet" href="/css/legacy.css?v=20261217-descendant-unlink">
+<link rel="stylesheet" href="/css/legacy.css?v=20261218-pedigree-unlink">
 <link rel="stylesheet" href="/css/taba-unified.css?v=20261208-nav-secondary-2">
 <link rel="stylesheet" href="/css/dialogs.css">
 </head>
@@ -2301,11 +2301,14 @@ function tree(){
    if(entry.bird){
      const b=entry.bird;
      const birdId=String(b.id);
+     const removeAction=level>0&&entry.parent
+       ? `<button type="button" class="pedigree-unlink-button" onclick="event.stopPropagation();unlinkPigeonDescendant('${b.id}','${entry.parent.id}','${entry.relation}')">Zuordnung lösen</button>`
+       : '';
      if(seenBirds.has(birdId)){
-       return `<button type="button" class="tree-node-button pedigree-card pedigree-duplicate" data-level="${level}" data-index="${index}" onclick="selectPedigreeBird('${b.id}')" title="Dieser Vorfahr ist bereits an anderer Stelle dargestellt.">${entry.label||'Gemeinsamer Vorfahr'}<strong>${esc(b.ring)}</strong>${b.name?`<span>${esc(b.name)}</span>`:''}<small>Gemeinsamer Vorfahr · bereits oben gezeigt</small></button>`;
+       return `<div class="pedigree-card-wrap"><button type="button" class="tree-node-button pedigree-card pedigree-duplicate" data-level="${level}" data-index="${index}" onclick="selectPedigreeBird('${b.id}')" title="Dieser Vorfahr ist bereits an anderer Stelle dargestellt.">${entry.label||'Gemeinsamer Vorfahr'}<strong>${esc(b.ring)}</strong>${b.name?`<span>${esc(b.name)}</span>`:''}<small>Gemeinsamer Vorfahr · bereits oben gezeigt</small></button>${removeAction}</div>`;
      }
      seenBirds.add(birdId);
-     return `<button type="button" class="tree-node-button pedigree-card ${level===0?'pedigree-root':''}" data-level="${level}" data-index="${index}" onclick="selectPedigreeBird('${b.id}')">${b.photo_url?`<img src="${b.photo_url}" alt="" class="pedigree-photo">`:'🕊️'}${level?entry.label:'Ausgewählte Taube'}<strong>${esc(b.ring)}</strong>${b.name?`<span>${esc(b.name)}</span>`:''}${level?'<small>Als Mittelpunkt öffnen ↗</small>':''}</button>`;
+     return `<div class="pedigree-card-wrap"><button type="button" class="tree-node-button pedigree-card ${level===0?'pedigree-root':''}" data-level="${level}" data-index="${index}" onclick="selectPedigreeBird('${b.id}')">${b.photo_url?`<img src="${b.photo_url}" alt="" class="pedigree-photo">`:'🕊️'}${level?entry.label:'Ausgewählte Taube'}<strong>${esc(b.ring)}</strong>${b.name?`<span>${esc(b.name)}</span>`:''}${level?'<small>Als Mittelpunkt öffnen ↗</small>':''}</button>${removeAction}</div>`;
    }
    if(entry.parent){
      return `<button type="button" class="tree-node-button parent pedigree-card" data-level="${level}" data-index="${index}" onclick="assignTreeSlot('${entry.parent.id}','${entry.relation}')">${entry.label}<br><strong>Elternteil fehlt</strong><small>＋ Taube hinzufügen</small></button>`;
