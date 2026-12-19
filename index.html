@@ -2045,7 +2045,7 @@ async function renderPigeonProfileTab(bird){
   if(title)title.textContent=bird.name||bird.ring||'Taubenprofil';
   host.innerHTML='<p class="sub">Alle Informationen werden geladen …</p>';
   const sex=bird.sex==='male'?'Täuber':bird.sex==='female'?'Täubin':'Unbekannt';
-  const date=bird.birth?new Date(String(bird.birth).slice(0,10)+'T12:00:00').toLocaleDateString('de-DE'):'Nicht angegeben';
+  const date=bird.birth?new Date(String(bird.birth).slice(0,7)+'-01T12:00:00').toLocaleDateString('de-DE',{month:'2-digit',year:'numeric'}):'Nicht angegeben';
   const father=pigeons.find(p=>String(p.id)===String(bird.father));
   const mother=pigeons.find(p=>String(p.id)===String(bird.mother));
   const parentLabel=(parent,id)=>id?(parent?esc(parent.ring)+(parent.name?' · '+esc(parent.name):''):'Hinterlegt, nicht im eigenen Bestand'):'Noch nicht zugeordnet';
