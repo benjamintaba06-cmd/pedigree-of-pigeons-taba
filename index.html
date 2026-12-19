@@ -1930,7 +1930,7 @@ function render(){
     list.innerHTML=filtered.map(p=>{
       const photo=p.photo_url?'<img src="'+esc(p.photo_url)+'" alt="Foto '+esc(p.ring)+'">':'<span aria-hidden="true">🕊️</span>';
       const sexLabel=p.sex==='male'?'Täuber':p.sex==='female'?'Täubin':'Unbekannt';
-      const yearLabel=p.birth?String(p.birth).slice(0,4):'Jahrgang offen';
+      const yearLabel=p.birth?new Date(String(p.birth).slice(0,10)+'T12:00:00').toLocaleDateString('de-DE',{month:'2-digit',year:'numeric'}):'Jahrgang offen';
       return '<article class="card pigeon pigeon-profile-card">'+
         '<a class="pigeon-profile-link pigeon-photo-link" href="#" aria-label="Profil von '+esc(p.ring)+' öffnen" onclick="event.preventDefault();openPigeonProfile(\''+esc(p.id)+'\')"><div class="bird">'+photo+'</div></a>'+
         '<div class="pigeon-info"><strong class="pigeon-ring"><a class="pigeon-profile-link" href="#" onclick="event.preventDefault();openPigeonProfile(\''+esc(p.id)+'\')">'+esc(p.ring)+'</a></strong>'+
