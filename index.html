@@ -2197,8 +2197,17 @@ async function editPigeon(id) {
   if (!breed.trim()) { showToast('Die Rasse ist ein Pflichtfeld.'); return; }
   const color = await promptDialog('Farbe / Zeichnung:', p.color || '');
   if (color === null) return;
-  const birth = await promptDialog('Geburtsdatum (JJJJ-MM-TT, leer lassen wenn unbekannt):', p.birth || '');
+  const savedBirth = String(p.birth || '').slice(0, 7);
+  const birthDefault = /^\\d{4}-\\d{2}$/.test(savedBirth) ? savedBirth.slice(5, 7) + '.' + savedBirth.slice(0, 4) : '';
+  const birth = await promptDialog('Geburtsmonat (MM.JJJJ, ohne Tag; leer lassen wenn unbekannt):', birthDefault);
   if (birth === null) return;
+  const birthInput = birth.trim();
+  let birthDate = null;
+  if (birthInput) {
+    const match = birthInput.match(/^(0[1-9]|1[0-2])\\.(19|20)\\d{2}$/);
+    if (!match) { showToast('Bitte den Geburtsmonat als MM.JJJJ eingeben, z. B. 06.2026.'); return; }
+    birthDate = match[2] + birthInput.slice(-2) + '-' + match[1] + '-01';
+  }
   const notes = await promptDialog('Notizen:', p.notes || '');
   if (notes === null) return;
   const sexChoice = await promptDialog('Geschlecht eingeben: male = Täuber, female = Täubin, unknown = Unbekannt', p.sex || 'unknown');
@@ -2224,7 +2233,7 @@ async function editPigeon(id) {
       breed: breed.trim(),
       sex,
       color: color.trim() || null,
-      hatch_date: birth.trim() || null,
+      hatch_date: birthDate,
       notes: notes.trim() || null
     })
     .eq('id', id)
