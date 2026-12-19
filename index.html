@@ -2945,7 +2945,7 @@ async function openBreederProfile(breederId) {
 
   const [{ data: breeder, error: breederError }, { data: birds, error: birdsError }] = await Promise.all([
     supabaseClient.from('breeders').select('id, display_name, location_label, bio, breeding_focus').eq('id', breederId).single(),
-    supabaseClient.from('pigeons').select('id, ring_number, name, sex, color, hatch_date, photo_url, notes').eq('owner_id', breederId).order('created_at', { ascending: false })
+    supabaseClient.from('pigeons').select('id, ring_number, name, breed, sex, color, hatch_date, photo_url').eq('owner_id', breederId).order('created_at', { ascending: false })
   ]);
   if (breederError || !breeder) {
     content.innerHTML = '<p class="sub">Dieses Mitgliederprofil konnte nicht geladen werden.</p>';
@@ -2955,6 +2955,7 @@ async function openBreederProfile(breederId) {
   const birdCards = memberBirds.map(b => {
     const sexLabel = b.sex === 'male' ? 'Täuber' : b.sex === 'female' ? 'Täubin' : 'Nicht angegeben';
     const details = [
+      b.breed ? 'Rasse: ' + esc(b.breed) : 'Rasse: Nicht angegeben',
       b.color ? 'Farbe: ' + esc(b.color) : '',
       b.hatch_date ? 'Geboren: ' + esc(new Date(b.hatch_date).toLocaleDateString('de-DE')) : '',
       b.sex ? 'Geschlecht: ' + sexLabel : ''
@@ -2962,8 +2963,7 @@ async function openBreederProfile(breederId) {
     return `<article class="card member-stock-bird">
       ${b.photo_url ? `<img src="${esc(b.photo_url)}" alt="Taube ${esc(b.ring_number || '')}" loading="lazy">` : '<div class="member-stock-placeholder" aria-hidden="true">🕊️</div>'}
       <div><strong>${esc(b.ring_number || 'Ohne Ringnummer')}${b.name ? ' · ' + esc(b.name) : ''}</strong>
-      ${details ? `<p class="sub">${details}</p>` : ''}
-      ${b.notes ? `<p>${esc(b.notes)}</p>` : ''}</div>
+      ${details ? `<p class="sub">${details}</p>` : ''}</div>
     </article>`;
   }).join('');
   content.innerHTML = `<h2>🕊️ ${esc(breeder.display_name)}</h2>
