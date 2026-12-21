@@ -1612,8 +1612,15 @@ async function addPigeon(){
   if (photoFile) {
     if (!photoFile.type.startsWith('image/') || photoFile.size > 8*1024*1024) { showToast('Bitte ein Bild bis maximal 8 MB auswählen.'); return; }
     const pigeonId = newPigeonId;
-    const path = `${user.id}/${pigeonId}/${Date.now()}-${photoFile.name.replace(/[^a-zA-Z0-9._-]/g,'_')}`;
-    const { error: uploadError } = await supabaseClient.storage.from('pigeon-photos').upload(path, photoFile, { contentType: photoFile.type });
+    let optimizedPhoto;
+    try {
+      optimizedPhoto = await compressImageForUpload(photoFile);
+    } catch (compressionError) {
+      showToast('Foto konnte nicht vorbereitet werden: ' + compressionError.message);
+      return;
+    }
+    const path = `${user.id}/${pigeonId}/${Date.now()}-${optimizedPhoto.file.name}`;
+    const { error: uploadError } = await supabaseClient.storage.from('pigeon-photos').upload(path, optimizedPhoto.file, { contentType: optimizedPhoto.file.type });
     if (uploadError) { showToast('Taube gespeichert, aber Foto-Upload fehlgeschlagen: ' + uploadError.message); return; }
     const { error: photoDbError } = await supabaseClient.from('pigeons').update({ photo_path: path }).eq('id', pigeonId).eq('owner_id', user.id);
     if (photoDbError) { showToast('Foto hochgeladen, aber Zuordnung fehlgeschlagen: ' + photoDbError.message); return; }
@@ -2019,6 +2026,65 @@ function updatePigeonPhotoName(input){
   const label=document.getElementById('pigeonPhotoName');
   if(label)label.textContent=input?.files?.[0]?.name||'Noch kein Foto ausgewählt.';
 }
+async function compressImageForUpload(file, maxDimension = 1600) {
+  if (!file || !file.type.startsWith('image/')) throw new Error('Bitte eine Bilddatei auswählen.');
+  if (file.size > 8 * 1024 * 1024) throw new Error('Das Originalbild darf höchstens 8 MB groß sein.');
+
+  let image;
+  let objectUrl = null;
+  try {
+    if (typeof createImageBitmap === 'function') {
+      image = await createImageBitmap(file);
+    } else {
+      image = await new Promise((resolve, reject) => {
+        const img = new Image();
+        objectUrl = URL.createObjectURL(file);
+        img.onload = () => resolve(img);
+        img.onerror = () => reject(new Error('Das Bild konnte nicht gelesen werden.'));
+        img.src = objectUrl;
+      });
+    }
+
+    const scale = Math.min(1, maxDimension / Math.max(image.width, image.height));
+    const canvas = document.createElement('canvas');
+    canvas.width = Math.max(1, Math.round(image.width * scale));
+    canvas.height = Math.max(1, Math.round(image.height * scale));
+    const context = canvas.getContext('2d');
+    if (!context) throw new Error('Bildkomprimierung ist in diesem Browser nicht verfügbar.');
+    context.drawImage(image, 0, 0, canvas.width, canvas.height);
+
+    const encode = (type, quality) => new Promise(resolve => canvas.toBlob(resolve, type, quality));
+    let blob = await encode('image/webp', 0.78);
+    let extension = 'webp';
+    if (!blob || blob.type !== 'image/webp') {
+      blob = await encode('image/jpeg', 0.82);
+      extension = 'jpg';
+    }
+    if (!blob) throw new Error('Das Bild konnte nicht komprimiert werden.');
+
+    if (blob.size > 1.5 * 1024 * 1024) {
+      const smallerCanvas = document.createElement('canvas');
+      const smallerScale = Math.min(1, 1280 / Math.max(image.width, image.height));
+      smallerCanvas.width = Math.max(1, Math.round(image.width * smallerScale));
+      smallerCanvas.height = Math.max(1, Math.round(image.height * smallerScale));
+      const smallerContext = smallerCanvas.getContext('2d');
+      if (!smallerContext) throw new Error('Bildkomprimierung ist in diesem Browser nicht verfügbar.');
+      smallerContext.drawImage(image, 0, 0, smallerCanvas.width, smallerCanvas.height);
+      const smallerBlob = await new Promise(resolve => smallerCanvas.toBlob(resolve, extension === 'webp' ? 'image/webp' : 'image/jpeg', 0.68));
+      if (smallerBlob) blob = smallerBlob;
+    }
+
+    const baseName = (file.name || 'bild').replace(/\.[^.]+$/, '').replace(/[^a-zA-Z0-9_-]/g, '_') || 'bild';
+    const compressedFile = new File([blob], baseName + '.' + extension, {
+      type: blob.type,
+      lastModified: Date.now()
+    });
+    return { file: compressedFile, width: canvas.width, height: canvas.height, originalSize: file.size, compressedSize: compressedFile.size };
+  } finally {
+    if (image && typeof image.close === 'function') image.close();
+    if (objectUrl) URL.revokeObjectURL(objectUrl);
+  }
+}
 function resetPigeonWizard(){
   ['ring','name','breed','color','birth','notes','newPigeonFather','newPigeonMother'].forEach(id=>{const field=document.getElementById(id);if(field)field.value='';});
   const photo=document.getElementById('pigeonPhoto');if(photo)photo.value='';
@@ -2167,8 +2233,11 @@ async function changePigeonPhoto(id){
   const file=picker.files?.[0]; if(!file)return;
   if(!file.type.startsWith('image/')||file.size>8*1024*1024){showToast('Bitte ein Bild bis maximal 8 MB auswählen.');return;}
   const {data:{user}}=await supabaseClient.auth.getUser(); if(!user){showToast('Bitte erneut anmelden.');return;}
-  const path=`${user.id}/${p.id}/${Date.now()}-${file.name.replace(/[^a-zA-Z0-9._-]/g,'_')}`;
-  const {error:upErr}=await supabaseClient.storage.from('pigeon-photos').upload(path,file,{contentType:file.type});
+  let optimizedPhoto;
+  try { optimizedPhoto = await compressImageForUpload(file); }
+  catch(compressionError){showToast('Foto konnte nicht vorbereitet werden: '+compressionError.message);return;}
+  const path=`${user.id}/${p.id}/${Date.now()}-${optimizedPhoto.file.name}`;
+  const {error:upErr}=await supabaseClient.storage.from('pigeon-photos').upload(path,optimizedPhoto.file,{contentType:optimizedPhoto.file.type});
   if(upErr){showToast('Foto-Upload fehlgeschlagen: '+upErr.message);return;}
   const {error:dbErr}=await supabaseClient.from('pigeons').update({photo_path:path}).eq('id',p.id).eq('owner_id',user.id);
   if(dbErr){showToast('Foto konnte nicht zugeordnet werden: '+dbErr.message);return;}
@@ -2803,10 +2872,16 @@ async function publishCommunityPost() {
   message.textContent = 'Beitrag wird veröffentlicht ...';
   let imagePath = null;
   if (file) {
-    const ext = (file.name.split('.').pop() || 'jpg').toLowerCase().replace(/[^a-z0-9]/g, '') || 'jpg';
-    imagePath = `${user.id}/${Date.now()}.${ext}`;
+    let optimizedImage;
+    try {
+      optimizedImage = await compressImageForUpload(file);
+    } catch (compressionError) {
+      message.textContent = 'Bild konnte nicht vorbereitet werden: ' + compressionError.message;
+      return;
+    }
+    imagePath = `${user.id}/${Date.now()}-${optimizedImage.file.name}`;
     const upload = await supabaseClient.storage.from('community-posts')
-      .upload(imagePath, file, { upsert: false, contentType: file.type });
+      .upload(imagePath, optimizedImage.file, { upsert: false, contentType: optimizedImage.file.type });
     if (upload.error) {
       message.textContent = 'Bild konnte nicht hochgeladen werden: ' + upload.error.message;
       return;
