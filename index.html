@@ -352,7 +352,11 @@
   </div>
   <p class="sub" style="margin:8px 0 0"><span class="required-mark">*</span> Pflichtfeld · alle anderen Angaben sind optional.</p>
 </div>
-<h3>Dein Bestand</h3>
+<div class="pigeon-results-heading" style="align-items:center;flex-wrap:wrap;gap:10px">
+  <h3 style="margin:0">Dein Bestand</h3>
+  <button type="button" class="dashboard-text-link" id="optimizeExistingImagesButton" onclick="optimizeExistingImages()">Vorhandene Bilder verkleinern</button>
+</div>
+<p id="optimizeExistingImagesStatus" class="sub" aria-live="polite">Einmalige Optimierung deiner bereits gespeicherten Tauben- und Gemeinschaftsbilder.</p>
 <p class="sub">Alle deine eingetragenen Tauben erscheinen hier. ✏️ <strong>Bearbeiten:</strong> Ringnummer, Name, Rasse und weitere Angaben ändern. 🗑️ <strong>Löschen:</strong> Eine Taube dauerhaft aus deinem Bestand entfernen. 🐦 <strong>Verkaufen:</strong> Eine Taube mit Preis oder „VB“ im Züchterkreis zum Verkauf anbieten. Sie erscheint dort als Verkaufsanzeige; bereits angebotene oder verkaufte Tauben können nicht erneut angeboten werden.</p>
 <div class="pigeon-filter-toolbar">
   <div class="qr-input-row"><input id="search" type="search" placeholder="Taube nach Ringnummer, Name oder Rasse suchen …" oninput="render()" aria-label="Tauben nach Ringnummer, Name oder Rasse suchen"><button type="button" class="qr-scan-button" onclick="openQrScanner('search')" aria-label="QR-Code zum Suchen scannen">▦ QR scannen</button></div>
@@ -2026,6 +2030,101 @@ function updatePigeonPhotoName(input){
   const label=document.getElementById('pigeonPhotoName');
   if(label)label.textContent=input?.files?.[0]?.name||'Noch kein Foto ausgewählt.';
 }
+async function optimizeExistingImages() {
+  const button = document.getElementById('optimizeExistingImagesButton');
+  const status = document.getElementById('optimizeExistingImagesStatus');
+  if (button?.disabled) return;
+
+  const confirmed = window.confirm('Vorhandene Taubenfotos und deine Gemeinschaftsbilder werden einmalig heruntergeladen, verkleinert und unter denselben Dateipfaden gespeichert. Die Bilder bleiben deinen Tauben und Beiträgen zugeordnet. Fortfahren?');
+  if (!confirmed) return;
+
+  const { data: userData, error: userError } = await supabaseClient.auth.getUser();
+  const user = userData?.user;
+  if (userError || !user) {
+    showToast('Bitte zuerst anmelden.');
+    return;
+  }
+
+  button.disabled = true;
+  let completed = 0;
+  let skipped = 0;
+  let failed = 0;
+  let savedBytes = 0;
+  const tasks = [];
+
+  try {
+    const { data: birds, error: birdsError } = await supabaseClient
+      .from('pigeons')
+      .select('photo_path')
+      .eq('owner_id', user.id)
+      .not('photo_path', 'is', null);
+    if (birdsError) throw birdsError;
+
+    const { data: posts, error: postsError } = await supabaseClient
+      .from('breeder_posts')
+      .select('image_path')
+      .eq('author_id', user.id)
+      .not('image_path', 'is', null);
+    if (postsError) throw postsError;
+
+    for (const bird of birds || []) {
+      if (bird.photo_path) tasks.push({ bucket: 'pigeon-photos', path: bird.photo_path });
+    }
+    for (const post of posts || []) {
+      if (post.image_path) tasks.push({ bucket: 'community-posts', path: post.image_path });
+    }
+
+    if (!tasks.length) {
+      status.textContent = 'Für dein Konto wurden keine gespeicherten Bilder gefunden.';
+      return;
+    }
+
+    for (const task of tasks) {
+      status.textContent = 'Bild ' + (completed + skipped + failed + 1) + ' von ' + tasks.length + ' wird optimiert …';
+      try {
+        const { data: original, error: downloadError } = await supabaseClient.storage
+          .from(task.bucket).download(task.path);
+        if (downloadError || !original) throw downloadError || new Error('Download fehlgeschlagen.');
+
+        const originalFile = new File([original], task.path.split('/').pop() || 'bild.jpg', {
+          type: original.type || 'image/jpeg',
+          lastModified: Date.now()
+        });
+        const optimized = await compressImageForUpload(originalFile);
+        const reduction = original.size - optimized.file.size;
+        if (reduction <= 0) {
+          skipped++;
+          continue;
+        }
+
+        const { error: uploadError } = await supabaseClient.storage
+          .from(task.bucket)
+          .upload(task.path, optimized.file, {
+            upsert: true,
+            contentType: optimized.file.type,
+            cacheControl: '3600'
+          });
+        if (uploadError) throw uploadError;
+
+        savedBytes += reduction;
+        completed++;
+      } catch (imageError) {
+        console.error('Bildoptimierung fehlgeschlagen:', task.path, imageError);
+        failed++;
+      }
+    }
+
+    const savedMb = (savedBytes / (1024 * 1024)).toFixed(2);
+    status.textContent = 'Fertig: ' + completed + ' Bilder verkleinert, ' + skipped + ' unverändert, ' + failed + ' Fehler. Gespeicherter Speicherplatz: ca. ' + savedMb + ' MB.';
+    showToast('Bildoptimierung abgeschlossen. ' + completed + ' Bilder verkleinert.');
+  } catch (error) {
+    status.textContent = 'Optimierung abgebrochen: ' + (error.message || 'Unbekannter Fehler');
+    showToast('Bildoptimierung fehlgeschlagen: ' + (error.message || 'Unbekannter Fehler'));
+  } finally {
+    button.disabled = false;
+  }
+}
+
 async function compressImageForUpload(file, maxDimension = 1600) {
   if (!file || !file.type.startsWith('image/')) throw new Error('Bitte eine Bilddatei auswählen.');
   if (file.size > 8 * 1024 * 1024) throw new Error('Das Originalbild darf höchstens 8 MB groß sein.');
