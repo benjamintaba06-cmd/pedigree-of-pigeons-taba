@@ -2035,7 +2035,7 @@ async function optimizeExistingImages() {
   const status = document.getElementById('optimizeExistingImagesStatus');
   if (button?.disabled) return;
 
-  const confirmed = window.confirm('Vorhandene Taubenfotos und deine Gemeinschaftsbilder werden einmalig heruntergeladen, verkleinert und unter denselben Dateipfaden gespeichert. Die Bilder bleiben deinen Tauben und Beiträgen zugeordnet. Fortfahren?');
+  const confirmed = window.confirm('Vorhandene Taubenfotos und Gemeinschaftsbilder werden heruntergeladen und verkleinert. Zuerst wird die neue Datei gespeichert und geprüft, danach wird die Zuordnung aktualisiert und erst ganz zum Schluss das Original gelöscht. Bei einem Fehler bleibt das Original erhalten. Fortfahren?');
   if (!confirmed) return;
 
   const { data: userData, error: userError } = await supabaseClient.auth.getUser();
@@ -2049,29 +2049,36 @@ async function optimizeExistingImages() {
   let completed = 0;
   let skipped = 0;
   let failed = 0;
+  let cleanupFailed = 0;
   let savedBytes = 0;
   const tasks = [];
 
   try {
     const { data: birds, error: birdsError } = await supabaseClient
       .from('pigeons')
-      .select('photo_path')
+      .select('id, photo_path')
       .eq('owner_id', user.id)
       .not('photo_path', 'is', null);
     if (birdsError) throw birdsError;
 
     const { data: posts, error: postsError } = await supabaseClient
       .from('breeder_posts')
-      .select('image_path')
+      .select('id, image_path')
       .eq('author_id', user.id)
       .not('image_path', 'is', null);
     if (postsError) throw postsError;
 
     for (const bird of birds || []) {
-      if (bird.photo_path) tasks.push({ bucket: 'pigeon-photos', path: bird.photo_path });
+      if (bird.photo_path) tasks.push({
+        bucket: 'pigeon-photos', path: bird.photo_path,
+        table: 'pigeons', id: bird.id, ownerColumn: 'owner_id', pathColumn: 'photo_path'
+      });
     }
     for (const post of posts || []) {
-      if (post.image_path) tasks.push({ bucket: 'community-posts', path: post.image_path });
+      if (post.image_path) tasks.push({
+        bucket: 'community-posts', path: post.image_path,
+        table: 'breeder_posts', id: post.id, ownerColumn: 'author_id', pathColumn: 'image_path'
+      });
     }
 
     if (!tasks.length) {
@@ -2080,10 +2087,11 @@ async function optimizeExistingImages() {
     }
 
     for (const task of tasks) {
-      status.textContent = 'Bild ' + (completed + skipped + failed + 1) + ' von ' + tasks.length + ' wird optimiert …';
+      status.textContent = 'Bild ' + (completed + skipped + failed + cleanupFailed + 1) + ' von ' + tasks.length + ' wird optimiert …';
+      let newPath = null;
       try {
-        const { data: original, error: downloadError } = await supabaseClient.storage
-          .from(task.bucket).download(task.path);
+        const bucket = supabaseClient.storage.from(task.bucket);
+        const { data: original, error: downloadError } = await bucket.download(task.path);
         if (downloadError || !original) throw downloadError || new Error('Download fehlgeschlagen.');
 
         const originalFile = new File([original], task.path.split('/').pop() || 'bild.jpg', {
@@ -2097,26 +2105,56 @@ async function optimizeExistingImages() {
           continue;
         }
 
-        const { error: uploadError } = await supabaseClient.storage
-          .from(task.bucket)
-          .upload(task.path, optimized.file, {
-            upsert: true,
-            contentType: optimized.file.type,
-            cacheControl: '3600'
-          });
+        const directory = task.path.includes('/') ? task.path.slice(0, task.path.lastIndexOf('/') + 1) : '';
+        newPath = directory + Date.now() + '-' + optimized.file.name;
+        const { error: uploadError } = await bucket.upload(newPath, optimized.file, {
+          upsert: false,
+          contentType: optimized.file.type,
+          cacheControl: '3600'
+        });
         if (uploadError) throw uploadError;
+
+        // Verify the new object before changing the database reference or deleting the original.
+        const { data: verificationFile, error: verificationError } = await bucket.download(newPath);
+        if (verificationError || !verificationFile || verificationFile.size !== optimized.file.size) {
+          throw verificationError || new Error('Die verkleinerte Datei konnte nicht zuverlässig geprüft werden.');
+        }
+
+        const { data: updatedRows, error: updateError } = await supabaseClient
+          .from(task.table)
+          .update({ [task.pathColumn]: newPath })
+          .eq('id', task.id)
+          .eq(task.ownerColumn, user.id)
+          .eq(task.pathColumn, task.path)
+          .select('id');
+        if (updateError) throw updateError;
+        if (!updatedRows || updatedRows.length !== 1) {
+          throw new Error('Die Bildzuordnung wurde nicht eindeutig aktualisiert.');
+        }
+
+        // Only remove the original after the replacement is stored, verified and referenced.
+        const { error: removeError } = await bucket.remove([task.path]);
+        if (removeError) {
+          cleanupFailed++;
+          console.error('Originalbild konnte nicht gelöscht werden:', task.path, removeError);
+          continue;
+        }
 
         savedBytes += reduction;
         completed++;
       } catch (imageError) {
+        if (newPath) {
+          const { error: rollbackError } = await supabaseClient.storage.from(task.bucket).remove([newPath]);
+          if (rollbackError) console.error('Nicht verwendete verkleinerte Datei konnte nicht entfernt werden:', newPath, rollbackError);
+        }
         console.error('Bildoptimierung fehlgeschlagen:', task.path, imageError);
         failed++;
       }
     }
 
     const savedMb = (savedBytes / (1024 * 1024)).toFixed(2);
-    status.textContent = 'Fertig: ' + completed + ' Bilder verkleinert, ' + skipped + ' unverändert, ' + failed + ' Fehler. Gespeicherter Speicherplatz: ca. ' + savedMb + ' MB.';
-    showToast('Bildoptimierung abgeschlossen. ' + completed + ' Bilder verkleinert.');
+    status.textContent = 'Fertig: ' + completed + ' Bilder verkleinert und Originale gelöscht, ' + skipped + ' unverändert, ' + failed + ' Fehler, ' + cleanupFailed + ' Originale konnten nicht gelöscht werden. Freigegeben: ca. ' + savedMb + ' MB.';
+    showToast('Bildoptimierung abgeschlossen: ' + completed + ' Bilder ersetzt, Originale gelöscht.');
   } catch (error) {
     status.textContent = 'Optimierung abgebrochen: ' + (error.message || 'Unbekannter Fehler');
     showToast('Bildoptimierung fehlgeschlagen: ' + (error.message || 'Unbekannter Fehler'));
