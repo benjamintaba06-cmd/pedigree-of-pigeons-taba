@@ -3775,9 +3775,33 @@ function filterNewConversationBreeders() {
     return;
   }
 
+  let previousDayKey = '';
+  const today = new Date();
+  const todayKey = [today.getFullYear(), today.getMonth(), today.getDate()].join('-');
+  const yesterday = new Date(today.getFullYear(), today.getMonth(), today.getDate() - 1);
+  const yesterdayKey = [yesterday.getFullYear(), yesterday.getMonth(), yesterday.getDate()].join('-');
+
   list.innerHTML = data.map(message => {
     const own = message.sender_id === user.id;
-    const time = new Date(message.created_at).toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' });
+    const messageDate = new Date(message.created_at);
+    const dayKey = [messageDate.getFullYear(), messageDate.getMonth(), messageDate.getDate()].join('-');
+    let dayLabel = '';
+    if (dayKey !== previousDayKey) {
+      if (dayKey === todayKey) {
+        dayLabel = 'Heute';
+      } else if (dayKey === yesterdayKey) {
+        dayLabel = 'Gestern';
+      } else {
+        dayLabel = messageDate.toLocaleDateString('de-DE', {
+          weekday: 'long', day: '2-digit', month: 'long', year: 'numeric'
+        });
+      }
+      previousDayKey = dayKey;
+    }
+    const dayDivider = dayLabel
+      ? `<div class="dm-day-divider"><span>${esc(dayLabel)}</span></div>`
+      : '';
+    const time = messageDate.toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' });
     const receipt = own
       ? (message.read_at
           ? '<span class="dm-message-receipt is-read" aria-label="Gelesen" title="Gelesen">✓✓</span>'
@@ -3786,6 +3810,7 @@ function filterNewConversationBreeders() {
             : '<span class="dm-message-receipt is-sent" aria-label="Gesendet" title="Gesendet">✓</span>')
       : '';
     return `
+      ${dayDivider}
       <div class="dm-message-row ${own ? 'dm-message-own' : 'dm-message-incoming'}">
         <article class="dm-message-bubble">
           ${own ? '' : `<strong class="dm-message-sender">${esc(activeConversationOtherName)}</strong>`}
@@ -5048,7 +5073,27 @@ function printBreedingBoxes(){
  .empty{margin:auto 0;padding:8mm 2mm;font-size:8pt}
  @media screen{body{padding:16px;background:#f3f5f2}.boxes{max-width:190mm;margin:auto}.box{background:#fff;box-shadow:0 3px 14px #0001}.toolbar{max-width:190mm;margin:0 auto 14px}}
  @media print{.toolbar{display:none}.boxes{gap:4mm}.box{min-height:129mm}}
- </style></head><body><div class="toolbar"><strong>Pedigree of Pigeons · Zuchtboxen</strong><button onclick="window.print()">Drucken</button></div><main class="boxes">${cards}</main><script>window.addEventListener('load',()=>setTimeout(()=>window.print(),300));<\/script></body></html>`;
+ 
+.dm-day-divider {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 18px 0 14px;
+  width: 100%;
+  clear: both;
+}
+.dm-day-divider span {
+  display: inline-block;
+  padding: 6px 13px;
+  border-radius: 9px;
+  background: rgba(255,255,255,.88);
+  color: #52635b;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .02em;
+  box-shadow: 0 1px 3px rgba(0,0,0,.08);
+}
+</style></head><body><div class="toolbar"><strong>Pedigree of Pigeons · Zuchtboxen</strong><button onclick="window.print()">Drucken</button></div><main class="boxes">${cards}</main><script>window.addEventListener('load',()=>setTimeout(()=>window.print(),300));<\/script></body></html>`;
  printWindow.document.open();printWindow.document.write(html);printWindow.document.close();
 }
 async function saveYoungPigeon(){
