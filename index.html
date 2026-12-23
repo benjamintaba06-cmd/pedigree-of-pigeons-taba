@@ -2152,26 +2152,26 @@ async function optimizeExistingImages() {
       }
     }
 
-    // Clean up older orphaned versions in this user's own folders.
-    // Only files not referenced by any current database row are eligible.
+    // Re-read the current database references AFTER replacements.
+    // The initial birds/posts arrays contain the old paths and must not be used here.
     let orphanDeleted = 0;
     let orphanCleanupFailed = 0;
-    const referencedPigeonPaths = new Set((birds || []).map(b => b.photo_path).filter(Boolean));
-    const referencedPostPaths = new Set((posts || []).map(p => p.image_path).filter(Boolean));
+    const cleanupErrors = [];
+    const { data: latestBirds, error: latestBirdsError } = await supabaseClient
+      .from('pigeons')
+      .select('id, photo_path')
+      .eq('owner_id', user.id)
+      .not('photo_path', 'is', null);
+    if (latestBirdsError) throw latestBirdsError;
+    const { data: latestPosts, error: latestPostsError } = await supabaseClient
+      .from('breeder_posts')
+      .select('image_path')
+      .eq('author_id', user.id)
+      .not('image_path', 'is', null);
+    if (latestPostsError) throw latestPostsError;
 
-    // The successful replacement paths are now the current paths.
-    for (const task of tasks) {
-      if (task.table === 'pigeons') {
-        const current = (birds || []).find(b => String(b.id) === String(task.id));
-        if (current) {
-          const refreshed = await supabaseClient.from('pigeons').select('photo_path').eq('id', task.id).eq('owner_id', user.id).maybeSingle();
-          if (!refreshed.error && refreshed.data?.photo_path) referencedPigeonPaths.add(refreshed.data.photo_path);
-        }
-      } else {
-        const refreshed = await supabaseClient.from('breeder_posts').select('image_path').eq('id', task.id).eq('author_id', user.id).maybeSingle();
-        if (!refreshed.error && refreshed.data?.image_path) referencedPostPaths.add(refreshed.data.image_path);
-      }
-    }
+    const referencedPigeonPaths = new Set((latestBirds || []).map(b => b.photo_path).filter(Boolean));
+    const referencedPostPaths = new Set((latestPosts || []).map(p => p.image_path).filter(Boolean));
 
     async function listAllFiles(bucket, folder) {
       const storage = supabaseClient.storage.from(bucket);
@@ -2190,21 +2190,22 @@ async function optimizeExistingImages() {
       // Community images are stored directly in the member's folder.
       const communityFiles = await listAllFiles('community-posts', user.id);
       const staleCommunityPaths = communityFiles
-        .filter(file => file.name && !file.id ? false : !!file.name)
+        .filter(file => file.name && file.id)
         .map(file => user.id + '/' + file.name)
         .filter(path => !referencedPostPaths.has(path));
       if (staleCommunityPaths.length) {
-        const { error } = await supabaseClient.storage.from('community-posts').remove(staleCommunityPaths);
+        const { data, error } = await supabaseClient.storage.from('community-posts').remove(staleCommunityPaths);
         if (error) throw error;
         orphanDeleted += staleCommunityPaths.length;
       }
     } catch (cleanupError) {
       orphanCleanupFailed++;
+      cleanupErrors.push('Gemeinschaftsbilder: ' + (cleanupError.message || String(cleanupError)));
       console.error('Alte Gemeinschaftsbilder konnten nicht vollständig bereinigt werden:', cleanupError);
     }
 
     // Pigeon images live one folder below the user's own folder.
-    for (const bird of birds || []) {
+    for (const bird of latestBirds || []) {
       try {
         const folder = user.id + '/' + bird.id;
         const files = await listAllFiles('pigeon-photos', folder);
@@ -2219,12 +2220,14 @@ async function optimizeExistingImages() {
         }
       } catch (cleanupError) {
         orphanCleanupFailed++;
+        cleanupErrors.push('Taubenbild ' + bird.id + ': ' + (cleanupError.message || String(cleanupError)));
         console.error('Alte Taubenbilder konnten nicht vollständig bereinigt werden:', bird.id, cleanupError);
       }
     }
 
     const savedMb = (savedBytes / (1024 * 1024)).toFixed(2);
-    status.textContent = 'Fertig: ' + completed + ' Bilder verkleinert, ' + orphanDeleted + ' alte nicht mehr zugeordnete Dateien gelöscht, ' + skipped + ' unverändert, ' + failed + ' Fehler, ' + (cleanupFailed + orphanCleanupFailed) + ' Lösch-/Bereinigungsfehler. Freigegeben: ca. ' + savedMb + ' MB.';
+    const errorSummary = cleanupErrors.length ? ' Details: ' + cleanupErrors.slice(0, 2).join(' | ') : '';
+    status.textContent = 'Fertig: ' + completed + ' Bilder verkleinert, ' + orphanDeleted + ' alte nicht mehr zugeordnete Dateien gelöscht, ' + skipped + ' unverändert, ' + failed + ' Fehler, ' + (cleanupFailed + orphanCleanupFailed) + ' Lösch-/Bereinigungsfehler. Freigegeben: ca. ' + savedMb + ' MB.' + errorSummary;
     showToast('Bildoptimierung abgeschlossen: ' + completed + ' Bilder ersetzt, ' + orphanDeleted + ' alte Dateien aufgeräumt.');
   } catch (error) {
     status.textContent = 'Optimierung abgebrochen: ' + (error.message || 'Unbekannter Fehler');
