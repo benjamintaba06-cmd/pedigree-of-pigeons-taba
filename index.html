@@ -2152,9 +2152,80 @@ async function optimizeExistingImages() {
       }
     }
 
+    // Clean up older orphaned versions in this user's own folders.
+    // Only files not referenced by any current database row are eligible.
+    let orphanDeleted = 0;
+    let orphanCleanupFailed = 0;
+    const referencedPigeonPaths = new Set((birds || []).map(b => b.photo_path).filter(Boolean));
+    const referencedPostPaths = new Set((posts || []).map(p => p.image_path).filter(Boolean));
+
+    // The successful replacement paths are now the current paths.
+    for (const task of tasks) {
+      if (task.table === 'pigeons') {
+        const current = (birds || []).find(b => String(b.id) === String(task.id));
+        if (current) {
+          const refreshed = await supabaseClient.from('pigeons').select('photo_path').eq('id', task.id).eq('owner_id', user.id).maybeSingle();
+          if (!refreshed.error && refreshed.data?.photo_path) referencedPigeonPaths.add(refreshed.data.photo_path);
+        }
+      } else {
+        const refreshed = await supabaseClient.from('breeder_posts').select('image_path').eq('id', task.id).eq('author_id', user.id).maybeSingle();
+        if (!refreshed.error && refreshed.data?.image_path) referencedPostPaths.add(refreshed.data.image_path);
+      }
+    }
+
+    async function listAllFiles(bucket, folder) {
+      const storage = supabaseClient.storage.from(bucket);
+      const all = [];
+      for (let offset = 0; ; offset += 1000) {
+        const { data, error } = await storage.list(folder, { limit: 1000, offset });
+        if (error) throw error;
+        const batch = data || [];
+        all.push(...batch);
+        if (batch.length < 1000) break;
+      }
+      return all;
+    }
+
+    try {
+      // Community images are stored directly in the member's folder.
+      const communityFiles = await listAllFiles('community-posts', user.id);
+      const staleCommunityPaths = communityFiles
+        .filter(file => file.name && !file.id ? false : !!file.name)
+        .map(file => user.id + '/' + file.name)
+        .filter(path => !referencedPostPaths.has(path));
+      if (staleCommunityPaths.length) {
+        const { error } = await supabaseClient.storage.from('community-posts').remove(staleCommunityPaths);
+        if (error) throw error;
+        orphanDeleted += staleCommunityPaths.length;
+      }
+    } catch (cleanupError) {
+      orphanCleanupFailed++;
+      console.error('Alte Gemeinschaftsbilder konnten nicht vollständig bereinigt werden:', cleanupError);
+    }
+
+    // Pigeon images live one folder below the user's own folder.
+    for (const bird of birds || []) {
+      try {
+        const folder = user.id + '/' + bird.id;
+        const files = await listAllFiles('pigeon-photos', folder);
+        const stalePaths = files
+          .filter(file => file.name)
+          .map(file => folder + '/' + file.name)
+          .filter(path => !referencedPigeonPaths.has(path));
+        if (stalePaths.length) {
+          const { error } = await supabaseClient.storage.from('pigeon-photos').remove(stalePaths);
+          if (error) throw error;
+          orphanDeleted += stalePaths.length;
+        }
+      } catch (cleanupError) {
+        orphanCleanupFailed++;
+        console.error('Alte Taubenbilder konnten nicht vollständig bereinigt werden:', bird.id, cleanupError);
+      }
+    }
+
     const savedMb = (savedBytes / (1024 * 1024)).toFixed(2);
-    status.textContent = 'Fertig: ' + completed + ' Bilder verkleinert und Originale gelöscht, ' + skipped + ' unverändert, ' + failed + ' Fehler, ' + cleanupFailed + ' Originale konnten nicht gelöscht werden. Freigegeben: ca. ' + savedMb + ' MB.';
-    showToast('Bildoptimierung abgeschlossen: ' + completed + ' Bilder ersetzt, Originale gelöscht.');
+    status.textContent = 'Fertig: ' + completed + ' Bilder verkleinert, ' + orphanDeleted + ' alte nicht mehr zugeordnete Dateien gelöscht, ' + skipped + ' unverändert, ' + failed + ' Fehler, ' + (cleanupFailed + orphanCleanupFailed) + ' Lösch-/Bereinigungsfehler. Freigegeben: ca. ' + savedMb + ' MB.';
+    showToast('Bildoptimierung abgeschlossen: ' + completed + ' Bilder ersetzt, ' + orphanDeleted + ' alte Dateien aufgeräumt.');
   } catch (error) {
     status.textContent = 'Optimierung abgebrochen: ' + (error.message || 'Unbekannter Fehler');
     showToast('Bildoptimierung fehlgeschlagen: ' + (error.message || 'Unbekannter Fehler'));
